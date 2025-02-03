@@ -10,7 +10,7 @@ This repository will be updated as milestone processes progress, ensuring that y
 
 ## Folder Structure Overview
 
-maiaa-monorepo/
+```bash maiaa-monorepo/
 ├── copilot/
 │   ├── .workspace
 │   └── manifest/
@@ -30,3 +30,5 @@ maiaa-monorepo/
 ├── docker-compose.yml
 ├── README.md
 └── .gitignore
+
+```
