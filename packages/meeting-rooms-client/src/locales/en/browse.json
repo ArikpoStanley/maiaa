@@ -1,0 +1,124 @@
+{
+  "map": "Map",
+  "filter": "Filter",
+  "loadMore": "Load more",
+  "weFound": "We found",
+  "locations": "locations",
+  "meetingRoomCard": {
+    "from": "From",
+    "guests": "guests",
+    "perPerson": "per person",
+    "kr": "kr",
+    "viewLocation": "View location"
+  },
+  "cancellationPolicies": {
+    "titlePlural": "Cancellation policies",
+    "titleSingular": "Cancellation policy",
+    "flexible": {
+      "title": "Flexible",
+      "description1": "A booking can be canceled without charge until 48 hours before the start date and time.",
+      "description2": "Cancellation and/or reduction of catering and other add-ons are also free of charge until 48 hours before the start date and time.",
+      "description3": "If the booking is canceled less than 48 hours before the start date and time, the full amount must be paid including catering and other add-ons."
+    },
+    "moderate": {
+      "title": "Moderate",
+      "description1": "A booking can be canceled without charge until 7 days before the start date and time.",
+      "description2": "Cancellation and/or reduction of catering and other add-ons are also free of charge until 7 days before the start date and time.",
+      "description3": "If the booking is canceled less than 7 days before the start date and time, the full amount must be paid including catering and other add-ons."
+    },
+    "firm": {
+      "title": "Firm",
+      "description1": "A booking can be canceled without charge until 14 days before the start date and time.",
+      "description2": "Cancellation and/or reduction of catering and other add-ons are also free of charge until 14 days before the start date and time.",
+      "description3": "Meals and other add-ons can be reduced without charge by up to 50% until 7 days before start date and time.",
+      "description4": "If the booking is canceled less than 14 days before the start date and time, the full amount must be paid including catering and other add-ons."
+    },
+    "strict": {
+      "title": "Strict",
+      "description1": "A booking can be canceled without charge until 30 days before the start date and time.",
+      "description2": "Cancellation and/or reduction of catering and other add-ons are also free of charge until 30 days before the start date and time.",
+      "description3": "Meals and other add-ons can be reduced without charge by up to 50% until 14 days before start date and time.",
+      "description4": "If the booking is canceled less than 30 days before the start date and time, the full amount must be paid including catering and other add-ons."
+    }
+  },
+  "filters": {
+    "clearAll": "Clear all",
+    "showSpaces": "Show {{number}} spaces",
+    "title": "Filters",
+    "showAll": "Show all",
+    "minimum": "Minimum",
+    "maximum": "Maximum",
+    "showLess": "Show less",
+    "filterByKeyword": "Filter by keyword",
+    "noResults": "No keywords that match. Try again.",
+    "filterByKeywordPlaceholder": "Find spaces with specific keywords",
+    "venuePricing": {
+      "title": "Venue pricing",
+      "any": "Any",
+      "perSpace": "Per space",
+      "perPerson": "Per person"
+    },
+    "length": {
+      "title": "Length",
+      "any": "Any",
+      "halfDay": "Half day",
+      "fullDay": "Full day"
+    },
+    "amenities": {
+      "title": "Amenities",
+      "audioEquipment": "Audio equipment",
+      "breakoutSpace": "Breakout space",
+      "catering": "Catering",
+      "coffeeAndTea": "Coffee and tea",
+      "flipChart": "Flip chart",
+      "television": "Television",
+      "noteTakingMaterial": "Note-taking material",
+      "parking": "Parking",
+      "printer": "Printer",
+      "projector": "Projector",
+      "smartBoard": "Smart board",
+      "videoEquipment": "Video equipment",
+      "whiteboard": "Whiteboard",
+      "wifi": "Wi-Fi"
+    },
+    "eventTypes": {
+      "title": "Event type",
+      "businessMeeting": "Business meeting",
+      "teamwork": "Teamwork",
+      "workshop": "Workshop",
+      "presentation": "Presentation",
+      "kickoff": "Kickoff",
+      "brainstorming": "Brainstorming",
+      "boardMeeting": "Board Meeting",
+      "privateWorkspace": "Private Workspace",
+      "exhibition": "Exhibition",
+      "photoShoot": "Photo Shoot",
+      "filmProduction": "Film Production"
+    },
+    "venueOfferings": {
+      "title": "Venue offerings",
+      "barista": "Barista",
+      "cateringAvailable": "Catering available",
+      "onsiteChef": "Onsite chef",
+      "beerTasting": "Beer tasting",
+      "wineTasting": "Wine tasting",
+      "guidedTour": "Guided tour"
+    },
+    "styles": {
+      "title": "Style",
+      "bohemian": "Bohemian",
+      "charming": "Charming",
+      "industrial": "Industrial",
+      "luxurious": "Luxurious",
+      "modern": "Modern",
+      "vibrantAndLively": "Vibrant and lively"
+    },
+    "accessibilityAndCertifications": {
+      "title": "Accessibility & Certifications",
+      "easyToPark": "Easy to park",
+      "closeToPublicTransportation": "Close to public transportation",
+      "iso20121Certified": "ISO 20121:2024 certified",
+      "greenKeyCertified": "Green Key certified"
+    }
+  }
+}

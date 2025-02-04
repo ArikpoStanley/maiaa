@@ -1,0 +1,50 @@
+{
+  "cancel": "Cancel",
+  "continue": "Continue",
+  "close": "Close",
+  "confirm": "Confirm",
+  "done": "Done",
+  "landing": {
+    "title": "Beautiful offsite venues",
+    "description": "Distinctive, design-forward spaces offering guests authentic, local, and curated experiences"
+  },
+  "search": {
+    "search": "Search",
+    "title": "Search cities or neighborhoods",
+    "titleBrowse": "Search cities",
+    "where": "Where",
+    "when": "When",
+    "addDate": "Add date",
+    "addGuests": "Add guests",
+    "noCityPlaceholder": "Type the city or neighborhood you want to search",
+    "cities": "Cities",
+    "neighborhoods": "Neighborhoods",
+    "findYourSpace": "Find your space",
+    "guest": "guest",
+    "guests": "guests",
+    "guestsTitle": "Guests",
+    "noCitiesFound": "No cities found",
+    "noNeighborhoodsFound": "No neighborhoods found"
+  },
+  "nav": {
+    "browseAllSpaces": "Test spaces",
+    "listYourSpace": "Browse all spaces",
+    "myAccount": "My account",
+    "myBookings": "My bookings",
+    "savedSpaces": "Saved spaces",
+    "hi": "Hi",
+    "languageAndCurrency": "Language and currency",
+    "language": "Language",
+    "currency": "Currency",
+    "danish": "Danish",
+    "english": "English",
+    "englishDescription": "International",
+    "danishDescription": "Denmark",
+    "euro": "Euro",
+    "euroValue": "EUR",
+    "euroDescription": "EUR - €",
+    "danishKrone": "Danish krone",
+    "danishKroneValue": "DKK",
+    "danishKroneDescription": "DKK - kr"
+  }
+}

@@ -1,0 +1,55 @@
+'use client';
+
+import { SearchContext } from '@/providers/SearchProvider';
+import React, { useContext } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Button } from '@ui/Button';
+import { useRouter } from 'next/navigation';
+import { Dialog, DialogBackdrop, DialogPanel } from '@headlessui/react';
+import { IconButton } from '@ui/IconButton';
+import { DialogContent } from 'next/dist/client/components/react-dev-overlay/internal/components/Dialog';
+import { MobileWhere } from '@/components/search/mobile/MobileWhere';
+import { MobileWhen } from '@/components/search/mobile/MobileWhen';
+import { MobileHowMany } from '@/components/search/mobile/MobileHowMany';
+
+export const SearchModal = () => {
+  const { isSearchModalOpen, setIsSearchModalOpen } = useContext(SearchContext);
+
+  const { t } = useTranslation();
+  const router = useRouter();
+
+  const closeModal = () => {
+    setIsSearchModalOpen(false);
+  };
+
+  const onSearch = () => {
+    setIsSearchModalOpen(false);
+    router.push('/browse');
+  };
+
+  return (
+    <Dialog open={isSearchModalOpen} onClose={closeModal} className="relative z-10 animate-fade-in">
+      <DialogBackdrop transition className="fixed inset-0 bg-slate-900 bg-opacity-50" />
+      <div className="fixed inset-0 z-10 w-screen overflow-y-auto">
+        <div className="flex min-h-full items-end justify-center text-center sm:items-center">
+          <DialogPanel
+            transition
+            className="w-full relative transform overflow-y-scroll h-lvh bg-white text-left transition-all"
+          >
+            <div className={`p-6 flex items-center`}>
+              <p className="text-body-xl text-strong font-semibold">{t('common:search.findYourSpace')}</p>
+              <IconButton className="ml-auto" onClick={closeModal} icon="close.svg" size="regular" buttonType="link" />
+            </div>
+
+            <DialogContent className="px-4">
+              <MobileWhere />
+              <MobileWhen />
+              <MobileHowMany />
+              <Button onClick={onSearch} className="mt-4" fluid label={t('common:search.search')} />
+            </DialogContent>
+          </DialogPanel>
+        </div>
+      </div>
+    </Dialog>
+  );
+};

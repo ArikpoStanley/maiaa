@@ -1,0 +1,341 @@
+import { PricingPlan } from '../pricing/pricing-plan/pricing-plan.model';
+import { CityNeighborhood } from '../geo/city-neighborhoods/city-neighborhoods.model';
+import { City } from '../geo/city/city.model';
+import { Location } from '../geo/location/location.model';
+import { DataSource } from 'typeorm';
+import { CancellationPolicy } from '../cancellation-policy/cancellation-policy.model';
+import { PricingPlanType } from '../pricing/pricing-plan/pricing-plan-type.enum';
+import { ReservationType } from '../pricing/reservation-type.enum';
+import { Gallery } from '../meeting-rooms/gallery/gallery.interface';
+import { GalleryImageCategory } from '../meeting-rooms/gallery/gallery-image-category.enum';
+import { Host } from '../meeting-rooms/host/host.interface';
+import { Amenity } from '../amenity/amenity.model';
+import { MeetingRoomActivity } from '../meeting-rooms/activity/meeting-rooms-activitity.interface';
+import { MeetingRoom } from '../meeting-rooms/meeting-rooms.model';
+import { findAllAndDelete } from '../../test/setup/utils';
+import { VenueOffer } from '../../src/meeting-rooms/venue-offer/venue-offer.interface';
+import { AccessibiltyAndCertification } from '../../src/meeting-rooms/accessibility-and-certification/accessibility-and-certification.interface';
+
+// Function to create a list of 3 unique random VenueOffer objects
+function getRandomVenueOffers(): VenueOffer[] {
+  const possibleVeneuOfferNames = [
+    'Barista',
+    'Catering available',
+    'Onsite chef',
+    'Beer tasting',
+    'Wine tasting',
+    'Guided tour',
+  ];
+  const shuffledNames = [...possibleVeneuOfferNames].sort(
+    () => 0.5 - Math.random(),
+  );
+  const selectedNames = shuffledNames.slice(0, 3);
+
+  return selectedNames.map((name) => ({ name }));
+}
+
+// Function to create a list of 3 unique random AccessibiltyAndCertification objects
+function getRandomAccessibilityAndCertifications(): AccessibiltyAndCertification[] {
+  const possibleNames = [
+    'Easy to park',
+    'Close to public transportation',
+    'ISO 20121:2024 certified',
+    'Green Key certified',
+  ];
+
+  const shuffledNames = [...possibleNames].sort(() => 0.5 - Math.random());
+  const selectedNames = shuffledNames.slice(0, 3);
+
+  // Map selected names to AccessibiltyAndCertification objects
+  return selectedNames.map((name) => ({ name }));
+}
+
+// Function to generate a random array of 3 unique event types
+function getRandomEventTypes(): MeetingRoom['eventTypes'] {
+  const possibleEventTypes = [
+    'bussinesMeeting',
+    'teamwork',
+    'workshop',
+    'presentation',
+    'kickoff',
+    'brainstorming',
+    'boardMeeting',
+    'privateWorkspace',
+    'exibition',
+    'photoShoot',
+    'filmProduction',
+  ] as const;
+
+  const shuffledTypes = [...possibleEventTypes].sort(() => 0.5 - Math.random());
+  return shuffledTypes.slice(0, 3);
+}
+
+export const seedDatabase = async (dataSource: DataSource) => {
+  try {
+    const cityRepository = dataSource.getRepository(City);
+    const neighborhoodRepository = dataSource.getRepository(CityNeighborhood);
+    const locationRepository = dataSource.getRepository(Location);
+    const pricingPlanRepository = dataSource.getRepository(PricingPlan);
+    const cancellationPolicyRepository =
+      dataSource.getRepository(CancellationPolicy);
+    const meetingRoomRepository = dataSource.getRepository(MeetingRoom);
+
+    // Clear repositories in dependency order
+    await findAllAndDelete(meetingRoomRepository);
+    await findAllAndDelete(cancellationPolicyRepository);
+    await findAllAndDelete(pricingPlanRepository);
+    await findAllAndDelete(locationRepository);
+    await findAllAndDelete(neighborhoodRepository);
+    await findAllAndDelete(cityRepository);
+
+    // Create 4 cancellation policies
+    const savedCancelationPolicies: CancellationPolicy[] = [];
+    const cancellationPolicies: CancellationPolicy[] = [
+      { name: 'flexible', duration: { amount: 24, unit: 'hours' } },
+      { name: 'firm', duration: { amount: 7, unit: 'days' } },
+      { name: 'moderate', duration: { amount: 3, unit: 'days' } },
+      { name: 'strict', duration: { amount: 14, unit: 'days' } },
+    ];
+
+    for (const policy of cancellationPolicies) {
+      const cancellationPolicy = cancellationPolicyRepository.create({
+        name: policy.name,
+        duration: policy.duration,
+      });
+      const savedCancelationPolicy =
+        await cancellationPolicyRepository.save(cancellationPolicy);
+      savedCancelationPolicies.push(savedCancelationPolicy);
+    }
+
+    // Array of Danish cities with neighborhoods
+    const citiesWithNeighborhoods = [
+      {
+        name: 'Copenhagen',
+        country: 'Denmark',
+        neighborhoods: [
+          'Nørrebro',
+          'Vesterbro',
+          'Østerbro',
+          'Amager',
+          'Christianshavn',
+        ],
+      },
+      {
+        name: 'Aarhus',
+        country: 'Denmark',
+        neighborhoods: [
+          'Latinerkvarteret',
+          'Frederiksbjerg',
+          'Trøjborg',
+          'Viby',
+          'Risskov',
+        ],
+      },
+      {
+        name: 'Odense',
+        country: 'Denmark',
+        neighborhoods: ['Hunderup', 'Dalum', 'Tarup', 'Bolbro', 'Skibhus'],
+      },
+      {
+        name: 'Aalborg',
+        country: 'Denmark',
+        neighborhoods: [
+          'Vesterbro',
+          'Nørresundby',
+          'Hasseris',
+          'Søndergård',
+          'Aalborg Centrum',
+        ],
+      },
+      {
+        name: 'Esbjerg',
+        country: 'Denmark',
+        neighborhoods: [
+          'Fovrfeld',
+          'Kvaglund',
+          'Østerbyen',
+          'Sædding',
+          'Vester Nebel',
+        ],
+      },
+    ];
+
+    for (const cityData of citiesWithNeighborhoods) {
+      // Create and save the city
+      const city = cityRepository.create({
+        name: cityData.name,
+        country: cityData.country,
+      });
+      const savedCity = await cityRepository.save(city);
+
+      // Create neighborhoods and locations for the city
+      for (const neighborhoodName of cityData.neighborhoods) {
+        const neighborhood = neighborhoodRepository.create({
+          name: neighborhoodName,
+          city: savedCity, // Set the city relationship
+        });
+        const savedNeigborhood =
+          await neighborhoodRepository.save(neighborhood);
+
+        // Create 10 meeting rooms per neighborhood
+        for (let i = 0; i < 10; i++) {
+          const location = locationRepository.create({
+            city: savedCity,
+            neighborhood: savedNeigborhood,
+            postalCode: Math.floor(5000 + Math.random() * 4000), // Random Danish postal code (5000–8999)
+            lon: parseFloat((8 + Math.random() * 4).toFixed(6)), // Longitude within Denmark
+            lat: parseFloat((54.5 + Math.random() * 1.5).toFixed(6)), // Latitude within Denmark
+          });
+          const savedLocation = await locationRepository.save(location);
+
+          const gallery: Gallery = {
+            images: [
+              { image: 'image_1_url', category: GalleryImageCategory.PRIMARY },
+              {
+                image: 'image_2_url',
+                category: GalleryImageCategory.SECONDARY,
+              },
+              { image: 'image_3_url', category: GalleryImageCategory.TERTIARY },
+            ],
+          };
+
+          const host: Host = {
+            id: '1',
+            firstName: 'John',
+            lastName: 'Doe',
+            image: 'path_to_host_image',
+          };
+
+          const amenities: Amenity[] = [
+            {
+              icon: 'wifi_icon.png',
+              name: 'Wi-Fi',
+              description: 'High-speed internet',
+            },
+            {
+              icon: 'projector_icon.png',
+              name: 'Projector',
+              description: 'HD projector available',
+            },
+          ];
+
+          const activities: MeetingRoomActivity[] = [
+            { name: 'Presentation', distance: Math.random() * 10 },
+            { name: 'Workshop', distance: Math.random() * 10 },
+          ];
+
+          // Create pricing plan for meeting room
+          const pricingPlanTypes = [
+            PricingPlanType.PER_PERSON,
+            PricingPlanType.PEER_MEETING_ROOM,
+          ];
+          const currencies = ['DKK', 'EUR', 'USD'];
+
+          const pricingPlans: PricingPlan[] = [];
+
+          // Create FULL_DAY and/or HALF_DAY pricing plans
+          const createFullDay = Math.random() > 0.5;
+          const createHalfDay = Math.random() > 0.5 || !createFullDay;
+
+          if (createFullDay) {
+            const fullDayPricingPlan = pricingPlanRepository.create({
+              type: pricingPlanTypes[
+                Math.floor(Math.random() * pricingPlanTypes.length)
+              ],
+              reservationType: ReservationType.FULL_DAY,
+              amount: parseFloat((Math.random() * 1000 + 300).toFixed(2)), // Random full-day rate between 300 and 1300
+              currency:
+                currencies[Math.floor(Math.random() * currencies.length)],
+              reservationConstraints: {
+                minimumCharge: parseFloat(
+                  (Math.random() * 200 + 100).toFixed(2),
+                ), // Minimum charge between 100 and 300
+                length: 8, // Full-day length in hours
+              },
+            });
+            const pricingPlan =
+              await pricingPlanRepository.save(fullDayPricingPlan);
+            pricingPlans.push(pricingPlan);
+          }
+
+          if (createHalfDay) {
+            const halfDayPricingPlan = pricingPlanRepository.create({
+              type: pricingPlanTypes[
+                Math.floor(Math.random() * pricingPlanTypes.length)
+              ],
+              reservationType: ReservationType.HALF_DAY,
+              amount: parseFloat((Math.random() * 500 + 150).toFixed(2)), // Random half-day rate between 150 and 650
+              currency:
+                currencies[Math.floor(Math.random() * currencies.length)],
+              reservationConstraints: {
+                minimumCharge: parseFloat(
+                  (Math.random() * 150 + 75).toFixed(2),
+                ), // Minimum charge between 75 and 225
+                length: 4, // Half-day length in hours
+              },
+            });
+            const pricingPlan =
+              await pricingPlanRepository.save(halfDayPricingPlan);
+            pricingPlans.push(pricingPlan);
+          }
+
+          // get random cancellation policy
+          const savedCancelationPolicy =
+            savedCancelationPolicies[
+              Math.floor(Math.random() * cancellationPolicies.length)
+            ];
+
+          // Randomly select 3 styles
+          const selectedStyles = [
+            'professional',
+            'casual',
+            'privacy',
+            'creative',
+            'lively',
+          ]
+            .sort(() => 0.5 - Math.random())
+            .slice(0, 3);
+
+          const meetingRoom = meetingRoomRepository.create({
+            name: `Meeting Room ${i + 1} in ${neighborhoodName}`,
+            about: `A versatile meeting room located in ${neighborhoodName}, perfect for various events.`,
+            gallery,
+            primaryLocation: savedLocation, // Set the primary location
+            secondaryLocation: savedLocation, // Set the secondary location (or use another one)
+            capacity: Math.floor(Math.random() * 10 + 10), // Random capacity (10 to 20)
+            size: Math.floor(Math.random() * 30 + 20), // Random size (20 to 50 m²)
+            availability: {
+              '2025-01-24': { available: true, from: '09:00', to: '17:00' },
+            },
+            host,
+            pricingPlans,
+            amenities,
+            addOns: [
+              {
+                id: '1',
+                name: 'Coffee',
+                descriptions: 'Fresh coffee for guests',
+                icon: 'coffee_icon.png',
+                price: { amount: 10, currency: 'DKK' },
+              },
+            ],
+            styles: selectedStyles as unknown as any,
+            transportation: [{ name: 'Metro', distance: Math.random() * 2 }],
+            activities,
+            transitionTime: Math.floor(Math.random() * 15 + 5), // Random transition time (5 to 20 minutes)
+            cancellationPolicy: savedCancelationPolicy,
+            venueOfferings: getRandomVenueOffers(),
+            eventTypes: getRandomEventTypes(),
+            accessibiltyAndCertifications:
+              getRandomAccessibilityAndCertifications(),
+          });
+
+          await meetingRoomRepository.save(meetingRoom); // Save the meeting room
+        }
+      }
+    }
+    console.log('Database seeding completed!');
+  } catch (error) {
+    console.error('Error during database seeding:', error);
+  }
+};

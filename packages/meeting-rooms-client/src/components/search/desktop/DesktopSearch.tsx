@@ -1,0 +1,74 @@
+'use client';
+
+import { DesktopHowMany } from '@/components/search/desktop/DesktopHowMany';
+import { DesktopWhen } from '@/components/search/desktop/DesktopWhen';
+import { IconButton } from '@ui/IconButton';
+import { usePathname, useRouter } from 'next/navigation';
+import { DesktopWhere } from '@/components/search/desktop/DesktopWhere';
+import { useContext, useRef } from 'react';
+import { SearchContext } from '@/providers/SearchProvider';
+import { SearchColumnsEnum } from '@/enums/search-columns.enum';
+import { useClickOutside } from '@/app/[locale]/(shared)/hooks/useClickOutside';
+import classNames from 'classnames';
+import { useIsTablet } from '@/app/[locale]/(shared)/hooks/useIsTablet';
+
+export const DesktopSearch = () => {
+  const router = useRouter();
+  const searchBarRef = useRef<HTMLDivElement>(null);
+  const {
+    activeColumn,
+    setActiveColumn,
+    location,
+    numberOfGuests,
+    date,
+    isSearchbarActive,
+    setIsSearchbarActive,
+    searchLocationInput
+  } = useContext(SearchContext);
+
+  useClickOutside(searchBarRef, () => {
+    setActiveColumn(SearchColumnsEnum.None);
+    setIsSearchbarActive(false);
+  });
+
+  const onSearch = (): void => {
+    setActiveColumn(SearchColumnsEnum.None);
+    router.push('/browse');
+  };
+
+  const noLocation = !location?.city.length && !searchLocationInput.length;
+  const noWhen = !date;
+  const noHowMany = !numberOfGuests;
+
+  const hideSearchColumns =
+    activeColumn === SearchColumnsEnum.None && !isSearchbarActive && noLocation && noWhen && noHowMany;
+
+  const isBrowsePage = usePathname().includes('browse');
+  const isTablet = useIsTablet();
+
+  const styles = classNames(['p-2 pl-6 flex rounded-full items-center justify-between bg-white'], {
+    'w-[660px] h-[48px] hidden tablet:flex  border border-nebula-200': isBrowsePage,
+    'w-[800px] h-[56px] shadow-search': !isBrowsePage,
+    'w-[500px]': isBrowsePage && isTablet
+  });
+
+  return (
+    <div ref={searchBarRef} className={styles}>
+      <div className="flex flex-grow items-center">
+        <DesktopWhere />
+      </div>
+
+      <div className="flex gap-2 items-center">
+        {!hideSearchColumns && (
+          <>
+            <DesktopWhen />
+            <DesktopHowMany />
+          </>
+        )}
+        <div className="ml-2">
+          <IconButton onClick={onSearch} size={isBrowsePage ? 'sm': 'regular'} icon="search.svg" />
+        </div>
+      </div>
+    </div>
+  );
+};

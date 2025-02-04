@@ -1,0 +1,62 @@
+import { Separator } from '@ui/Separator';
+import { useContext, useRef } from 'react';
+import { AuthenticationContext } from '@/providers/AuthenticationProvider';
+import { useTranslation } from 'react-i18next';
+import { useClickOutside } from '@/app/[locale]/(shared)/hooks/useClickOutside';
+
+interface IProps {
+  closeDropdown: () => void;
+}
+
+export const LoggedInDropdown = ({ closeDropdown }: IProps) => {
+  const { user, logout } = useContext(AuthenticationContext);
+  const { t } = useTranslation();
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useClickOutside(dropdownRef, () => {
+    setTimeout(() => {
+      closeDropdown();
+    }, 100)
+  });
+
+  return (
+    <div
+      ref={dropdownRef}
+      className="absolute bg-white z-50 py-2 shadow-elevationMd rounded-sm w-[240px] right-3 top-[88px]"
+    >
+      <div className="py-3 px-4">
+        <p className="text-placeholder text-label-sm font-semibold">
+          {t('common:nav.hi')} {user?.firstName}
+        </p>
+      </div>
+
+      <div className="py-3 px-4 cursor-pointer hover:bg-slate-50 active:bg-zinc-100">
+        <p className="text-label-sm text-strong">{t('common:nav.myBookings')}</p>
+      </div>
+
+      <div className="py-3 px-4 cursor-pointer hover:bg-slate-50 active:bg-zinc-100 ">
+        <p className="text-label-sm text-strong">{t('common:nav.savedSpaces')}</p>
+      </div>
+
+      <div className="py-1.5">
+        <Separator type="horizontal" />
+      </div>
+
+      <div className="py-3 px-4 cursor-pointer hover:bg-slate-50 active:bg-zinc-100">
+        <p className="text-label-sm text-strong">{t('common:nav.myAccount')}</p>
+      </div>
+
+      <div className="py-3 px-4 cursor-pointer hover:bg-slate-50 active:bg-zinc-100">
+        <p
+          className="text-label-sm text-strong"
+          onClick={() => {
+            logout();
+            closeDropdown();
+          }}
+        >
+          {t('authentication:signOut')}
+        </p>
+      </div>
+    </div>
+  );
+};

@@ -1,0 +1,18 @@
+:root {
+  .rdp-month {
+    thead {
+      text-align: center;
+    }
+
+    tbody:before {
+      line-height: 16px;
+      content: '\200C';
+    }
+  }
+
+  .rdp-nav {
+    button:disabled {
+      opacity: 20%;
+    }
+  }
+}

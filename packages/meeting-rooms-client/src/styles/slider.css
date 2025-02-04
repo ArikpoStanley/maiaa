@@ -1,0 +1,22 @@
+:root {
+  .rc-slider-rail {
+    height: 2px;
+  }
+
+  .rc-slider-handle:hover {
+    background-color: #f1f5f9 !important;
+  }
+
+  .rc-slider-handle:active {
+    box-shadow: none !important;
+  }
+
+  .rc-slider-handle-dragging {
+    border: 2px solid #e2e8f0 !important;
+    box-shadow: none !important;
+  }
+
+  .rc-slider {
+    padding: 0;
+  }
+}

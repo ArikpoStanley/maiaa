@@ -1,0 +1,26 @@
+import { CANCELLATION_POLICIES } from '@/app/[locale]/browse/constants/cancellation-policies';
+import { useTranslation } from 'react-i18next';
+
+export const CancellationPolicies = () => {
+  const { t } = useTranslation();
+
+  return (
+    <div className="p-6">
+      {CANCELLATION_POLICIES.map((policy, policyIndex) => (
+        <div key={policy.title}>
+          <p className="text-label-md font-semibold text-strong">{t(policy.title)}</p>
+          {policy.descriptions.map((description, descriptionIndex) => {
+            const isLastDescription =
+              policyIndex === CANCELLATION_POLICIES.length - 1 && descriptionIndex === policy.descriptions.length - 1;
+
+            return (
+              <p key={descriptionIndex} className={`text-body-sm text-strong ${!isLastDescription ? 'mb-6' : ''}`}>
+                {t(description)}
+              </p>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+};

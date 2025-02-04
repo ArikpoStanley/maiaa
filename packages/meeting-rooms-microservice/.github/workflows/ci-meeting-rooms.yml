@@ -1,0 +1,74 @@
+name: CI - Meeting Rooms Microservice
+
+on:
+  push:
+    branches:
+      - '*'
+  pull_request:
+    branches:
+      - '*'
+
+jobs:
+  build-and-test-meeting-rooms:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:latest
+        ports:
+          - 5432:5432
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: meeting-rooms
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build project
+        run: npm run build:dev
+
+      - name: Run tests (unit and e2e)
+        env:
+          CI: 'true'
+        run: npm test && npm run test:e2e:ci
+        continue-on-error: true
+        id: test-results
+
+      - name: Notify developer on failure via GitHub Issue
+        if: steps.test-results.outcome == 'failure'
+        uses: actions/github-script@v6
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const issueTitle = `CI/CD Pipeline Failed: ${context.workflow}`;
+            const issueBody = `The CI/CD pipeline failed for commit ${context.sha} on branch ${context.ref}. Please check the logs for more details.`;
+            const { data: issues } = await github.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open'
+            });
+            const issueExists = issues.find(issue => issue.title === issueTitle);
+            if (!issueExists) {
+              await github.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title: issueTitle,
+                body: issueBody
+              });
+            }
+              

@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  idms-service:
+    image: ${AWS_ACCOUNT_ID}.dkr.ecr.eu-central-1.amazonaws.com/idms-service:latest
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=${PORT}
+      - CALLBACK_HOST=${CALLBACK_HOST}
+      - CALLBACK_PORT=${CALLBACK_PORT}
+      - LOG_LEVEL=${LOG_LEVEL}
+      - COGNITO_API_VERSION=${COGNITO_API_VERSION}
+      - COGNITO_REGION=${COGNITO_REGION}
+      - COGNITO_CLIENT_ID=${COGNITO_CLIENT_ID}
+      - COGNITO_CLIENT_SECRET=${COGNITO_CLIENT_SECRET}
+      - COGNITO_USER_POOL_ID=${COGNITO_USER_POOL_ID}
+      - COGNITO_USER_POOL_DOMAIN=${COGNITO_USER_POOL_DOMAIN}
+      - AWS_REGION=${AWS_REGION}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      - CLIENT_HOST=${CLIENT_HOST}
+      - CLIENT_PORT=${CLIENT_PORT}
+      - CRON_CLEANUP_USERS=${CRON_CLEANUP_USERS}
+    networks:
+      - app-network
+networks:
+  app-network:
+    driver: bridge
