@@ -1,90 +1,14 @@
-name: Deploy IDMS-Service to EC2
+name: Deploy IDMS Service
 
 on:
   push:
     branches:
-      - SCRUM-54-ci/cd-setup
-      - development
-  pull_request:
-    branches:
-      - development
+      - staging
 
 jobs:
-  deploy:
+  build-deploy:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
-
-    - name: Set up Docker Buildx
-      uses: docker/setup-buildx-action@v3
-
-    - name: Configure AWS credentials
-      uses: aws-actions/configure-aws-credentials@v3
-      with:
-        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-        aws-region: eu-central-1
-
-    - name: Log in to Amazon ECR
-      run: |
-        aws ecr get-login-password --region eu-central-1 | docker login --username AWS --password-stdin ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.eu-central-1.amazonaws.com
-
-    - name: Create ECR repository (if not exists)
-      run: |
-        aws ecr describe-repositories --repository-names idms-service || \
-        aws ecr create-repository --repository-name idms-service
-
-    # Build, Tag, and Push IDMS-Service Image
-    - name: Build and Push IDMS-Service Image
-      run: |
-        docker build -t idms-service .
-        docker tag idms-service:latest ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.eu-central-1.amazonaws.com/idms-service:latest
-        docker push ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.eu-central-1.amazonaws.com/idms-service:latest
-
-    # Transfer docker-compose.yml to EC2 from GitHub Actions environment
-    - name: Transfer docker-compose.yml to EC2
-      env:
-        SSH_PRIVATE_KEY: ${{ secrets.EC2_SSH_KEY }}
-        HOST: ${{ secrets.EC2_HOST }}
-        USERNAME: ec2-user
-      run: |
-        echo "$SSH_PRIVATE_KEY" > private_key.pem
-        chmod 600 private_key.pem
-
-        echo "Transferring docker-compose.yml to EC2"
-        scp -o StrictHostKeyChecking=no -i private_key.pem ./docker-compose.yml $USERNAME@$HOST:/home/ec2-user/idms-service/docker-compose.yml
-
-    # SSH into EC2 and run Docker commands
-    - name: Deploy to EC2
-      env:
-        SSH_PRIVATE_KEY: ${{ secrets.EC2_SSH_KEY }}
-        HOST: ${{ secrets.EC2_HOST }}
-        USERNAME: ec2-user
-        AWS_ACCOUNT_ID: ${{ secrets.AWS_ACCOUNT_ID }}
-      run: |
-        echo "$SSH_PRIVATE_KEY" > private_key.pem
-        chmod 600 private_key.pem
-        ssh -o StrictHostKeyChecking=no -i private_key.pem -t $USERNAME@$HOST << EOF
-          # Ensure the directory exists
-          mkdir -p /home/ec2-user/idms-service
-
-          # Navigate to the directory
-          cd /home/ec2-user/idms-service
-
-          echo "Logging in to Amazon ECR"
-          aws ecr get-login-password --region eu-central-1 | docker login --username AWS --password-stdin ${AWS_ACCOUNT_ID}.dkr.ecr.eu-central-1.amazonaws.com
-          
-          echo "Removing old Docker image if it exists"
-          docker rmi ${AWS_ACCOUNT_ID}.dkr.ecr.eu-central-1.amazonaws.com/idms-service:latest || true
-          
-          echo "Pulling latest Docker image for IDMS-Service"
-          docker pull ${AWS_ACCOUNT_ID}.dkr.ecr.eu-central-1.amazonaws.com/idms-service:latest
-
-          echo "Bringing down existing containers"
-          docker-compose down
-
-          echo "Bringing up the IDMS-Service"
-          AWS_ACCOUNT_ID=${AWS_ACCOUNT_ID} docker-compose up -d
-        EOF
+      - name: Echo Test
+        run: echo "working"
