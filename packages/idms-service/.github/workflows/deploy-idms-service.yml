@@ -1,0 +1,14 @@
+name: Deploy IDMS Service
+
+on:
+  push:
+    branches:
+      - staging
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Echo Test
+        run: echo "working"
