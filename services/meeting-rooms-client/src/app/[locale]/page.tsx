@@ -1,0 +1,26 @@
+import { HandleHomePageAuth } from '@/components/HandleHomePageAuth';
+import { LandingPage } from '@/app/[locale]/_components/LandingPage';
+import { ReadAuthQueryParams } from '@/app/[locale]/_components/ReadAuthQueryParams';
+
+interface IProps {
+  searchParams: Promise<{
+    accessToken?: string;
+    idToken?: string;
+    email?: string;
+    code?: string;
+    type?: string;
+  }>;
+}
+
+export default async function Home(props: IProps) {
+  const searchParams = await props.searchParams;
+  return (
+    <>
+      {searchParams.idToken && searchParams.accessToken && (
+        <HandleHomePageAuth accessToken={searchParams.accessToken} />
+      )}
+      <LandingPage />
+      <ReadAuthQueryParams email={searchParams.email} code={searchParams.code} type={searchParams.type} />
+    </>
+  );
+}

@@ -1,0 +1,611 @@
+openapi: 3.0.3
+info:
+  title: Your API Title
+  description: Description of your API
+  version: 1.0.0
+servers:
+  - url: /api/v1
+paths:
+  /meeting-rooms:
+    get:
+      summary: Get all meeting rooms
+      responses:
+        '200':
+          description: A list of meeting rooms
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MeetingRoom'
+    post:
+      summary: Create a new meeting room
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateMeetingRoomDTO'
+      responses:
+        '201':
+          description: Created
+        '400':
+          description: Bad request
+        '500':
+          description: Internal server error
+  /meeting-rooms/{id}:
+    get:
+      summary: Get a meeting room by ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A meeting room object
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MeetingRoom'
+        '404':
+          description: Meeting room not found
+        '500':
+          description: Internal server error
+    put:
+      summary: Update a meeting room by ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateMeetingRoomDTO'
+      responses:
+        '200':
+          description: Updated
+        '400':
+          description: Bad request
+        '404':
+          description: Meeting room not found
+        '500':
+          description: Internal server error
+    delete:
+      summary: Delete a meeting room by ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Deleted
+        '404':
+          description: Meeting room not found
+        '500':
+          description: Internal server error
+components:
+  schemas:
+    MeetingRoom:
+      type: object
+      properties:
+        id: 
+          type: string
+        name:
+          type: string
+    CreateMeetingRoomDTO:
+      type: object
+      properties:
+        name:
+          type: string
+        about:
+          type: string
+        gallery:
+          type: array
+          items:
+            type: object
+            properties:
+              image:
+                type: string
+              category:
+                type: string
+                enum:
+                  - primary
+                  - secondary
+                  - tertiary
+                  - other
+        primaryLocation:
+          type: object
+          properties:
+            city:
+              type: string
+            country:
+              type: string
+            postalCode:
+              type: integer
+            lon:
+              type: number
+            lat:
+              type: number
+            neighborhood:
+              type: string
+        secondaryLocation:
+          type: object
+          properties:
+            city:
+              type: string
+            country:
+              type: string
+            postalCode:
+              type: integer
+            lon:
+              type: number
+            lat:
+              type: number
+            neighborhood:
+              type: string
+        capacity:
+          type: integer
+        availability:
+          type: object
+          properties:
+            monday:
+              $ref: '#/components/schemas/DayAvailability'
+            tuesday:
+              $ref: '#/components/schemas/DayAvailability'
+            wednesday:
+              $ref: '#/components/schemas/DayAvailability'
+            thursday:
+              $ref: '#/components/schemas/DayAvailability'
+            friday:
+              $ref: '#/components/schemas/DayAvailability'
+            saturday:
+              $ref: '#/components/schemas/DayAvailability'
+            sunday:
+              $ref: '#/components/schemas/DayAvailability'
+        size:
+          type: integer
+        host:
+          type: object
+          properties:
+            id:
+              type: string
+            firstName:
+              type: string
+            lastName:
+              type: string
+            image:
+              type: string
+        pricing:
+          type: object
+          properties:
+            options:
+              type: object
+              properties:
+                scheme:
+                  type: string
+                  enum:
+                    - per-meeting-room
+                    - per-person
+                type:
+                  type: string
+                  enum:
+                    - hourly
+                    - half/full-day
+            hourly:
+              type: object
+              properties:
+                rate:
+                  type: object
+                  properties:
+                    amount:
+                      type: number
+                    currency:
+                      type: string
+                minimumHours:
+                  type: integer
+                minimumCharge:
+                  type: object
+                  properties:
+                    amount:
+                      type: number
+                    currency:
+                      type: string
+            halfFullDay:
+              type: object
+              properties:
+                half:
+                  type: object
+                  properties:
+                    length:
+                      type: integer
+                    rate:
+                      type: object
+                      properties:
+                        amount:
+                          type: number
+                        currency:
+                          type: string
+                    minimumCharge:
+                      type: object
+                      properties:
+                        amount:
+                          type: number
+                        currency:
+                          type: string
+                full:
+                  type: object
+                  properties:
+                    length:
+                      type: integer
+                    rate:
+                      type: object
+                      properties:
+                        amount:
+                          type: number
+                        currency:
+                          type: string
+                    minimumCharge:
+                      type: object
+                      properties:
+                        amount:
+                          type: number
+                        currency:
+                          type: string
+        amenities:
+          type: array
+          items:
+            type: object
+            properties:
+              icon:
+                type: string
+              name:
+                type: string
+              description:
+                type: string
+        addOns:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              name:
+                type: string
+              descriptions:
+                type: string
+              icon:
+                type: string
+              price:
+                type: object
+                properties:
+                  amount:
+                    type: number
+                  currency:
+                    type: string
+        mood:
+          type: array
+          items:
+            type: string
+            enum:
+              - professional
+              - casual
+              - privacy
+              - creative
+              - lively
+        transportation:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              distance:
+                type: number
+        activities:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              distance:
+                type: number
+        transitionTime:
+          type: number
+        cancellationPolicy:
+          type: object
+          properties:
+            name:
+              type: string
+            duration:
+              type: object
+              properties:
+                amount:
+                  type: number
+                unit:
+                  type: string
+                  enum:
+                    - hours
+                    - days
+      required:
+        - name
+        - about
+        - gallery
+        - primaryLocation
+        - secondaryLocation
+        - capacity
+        - availability
+        - size
+        - host
+        - pricing
+        - amenities
+        - addOns
+        - mood
+        - transportation
+        - activities
+        - transitionTime
+        - cancellationPolicy
+    UpdateMeetingRoomDTO:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        about:
+          type: string
+        gallery:
+          type: array
+          items:
+            type: object
+            properties:
+              image:
+                type: string
+              category:
+                type: string
+                enum:
+                  - primary
+                  - secondary
+                  - tertiary
+                  - other
+        primaryLocation:
+          type: object
+          properties:
+            city:
+              type: string
+            country:
+              type: string
+            postalCode:
+              type: integer
+            lon:
+              type: number
+            lat:
+              type: number
+            neighborhood:
+              type: string
+        secondaryLocation:
+          type: object
+          properties:
+            city:
+              type: string
+            country:
+              type: string
+            postalCode:
+              type: integer
+            lon:
+              type: number
+            lat:
+              type: number
+            neighborhood:
+              type: string
+        capacity:
+          type: integer
+        availability:
+          type: object
+          properties:
+            monday:
+              $ref: '#/components/schemas/DayAvailability'
+            tuesday:
+              $ref: '#/components/schemas/DayAvailability'
+            wednesday:
+              $ref: '#/components/schemas/DayAvailability'
+            thursday:
+              $ref: '#/components/schemas/DayAvailability'
+            friday:
+              $ref: '#/components/schemas/DayAvailability'
+            saturday:
+              $ref: '#/components/schemas/DayAvailability'
+            sunday:
+              $ref: '#/components/schemas/DayAvailability'
+        size:
+          type: integer
+        host:
+          type: object
+          properties:
+            id:
+              type: string
+            firstName:
+              type: string
+            lastName:
+              type: string
+            image:
+              type: string
+        pricing:
+          type: object
+          properties:
+            options:
+              type: object
+              properties:
+                scheme:
+                  type: string
+                  enum:
+                    - per-meeting-room
+                    - per-person
+                type:
+                  type: string
+                  enum:
+                    - hourly
+                    - half/full-day
+            hourly:
+              type: object
+              properties:
+                rate:
+                  type: object
+                  properties:
+                    amount:
+                      type: number
+                    currency:
+                      type: string
+                minimumHours:
+                  type: integer
+                minimumCharge:
+                  type: object
+                  properties:
+                    amount:
+                      type: number
+                    currency:
+                      type: string
+            halfFullDay:
+              type: object
+              properties:
+                half:
+                  type: object
+                  properties:
+                    length:
+                      type: integer
+                    rate:
+                      type: object
+                      properties:
+                        amount:
+                          type: number
+                        currency:
+                          type: string
+                    minimumCharge:
+                      type: object
+                      properties:
+                        amount:
+                          type: number
+                        currency:
+                          type: string
+                full:
+                  type: object
+                  properties:
+                    length:
+                      type: integer
+                    rate:
+                      type: object
+                      properties:
+                        amount:
+                          type: number
+                        currency:
+                          type: string
+                    minimumCharge:
+                      type: object
+                      properties:
+                        amount:
+                          type: number
+                        currency:
+                          type: string
+        amenities:
+          type: array
+          items:
+            type: object
+            properties:
+              icon:
+                type: string
+              name:
+                type: string
+              description:
+                type: string
+        addOns:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              name:
+                type: string
+              descriptions:
+                type: string
+              icon:
+                type: string
+              price:
+                type: object
+                properties:
+                  amount:
+                    type: number
+                  currency:
+                    type: string
+        mood:
+          type: array
+          items:
+            type: string
+            enum:
+              - professional
+              - casual
+              - privacy
+              - creative
+              - lively
+        transportation:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              distance:
+                type: number
+        activities:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              distance:
+                type: number
+        transitionTime:
+          type: number
+        cancellationPolicy:
+          type: object
+          properties:
+            name:
+              type: string
+            duration:
+              type: object
+              properties:
+                amount:
+                  type: number
+                unit:
+                  type: string
+                  enum:
+                    - hours
+                    - days
+      required:
+        - id
+        - name
+        - about
+        - gallery
+        - primaryLocation
+        - secondaryLocation
+        - capacity
+        - availability
+        - size
+        - host
+        - pricing
+        - amenities
+        - addOns
+        - mood
+        - transportation
+        - activities
+        - transitionTime
+        - cancellationPolicy

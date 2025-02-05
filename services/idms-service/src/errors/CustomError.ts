@@ -1,0 +1,13 @@
+export class CustomError extends Error {
+  public status: number;
+  public details: string[];
+
+  constructor(
+    { message, status }: { message: string; status: number },
+    details: string[] = []
+  ) {
+    super(message);
+    this.status = status;
+    this.details = details;
+  }
+}

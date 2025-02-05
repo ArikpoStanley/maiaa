@@ -1,0 +1,27 @@
+## OIDC configuration maintenance
+
+- linkedin and microsoft secrets for OIDC client have expiration date and they need to be renewed once a year.
+
+
+## Google OIDC
+
+- ask Wiliam to create google account. 
+- then recreate Google OIDC configuration
+
+## Linkedin OIDC
+
+- Ask Wiliam to create developer account on Linkedin instead of mine
+- Ask Wiliam to create page on Linkedin
+- update Linkedin client 
+
+
+## Microsoft OIDC
+
+- Ask Wiliam to create developer account on Microsoft
+- use this account to update settings in cognito
+
+- crete Azure Account so we can use Microsoft OIDC
+
+## Apple OIDC
+
+- ask Wiliam to create developer account, and provide credentials for user on this platform

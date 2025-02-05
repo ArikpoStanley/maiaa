@@ -1,0 +1,37 @@
+import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
+import { validate } from './config/config.validator';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { MeetingRoomsSearchModule } from './meeting-rooms-search/meeting-rooms-search.module';
+import { TypeOrmConfigService } from './database/typeOrmConfigService';
+import { MeetingRoomsModule } from './meeting-rooms/meeting-rooms.module';
+import { GeoModule } from './geo/geo.module';
+import { CancellationPolicyModule } from './cancellation-policy/cancellation-policy.module';
+import { AmenityModule } from './amenity/amenity.module';
+import { ActivityModule } from './activity/activity.module';
+import { PricingPlanModule } from './pricing/pricing-plan/pricing-plan.module';
+import { IdmsModule } from './idms/idms.module';
+
+@Module({
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: [`.env.${process.env.NODE_ENV}`, '.env'],
+      validate: validate,
+    }),
+    TypeOrmModule.forRootAsync({
+      imports: [ConfigModule],
+      useClass: TypeOrmConfigService,
+    }),
+    MeetingRoomsSearchModule,
+    MeetingRoomsModule,
+    GeoModule,
+    PricingPlanModule,
+    CancellationPolicyModule,
+    AmenityModule,
+    ActivityModule,
+    IdmsModule,
+  ],
+  providers: [],
+})
+export class AppModule {}

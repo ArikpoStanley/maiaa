@@ -5,42 +5,41 @@ on:
     branches:
       - staging
     paths:
-      - 'packages/meeting-rooms-client/**'
+      - "services/meeting-rooms-client/**"
 
 jobs:
-  build-test-deploy:
+  build-deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Code (with submodules)
+      - name: Checkout Repository (with all folders)
         uses: actions/checkout@v4
-        with:
-          submodules: true
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: "18"
 
       - name: Install Dependencies
-        run: |
-          cd packages/meeting-rooms-client
-          npm ci
+        working-directory: services/meeting-rooms-client
+        run: npm ci
 
-      - name: Lint and Format Check
-        run: |
-          cd packages/meeting-rooms-client
-          npm run lint
-          npm run format-check
+      - name: Build the Application
+        working-directory: services/meeting-rooms-client
+        run: npm run build
 
-      - name: Build Application
-        run: |
-          cd packages/meeting-rooms-client
-          npm run build
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v3
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: eu-central-1
 
-      - name: Deploy with AWS Copilot
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      - name: Install Copilot
         run: |
-          cd copilot
-          copilot svc deploy --name meeting-rooms-client --env staging
+          curl -Lo copilot-cli "https://github.com/aws/copilot-cli/releases/latest/download/copilot-linux"
+          chmod +x copilot-cli
+          sudo mv copilot-cli /usr/local/bin/copilot
+
+      - name: Deploy to Staging with Copilot
+        run: |
+          copilot deploy --name idms-service --env staging
