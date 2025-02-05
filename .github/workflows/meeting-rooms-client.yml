@@ -42,4 +42,4 @@ jobs:
 
       - name: Deploy to Staging with Copilot
         run: |
-          copilot deploy --name idms-service --env staging
+          copilot deploy --name maiaa-meetings-client --env staging
