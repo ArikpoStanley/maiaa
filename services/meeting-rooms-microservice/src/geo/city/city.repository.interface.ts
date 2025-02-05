@@ -1,4 +1,4 @@
-import { City } from '../city/city.model';
+import { City } from './city.model';
 
 export interface CityRepository {
   findOneById(id: string): Promise<City | null>;

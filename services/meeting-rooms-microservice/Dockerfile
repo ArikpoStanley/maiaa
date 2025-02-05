@@ -7,11 +7,11 @@ WORKDIR /usr/src/app
 # Copy package.json and package-lock.json to the working directory
 COPY package*.json ./
 
+# Install all dependencies, including cross-env
+RUN npm install --omit=optional
+
 # Copy the TypeScript configuration files
 COPY tsconfig*.json ./
-
-# Install Node.js dependencies
-RUN npm ci
 
 # Copy NestJS CLI configuration
 COPY nest-cli.json ./
@@ -26,4 +26,4 @@ EXPOSE 3001
 RUN npm run build
 
 # Command to run your application
-CMD [ "npm", "start:prod" ]
+CMD [ "npm", "run", "start:prod" ]

@@ -12,9 +12,9 @@ import { Host } from '../meeting-rooms/host/host.interface';
 import { Amenity } from '../amenity/amenity.model';
 import { MeetingRoomActivity } from '../meeting-rooms/activity/meeting-rooms-activitity.interface';
 import { MeetingRoom } from '../meeting-rooms/meeting-rooms.model';
-import { findAllAndDelete } from '../../test/setup/utils';
-import { VenueOffer } from '../../src/meeting-rooms/venue-offer/venue-offer.interface';
-import { AccessibiltyAndCertification } from '../../src/meeting-rooms/accessibility-and-certification/accessibility-and-certification.interface';
+// import { findAllAndDelete } from '../../test/setup/utils';
+import { VenueOffer } from '../meeting-rooms/venue-offer/venue-offer.interface';
+import { AccessibiltyAndCertification } from '../meeting-rooms/accessibility-and-certification/accessibility-and-certification.interface';
 
 // Function to create a list of 3 unique random VenueOffer objects
 function getRandomVenueOffers(): VenueOffer[] {
@@ -282,7 +282,7 @@ export const seedDatabase = async (dataSource: DataSource) => {
           // get random cancellation policy
           const savedCancelationPolicy =
             savedCancelationPolicies[
-              Math.floor(Math.random() * cancellationPolicies.length)
+            Math.floor(Math.random() * cancellationPolicies.length)
             ];
 
           // Randomly select 3 styles
@@ -337,5 +337,13 @@ export const seedDatabase = async (dataSource: DataSource) => {
     console.log('Database seeding completed!');
   } catch (error) {
     console.error('Error during database seeding:', error);
+  }
+};
+
+
+export const findAllAndDelete = async (repository: any) => {
+  const items = await repository.find(); // Find all items
+  for (const item of items) {
+    await repository.remove(item); // Remove each item individually
   }
 };
