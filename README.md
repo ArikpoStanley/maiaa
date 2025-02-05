@@ -51,12 +51,15 @@ Before you begin, make sure you have the following installed on your development
 
 - **[Docker Desktop](https://www.docker.com/products/docker-desktop)** (or Docker Engine)
 - **Docker Compose** (typically comes with Docker Desktop)
-- **Git**
+- **[Git](https://git-scm.com/)**
+
 
 Verify Docker is running by executing:
 
 ```bash
+
 docker --version
+
 docker compose version
 
 ```
@@ -65,9 +68,9 @@ docker compose version
 
 ### Clone the monorepo to your local machine:
 
-git clone https://github.com/maiaaIO/maiaa-monorepo.git
+```bash git clone https://github.com/maiaaIO/maiaa-monorepo.git
 cd maiaa-monorepo
-
+```
 
 ## Starting the Services
 
@@ -80,6 +83,7 @@ To view logs for a specific service (e.g., idms-service), run:
 
 
 ```bash
+
 docker compose logs -f idms-service
 
 ```
