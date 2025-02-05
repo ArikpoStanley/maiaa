@@ -29,7 +29,7 @@ export const MobileWhere = () => {
       />
 
       {searchLocationInput.length > 0 && (
-        <div className="shadow-elevationMd rounded-sm">
+        <div className="shadow-elevationMd rounded-sm border mt-2">
           <LocationInput cities={LOCATION_RESULTS.cities} neighbourhoods={LOCATION_RESULTS.neighborhoods} />
         </div>
       )}

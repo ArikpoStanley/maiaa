@@ -50,7 +50,10 @@ export const DesktopWhere = () => {
       />
 
       {activeColumn === SearchColumnsEnum.Where && (searchLocationInput.length > 0 || location) && (
-        <div className={`absolute shadow-search w-[318px] rounded-xl left-[-24px]`} style={{ top: top }}>
+        <div
+          className={`absolute shadow-search w-[318px] rounded-xl left-[-24px] ${isBrowsePage ? 'border' : ''}`}
+          style={{ top: top }}
+        >
           <LocationInput cities={LOCATION_RESULTS.cities} neighbourhoods={LOCATION_RESULTS.neighborhoods} />
         </div>
       )}

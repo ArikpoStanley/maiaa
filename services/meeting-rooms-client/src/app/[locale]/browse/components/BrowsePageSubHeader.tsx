@@ -3,10 +3,12 @@ import { Button } from '@ui/Button';
 import { useTranslation } from 'react-i18next';
 import { IconButton } from '@ui/IconButton';
 import { FiltersContext } from '@/providers/FiltersProvider';
-import React, { useContext, useEffect } from 'react';
+import React, { useContext } from 'react';
 import { SearchContext } from '@/providers/SearchProvider';
 import { AuthenticationContext, AuthModalType } from '@/providers/AuthenticationProvider';
 import { useScreenWidth } from '@/app/[locale]/(shared)/hooks/useScreenWidth';
+import { MapIcon } from '@/app/[locale]/(shared)/icons/MapIcon';
+import { FilterIcon } from '@/app/[locale]/(shared)/icons/FilterIcon';
 
 export const BrowsePageSubHeader = () => {
   const { t } = useTranslation();
@@ -22,26 +24,34 @@ export const BrowsePageSubHeader = () => {
   const headerWidth = document?.getElementById('meeting-rooms-list')?.offsetWidth;
 
   return (
-    <div className={`fixed top-90 bg-white ${isModalOpen ? 'z-10' : 'z-50'} `} style={{ width: headerWidth }}>
+    <div className={`fixed top-90 bg-white ${isModalOpen ? 'z-10' : 'z-30'} `} style={{ width: headerWidth }}>
       <div className="flex items-center justify-between mb-4 tablet:mb-8">
         <p className="text-default text-label-lg">
           {t('browse:weFound')} 10 {t('browse:locations')}
         </p>
 
         <div className="flex gap-4">
-          <Button className="hidden tablet:flex" label={t('browse:map')} icon="map-grey.svg" buttonType="secondary" />
+          <Button
+            className="hidden tablet:flex"
+            label={t('browse:map')}
+            iconFill="default"
+            icon={<MapIcon />}
+            buttonType="secondary"
+          />
           <Button
             onClick={() => setIsFiltersModalOpen(prev => !prev)}
             className="hidden tablet:flex"
             label={t('browse:filter')}
-            icon="filter-grey.svg"
+            iconFill="default"
+            icon={<FilterIcon />}
             buttonType="secondary"
           />
-          <IconButton className="tablet:hidden" icon="map.svg" size="lg" buttonType="secondary" />
+          <IconButton className="tablet:hidden" icon={<MapIcon />} fill="default" size="lg" buttonType="secondary" />
           <IconButton
             onClick={() => setIsFiltersModalOpen(prev => !prev)}
             className="tablet:hidden"
-            icon="filter-grey.svg"
+            fill="default"
+            icon={<FilterIcon />}
             size="lg"
             buttonType="secondary"
           />

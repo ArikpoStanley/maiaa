@@ -3,10 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { useContext, useState } from 'react';
 import { FilterSectionType } from '@/app/[locale]/browse/types/filter-section.type';
 import { FiltersContext } from '@/providers/FiltersProvider';
-import Image from 'next/image';
 import { Separator } from '@ui/Separator';
 import { useIsMobile } from '@/app/[locale]/(shared)/hooks/useIsMobile';
 import { FilterElementType } from '@/app/[locale]/browse/types/filter-element.type';
+import { IconButton } from '@ui/IconButton';
+import { InfoIcon } from '@/app/[locale]/(shared)/icons/InfoIcon';
 
 interface IProps {
   section: FilterSectionType;
@@ -23,16 +24,7 @@ export const FilterSection = ({ section, updateSelection }: IProps) => {
 
   const renderTooltip = () => {
     if (section.tooltip) {
-      return (
-        <Image
-          onClick={() => setIsCancellationPolicyModalOpen(true)}
-          className="cursor-pointer"
-          src={'icons/info.svg'}
-          alt="info"
-          width={14}
-          height={14}
-        />
-      );
+      return <IconButton buttonType="link" onClick={() => setIsCancellationPolicyModalOpen(true)} icon={<InfoIcon />} size="xs" />;
     }
   };
 

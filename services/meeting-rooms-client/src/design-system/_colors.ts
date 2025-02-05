@@ -1,4 +1,4 @@
-const MIDNIGHT_COLORS = {
+export const MIDNIGHT_COLORS = {
   DEFAULT: '#22213a',
   50: '#f2f4fb',
   100: '#e6ebf9',
@@ -12,7 +12,7 @@ const MIDNIGHT_COLORS = {
   900: '#403f70'
 };
 
-const NEBULA_COLORS = {
+export const NEBULA_COLORS = {
   DEFAULT: '#4b4d68',
   50: '#f5f6f9',
   100: '#e8eaf1',
@@ -69,7 +69,7 @@ const BONE_WHITE_COLORS = {
   950: '#33231c'
 };
 
-const BASE_GREEN_COLORS = {
+export const BASE_GREEN_COLORS = {
   DEFAULT: '#499f68',
   50: '#f0f9f3',
   100: '#daf1df',
@@ -97,7 +97,7 @@ const BASE_ORANGE_COLORS = {
   950: '#461402'
 };
 
-const BASE_RED_COLORS = {
+export const BASE_RED_COLORS = {
   DEFAULT: '#dd5147',
   50: '#fdf4f3',
   100: '#fbe6e5',

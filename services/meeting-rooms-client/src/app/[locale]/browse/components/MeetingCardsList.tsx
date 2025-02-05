@@ -10,7 +10,7 @@ export const MeetingCardsList = () => {
 
   return (
     <>
-      <div id={'meeting-rooms-list'} className="pt-20 grid grid-cols-1 gap-y-12 tablet:grid-cols-2 tablet:gap-x-12 tablet:gap-y-20 desktop:grid-cols-3">
+      <div id={'meeting-rooms-list'} className="z-10 pt-20 grid grid-cols-1 gap-y-12 tablet:grid-cols-2 tablet:gap-x-12 tablet:gap-y-20 desktop:grid-cols-3">
         {MEETING_ROOMS.map(meetingRoom => (
           <MeetingRoomCard meetingRoom={meetingRoom} key={meetingRoom.id} />
         ))}

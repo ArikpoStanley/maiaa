@@ -5,7 +5,7 @@ on:
     branches:
       - staging
     paths:
-      - "packages/idms-service/**"
+      - "services/idms-service/**"
 
 jobs:
   deploy:
@@ -23,7 +23,7 @@ jobs:
           node-version: "20"
 
       - name: Install Dependencies, Test, and Build
-        working-directory: packages/idms-service
+        working-directory: services/idms-service
         run: |
           npm ci
           npm run typecheck

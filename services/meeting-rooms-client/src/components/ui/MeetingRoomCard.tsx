@@ -4,6 +4,9 @@ import { MeetingRoomType } from '@/data/schemas/meeting-room';
 import { useTranslation } from 'react-i18next';
 import { IconButton } from '@ui/IconButton';
 import { Button } from '@ui/Button';
+import { ChevronLeftIcon } from '@/app/[locale]/(shared)/icons/ChevronLeftIcon';
+import { ChevronRightIcon } from '@/app/[locale]/(shared)/icons/ChevronRightIcon';
+import { HeartIcon } from '@/app/[locale]/(shared)/icons/HeartIcon';
 
 interface Props {
   meetingRoom: MeetingRoomType;
@@ -26,20 +29,22 @@ export const MeetingRoomCard = ({ meetingRoom }: Props) => {
           <IconButton
             buttonType="secondary"
             onClick={() => {}}
-            icon="chevron_left.svg"
+            fill="default"
+            icon={<ChevronLeftIcon />}
             className="opacity-0 translate-x-[-20px] group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 ease-out hover:bg-gray-200"
           />
           <IconButton
             buttonType="secondary"
             onClick={() => {}}
-            icon="chevron_right.svg"
+            fill="default"
+            icon={<ChevronRightIcon />}
             className="opacity-0 translate-x-[20px] group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 ease-out hover:bg-gray-200"
           />
         </div>
       </div>
       <div className="mt-4 flex justify-between items-end">
         <p className="text-strong text-display-xs font-medium">{meetingRoom.name}</p>
-        <IconButton icon="heart.svg" size="sm" onClick={() => {}} buttonType="secondary" />
+        <IconButton icon={<HeartIcon />} onClick={() => {}} buttonType="secondary" />
       </div>
       <p className="text-strong text-label-xs font-medium">
         {meetingRoom.location.neighborhood}, {meetingRoom.location.city}

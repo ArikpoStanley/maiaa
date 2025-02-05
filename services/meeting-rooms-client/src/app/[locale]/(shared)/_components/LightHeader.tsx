@@ -11,6 +11,9 @@ import Image from 'next/image';
 import { Button } from '@ui/Button';
 import { IconButton } from '@ui/IconButton';
 import { Avatar } from '@ui/Avatar';
+import { LanguageIcon } from '@/app/[locale]/(shared)/icons/LanguageIcon';
+import { MessagesIcon } from '@/app/[locale]/(shared)/icons/MessagesIcon';
+import { MenuIcon } from '@/app/[locale]/(shared)/icons/MenuIcon';
 
 export const HeaderLight = () => {
   const { t } = useTranslation();
@@ -46,15 +49,19 @@ export const HeaderLight = () => {
             <IconButton
               className={`tablet:hover:!bg-nebula !bg-transparent active:!bg-nebula ${!isUserLoggedIn ? 'tablet:mr-6' : ''}`}
               buttonType="link"
+              fill="white"
+              size="regular"
               onClick={() => setIsLanguageModalOpen(true)}
-              icon="language_white.svg"
+              icon={<LanguageIcon />}
             />
 
             {isUserLoggedIn ? (
               <>
                 <IconButton
                   className="tablet:hover:!bg-nebula !bg-transparent active:!bg-nebula"
-                  icon="messages_white.svg"
+                  icon={<MessagesIcon />}
+                  fill="white"
+                  size="regular"
                   buttonType="link"
                 />
                 <Avatar
@@ -71,7 +78,9 @@ export const HeaderLight = () => {
                     setIsDropdownOpen(prev => !prev);
                   }}
                   className="tablet:hidden !bg-transparent active:!bg-nebula"
-                  icon="menu.svg"
+                  icon={<MenuIcon />}
+                  fill="white"
+                  size="regular"
                   buttonType="link"
                 />
                 <div className="hidden tablet:flex gap-4">

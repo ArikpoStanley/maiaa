@@ -2,6 +2,8 @@ import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/re
 import React, { ReactElement } from 'react';
 import { IconButton } from '@ui/IconButton';
 import classNames from 'classnames';
+import { ChevronLeftIcon } from '@/app/[locale]/(shared)/icons/ChevronLeftIcon';
+import { CloseIcon } from '@/app/[locale]/(shared)/icons/CloseIcon';
 
 interface IProps {
   isOpen: boolean;
@@ -41,12 +43,12 @@ export const AuthModal = ({
           >
             {showBackButton && (
               <div className="absolute left-0 top-0 pl-4 pt-4">
-                <IconButton onClick={() => onGoBack && onGoBack()} icon="chevron_left.svg" size="regular" buttonType="link" />
+                <IconButton onClick={() => onGoBack && onGoBack()} icon={<ChevronLeftIcon />} size="regular" buttonType="link" />
               </div>
             )}
             {showCloseButton && (
               <div className="absolute right-0 top-0 pr-4 pt-4">
-                <IconButton onClick={onClose} icon="close.svg" size="regular" buttonType="link" />
+                <IconButton onClick={onClose} icon={<CloseIcon />} size="regular" buttonType="link" />
               </div>
             )}
 

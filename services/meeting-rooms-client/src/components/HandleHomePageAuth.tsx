@@ -9,7 +9,6 @@ interface IProps {
 }
 
 export const HandleHomePageAuth = ({ accessToken }: IProps) => {
-  console.log("Testing CI/CD");
   const { setIsUserLoggedIn } = useContext(AuthenticationContext);
   const router = useRouter();
 

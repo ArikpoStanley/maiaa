@@ -1,7 +1,7 @@
 'use client';
 
 import { SearchContext } from '@/providers/SearchProvider';
-import React, { useContext } from 'react';
+import React, { useContext, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@ui/Button';
 import { useRouter } from 'next/navigation';
@@ -11,9 +11,11 @@ import { DialogContent } from 'next/dist/client/components/react-dev-overlay/int
 import { MobileWhere } from '@/components/search/mobile/MobileWhere';
 import { MobileWhen } from '@/components/search/mobile/MobileWhen';
 import { MobileHowMany } from '@/components/search/mobile/MobileHowMany';
+import { CloseIcon } from '@/app/[locale]/(shared)/icons/CloseIcon';
 
 export const SearchModal = () => {
-  const { isSearchModalOpen, setIsSearchModalOpen } = useContext(SearchContext);
+  const { isSearchModalOpen, setIsSearchModalOpen, location } = useContext(SearchContext);
+  const ref = React.useRef<HTMLButtonElement>(null);
 
   const { t } = useTranslation();
   const router = useRouter();
@@ -27,6 +29,12 @@ export const SearchModal = () => {
     router.push('/browse');
   };
 
+  useEffect(() => {
+    if (ref.current) {
+      ref.current.setAttribute('style', 'background-color: #22213A');
+    }
+  }, [location]);
+
   return (
     <Dialog open={isSearchModalOpen} onClose={closeModal} className="relative z-10 animate-fade-in">
       <DialogBackdrop transition className="fixed inset-0 bg-slate-900 bg-opacity-50" />
@@ -38,14 +46,20 @@ export const SearchModal = () => {
           >
             <div className={`p-6 flex items-center`}>
               <p className="text-body-xl text-strong font-semibold">{t('common:search.findYourSpace')}</p>
-              <IconButton className="ml-auto" onClick={closeModal} icon="close.svg" size="regular" buttonType="link" />
+              <IconButton
+                className="ml-auto"
+                onClick={closeModal}
+                icon={<CloseIcon />}
+                size="regular"
+                buttonType="link"
+              />
             </div>
 
             <DialogContent className="px-4">
               <MobileWhere />
               <MobileWhen />
               <MobileHowMany />
-              <Button onClick={onSearch} className="mt-4" fluid label={t('common:search.search')} />
+              <Button ref={ref} onClick={onSearch} className={'mt-4'} fluid label={t('common:search.search')} />
             </DialogContent>
           </DialogPanel>
         </div>

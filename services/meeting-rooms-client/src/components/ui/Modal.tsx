@@ -5,6 +5,7 @@ import { IconButton } from '@ui/IconButton';
 import { DialogContent } from 'next/dist/client/components/react-dev-overlay/internal/components/Dialog';
 import { Button } from '@ui/Button';
 import { useTranslation } from 'react-i18next';
+import { CloseIcon } from '@/app/[locale]/(shared)/icons/CloseIcon';
 
 interface IProps {
   size: 'sm' | 'md' | 'lg';
@@ -58,7 +59,7 @@ export const Modal = ({
             {/*Header*/}
             <div className="py-3 pl-6 pr-4 border-b flex items-center">
               <p className="text-label-md text-strong font-semibold">{title}</p>
-              <IconButton className="ml-auto" onClick={onClose} icon="close.svg" size="regular" buttonType="link" />
+              <IconButton className="ml-auto" onClick={onClose} icon={<CloseIcon />} size="regular" buttonType="link" />
             </div>
 
             {/*Content*/}

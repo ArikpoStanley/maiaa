@@ -4,6 +4,8 @@ import { SearchContext } from '@/providers/SearchProvider';
 import { useClickOutside } from '@/app/[locale]/(shared)/hooks/useClickOutside';
 import { useIsMobile } from '@/app/[locale]/(shared)/hooks/useIsMobile';
 import { usePathname } from 'next/navigation';
+import { MinusIcon } from '@/app/[locale]/(shared)/icons/MinusIcon';
+import { PlusIcon } from '@/app/[locale]/(shared)/icons/PlusIcon';
 
 export const GuestsInput = () => {
   const { numberOfGuests, setNumberOfGuests } = useContext(SearchContext);
@@ -43,7 +45,7 @@ export const GuestsInput = () => {
       ref={wrapperRef}
       className={`bg-white rounded-full flex p-2 items-center w-fit animate-fade-in ${isBrowsePage ? 'border shadow-elevationMd' : ''}`}
     >
-      <IconButton size="lg" buttonType="tertiary" onClick={decreaseNumberOfGuests} icon="minus.svg" />
+      <IconButton buttonType="tertiary" onClick={decreaseNumberOfGuests} icon={<MinusIcon />} />
 
       <input
         value={numberOfGuests}
@@ -54,7 +56,7 @@ export const GuestsInput = () => {
         onChange={event => handleGuestsNumberInputChange(event.target.value)}
       />
 
-      <IconButton size="lg" buttonType="tertiary" onClick={increaseNumberOfGuests} icon="plus.svg" />
+      <IconButton buttonType="tertiary" onClick={increaseNumberOfGuests} icon={<PlusIcon />}/>
     </div>
   );
 };

@@ -5,7 +5,7 @@ on:
     branches:
       - staging
     paths:
-      - 'packages/meeting-rooms-client/**'
+      - "services/meeting-rooms-client/**"
 
 jobs:
   build-deploy:
@@ -17,14 +17,14 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: "18"
 
       - name: Install Dependencies
-        working-directory: packages/meeting-rooms-client
+        working-directory: services/meeting-rooms-client
         run: npm ci
 
       - name: Build the Application
-        working-directory: packages/meeting-rooms-client
+        working-directory: services/meeting-rooms-client
         run: npm run build
 
       - name: Configure AWS Credentials

@@ -33,7 +33,7 @@ export const DesktopWhen = () => {
 
       {activeColumn === SearchColumnsEnum.When && (
         <div
-          className={`bg-white absolute rounded-xl w-fit top-[62px] left-[-120px] animate-fade-i z-50 ${isBrowsePage ? 'border shadow-elevationMd' : ''}`}
+          className={`bg-white absolute rounded-xl w-fit left-[-120px] animate-fade-i z-50 ${isBrowsePage ? 'border shadow-elevationMd top-[54px]' : 'top-[62px]'}`}
         >
           <DateInput />
         </div>

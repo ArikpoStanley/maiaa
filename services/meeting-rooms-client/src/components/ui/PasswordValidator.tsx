@@ -2,7 +2,8 @@
 
 import { useTranslation } from 'react-i18next';
 import classNames from 'classnames';
-import Image from 'next/image';
+import { CheckmarkIcon } from '@/app/[locale]/(shared)/icons/CheckmarkIcon';
+import { ErrorIcon } from '@/app/[locale]/(shared)/icons/ErrorIcon';
 
 interface IProps {
   password: string;
@@ -31,10 +32,7 @@ export const PasswordValidator = ({ password, validate }: IProps) => {
 
     const isValid = validationRules[type];
 
-    const validPath = '/icons/checkmark_green.svg';
-    const invalidPath = '/icons/error_red.svg';
-
-    return <Image quality={100} width={16} height={16} src={isValid ? validPath : invalidPath} alt="check" />;
+    return isValid ? <CheckmarkIcon /> : <ErrorIcon />;
   };
 
   const getValidationLabel = (type: ValidationTypes, label: string) => {

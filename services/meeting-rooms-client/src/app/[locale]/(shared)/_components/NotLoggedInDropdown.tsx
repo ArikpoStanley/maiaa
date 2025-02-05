@@ -1,7 +1,7 @@
 import { Separator } from '@ui/Separator';
 import { useContext, useRef } from 'react';
 import { AuthenticationContext, AuthModalType } from '@/providers/AuthenticationProvider';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 import { useClickOutside } from '@/app/[locale]/(shared)/hooks/useClickOutside';
 
@@ -18,25 +18,29 @@ export const NotLoggedInDropdown = ({ closeDropdown }: IProps) => {
   useClickOutside(dropdownRef, () => {
     setTimeout(() => {
       closeDropdown();
-    }, 100)
+    }, 100);
   });
+
+  const isBrowsePage = usePathname().includes('browse');
 
   return (
     <div
       ref={dropdownRef}
-      className="fixed bg-white z-50 py-2 shadow-elevationMd rounded-sm w-[240px] right-6 top-[88px]"
+      className="fixed bg-white z-50 py-2 shadow-elevationMd border rounded-sm w-[240px] right-6 top-[88px]"
     >
-      <div className="py-3 px-4 cursor-pointer hover:bg-slate-50 active:bg-zinc-100">
-        <p
-          className="text-label-sm text-strong"
-          onClick={() => {
-            router.push('/browse');
-            closeDropdown();
-          }}
-        >
-          {t('common:nav.browseAllSpaces')}
-        </p>
-      </div>
+      {!isBrowsePage && (
+        <div className="py-3 px-4 cursor-pointer hover:bg-slate-50 active:bg-zinc-100">
+          <p
+            className="text-label-sm text-strong"
+            onClick={() => {
+              router.push('/browse');
+              closeDropdown();
+            }}
+          >
+            {t('common:nav.browseAllSpaces')}
+          </p>
+        </div>
+      )}
 
       <div className="py-3 px-4 cursor-pointer hover:bg-slate-50 active:bg-zinc-100 ">
         <p className="text-label-sm text-strong">{t('common:nav.listYourSpace')}</p>

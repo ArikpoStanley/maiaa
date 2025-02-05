@@ -9,6 +9,7 @@ import { Dialog, DialogBackdrop, DialogPanel } from '@headlessui/react';
 import { IconButton } from '@ui/IconButton';
 import { useIsMobile } from '@/app/[locale]/(shared)/hooks/useIsMobile';
 import { Modal } from '@ui/Modal';
+import { CloseIcon } from '@/app/[locale]/(shared)/icons/CloseIcon';
 
 export const CancellationPolicyModal = () => {
   const { t } = useTranslation();
@@ -42,7 +43,7 @@ export const CancellationPolicyModal = () => {
               <IconButton
                 className="ml-auto"
                 onClick={() => setIsCancellationPolicyModalOpen(false)}
-                icon="close.svg"
+                icon={<CloseIcon />}
                 size="regular"
                 buttonType="link"
               />

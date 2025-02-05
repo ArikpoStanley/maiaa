@@ -15,6 +15,10 @@ import { NotLoggedInDropdown } from '@/app/[locale]/(shared)/_components/NotLogg
 import { useIsMobile } from '@/app/[locale]/(shared)/hooks/useIsMobile';
 import { SearchContext } from '@/providers/SearchProvider';
 import { DesktopSearch } from '@/components/search/desktop/DesktopSearch';
+import { SearchIcon } from '@/app/[locale]/(shared)/icons/SearchIcon';
+import { MessagesIcon } from '@/app/[locale]/(shared)/icons/MessagesIcon';
+import { MenuIcon } from '@/app/[locale]/(shared)/icons/MenuIcon';
+import { LanguageIcon } from '@/app/[locale]/(shared)/icons/LanguageIcon';
 
 export const HeaderDark = () => {
   const { t } = useTranslation();
@@ -43,11 +47,6 @@ export const HeaderDark = () => {
               <Button
                 buttonType="link"
                 className="text-strong border border-transparent hover:border-nebula-100"
-                label={t('common:nav.browseAllSpaces')}
-              />
-              <Button
-                buttonType="link"
-                className="text-strong border border-transparent hover:border-nebula-100"
                 label={t('common:nav.listYourSpace')}
               />
             </div>
@@ -56,21 +55,24 @@ export const HeaderDark = () => {
               onClick={() => setIsSearchModalOpen(true)}
               buttonType="link"
               className="tablet:hidden"
-              icon="search-black.svg"
+              size="regular"
+              icon={<SearchIcon />}
             />
 
             <IconButton
               onClick={() => setIsLanguageModalOpen(true)}
               className={`${!isUserLoggedIn ? 'desktop:mr-6' : ''} tablet:border tablet:border-transparent tablet:hover:border-nebula-100`}
               buttonType="link"
-              icon="language_black.svg"
+              size="regular"
+              icon={<LanguageIcon />}
             />
 
             {isUserLoggedIn ? (
               <>
                 <IconButton
                   className="desktop:mr-6 tablet:border tablet:border-transparent tablet:hover:border-nebula-100"
-                  icon="messages_black.svg"
+                  icon={<MessagesIcon />}
+                  size="regular"
                   buttonType="link"
                 />
                 <Avatar
@@ -87,7 +89,8 @@ export const HeaderDark = () => {
                     setIsDropdownOpen(prev => !prev);
                   }}
                   className="desktop:hidden"
-                  icon="menu_black.svg"
+                  icon={<MenuIcon />}
+                  size="regular"
                   buttonType="link"
                 />
                 <div className="hidden desktop:flex gap-2 items-center">

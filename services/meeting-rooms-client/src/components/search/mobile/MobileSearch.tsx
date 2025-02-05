@@ -4,6 +4,7 @@ import { useContext } from 'react';
 import { SearchContext } from '@/providers/SearchProvider';
 import { IconButton } from '@ui/IconButton';
 import { useTranslation } from 'react-i18next';
+import { SearchIcon } from '@/app/[locale]/(shared)/icons/SearchIcon';
 
 export const MobileSearch = () => {
   const { setIsSearchModalOpen } = useContext(SearchContext);
@@ -16,7 +17,7 @@ export const MobileSearch = () => {
       onClick={() => setIsSearchModalOpen(true)}
     >
       <p className="text-searchInput text-body-md">{t('common:search.title')}</p>
-      <IconButton size="regular" icon="search.svg" />
+      <IconButton fill="white" icon={<SearchIcon />} />
     </div>
   );
 };

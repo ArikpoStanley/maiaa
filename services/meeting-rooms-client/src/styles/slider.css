@@ -11,6 +11,11 @@
     box-shadow: none !important;
   }
 
+  .rc-slider-handle:focus-visible {
+    box-shadow: none !important;
+    outline-color: #9aa4c0;
+  }
+
   .rc-slider-handle-dragging {
     border: 2px solid #e2e8f0 !important;
     box-shadow: none !important;

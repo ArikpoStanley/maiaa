@@ -11,6 +11,7 @@ import { SearchColumnsEnum } from '@/enums/search-columns.enum';
 import { useClickOutside } from '@/app/[locale]/(shared)/hooks/useClickOutside';
 import classNames from 'classnames';
 import { useIsTablet } from '@/app/[locale]/(shared)/hooks/useIsTablet';
+import { SearchIcon } from '@/app/[locale]/(shared)/icons/SearchIcon';
 
 export const DesktopSearch = () => {
   const router = useRouter();
@@ -66,7 +67,7 @@ export const DesktopSearch = () => {
           </>
         )}
         <div className="ml-2">
-          <IconButton onClick={onSearch} size={isBrowsePage ? 'sm': 'regular'} icon="search.svg" />
+          <IconButton onClick={onSearch} size={isBrowsePage ? 'sm' : 'regular'} fill="white" icon={<SearchIcon />} />
         </div>
       </div>
     </div>

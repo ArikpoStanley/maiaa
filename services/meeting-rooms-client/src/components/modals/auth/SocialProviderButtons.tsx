@@ -1,6 +1,10 @@
 import { Button } from '@ui/Button';
 import { useTranslation } from 'react-i18next';
 import { SocialProvidersEnum } from '@/enums/social-providers.enum';
+import { AppleIcon } from '@/app/[locale]/(shared)/icons/AppleIcon';
+import { GoogleIcon } from '@/app/[locale]/(shared)/icons/GoogleIcon';
+import { LinkedinIcon } from '@/app/[locale]/(shared)/icons/LinkedinIcon';
+import { MicrosoftIcon } from '@/app/[locale]/(shared)/icons/MicrosoftIcon';
 
 interface ISocialProviderButtonsProps {
   onClick: (provider: SocialProvidersEnum) => void;
@@ -17,7 +21,7 @@ export const SocialProviderButtons = ({ onClick }: ISocialProviderButtonsProps) 
           buttonType="secondary"
           className="text-strong"
           onClick={() => onClick(SocialProvidersEnum.Apple)}
-          icon="apple.svg"
+          icon={<AppleIcon />}
           label={t('authentication:apple')}
         />
         <Button
@@ -25,7 +29,7 @@ export const SocialProviderButtons = ({ onClick }: ISocialProviderButtonsProps) 
           buttonType="secondary"
           className="text-strong"
           onClick={() => onClick(SocialProvidersEnum.Google)}
-          icon="google.svg"
+          icon={<GoogleIcon />}
           label={t('authentication:google')}
         />
       </div>
@@ -36,7 +40,7 @@ export const SocialProviderButtons = ({ onClick }: ISocialProviderButtonsProps) 
           buttonType="secondary"
           className="text-strong"
           onClick={() => onClick(SocialProvidersEnum.Linkedin)}
-          icon="linkedin.svg"
+          icon={<LinkedinIcon />}
           label={t('authentication:linkedin')}
         />
         <Button
@@ -44,7 +48,7 @@ export const SocialProviderButtons = ({ onClick }: ISocialProviderButtonsProps) 
           buttonType="secondary"
           className="text-strong"
           onClick={() => onClick(SocialProvidersEnum.Microsoft)}
-          icon="microsoft.svg"
+          icon={<MicrosoftIcon />}
           label={t('authentication:microsoft')}
         />
       </div>

@@ -38,7 +38,7 @@ export const SpecificKeywordsBox = ({ onSelectOption }: IProps) => {
         </div>
 
         {filterKeyword.length > 0 && (
-          <div className="max-h-[320px] tablet:max-h-[288px] overflow-y-auto z-50 rounded-sm shadow-elevationMd border bg-white text-left animate-fade-in focus:ring-0 focus:outline-1 focus:outline-nebula-400">
+          <div className="max-h-[320px] tablet:max-h-[288px] overflow-y-auto z-50 rounded-sm shadow-elevationMd border bg-white text-left animate-fade-in focus:ring-0 focus:outline-1 focus:outline-nebula-400 focus-visible:outline-nebula-400">
             {haveResults ? (
               filterOptionsThatMatchCriteria.map(option => (
                 <p
