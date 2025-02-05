@@ -3,6 +3,8 @@
 - our git flow is based on: https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow
 - we will use `rebase strategy`
 
+testing CI/CD
+
 ### Branch types
 
 - we have two types of branches:
