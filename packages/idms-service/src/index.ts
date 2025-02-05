@@ -30,7 +30,7 @@ const app = express();
 app.use(express.json());
 app.use(morgan(getMorganFormat(), { stream: getMorganStream(logger) }));
 
-// Add a simple health check endpoint at '/health'
+// Health check endpoint at '/health'
 app.get('/health', (req, res) => {
   res.status(200).send('OK');
 });
