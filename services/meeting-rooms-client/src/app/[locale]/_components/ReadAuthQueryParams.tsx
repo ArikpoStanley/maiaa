@@ -7,10 +7,11 @@ import { useRouter } from 'next/navigation';
 interface IProps {
   email?: string;
   code?: string;
+  idToken?: string;
   type?: string;
 }
 
-export const ReadAuthQueryParams = ({ email, code, type }: IProps) => {
+export const ReadAuthQueryParams = ({ email, code, idToken, type }: IProps) => {
   const { setAuthModalState, setAuthModalOpen } = useContext(AuthenticationContext);
   const router = useRouter();
 
@@ -20,7 +21,14 @@ export const ReadAuthQueryParams = ({ email, code, type }: IProps) => {
     if (sanitizedAuthType === AuthModalType.UPDATE_PASSWORD && email && code) {
       setAuthModalState({ email, code });
       setAuthModalOpen(AuthModalType.UPDATE_PASSWORD);
-      router.push('/')
+      router.push('/');
+      return;
+    }
+
+    if (sanitizedAuthType === AuthModalType.FINISH_SIGNING_UP && idToken) {
+      setAuthModalState({ idToken });
+      setAuthModalOpen(AuthModalType.FINISH_SIGNING_UP);
+      router.push('/');
       return;
     }
   }, []);
