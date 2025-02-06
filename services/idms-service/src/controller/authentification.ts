@@ -65,7 +65,7 @@ export class AuthentificationController {
       if (req.query.code) {
         const grantCode = req.query.code as string;
         const tokens = await this.service.signInWithExternalIdp(grantCode);
-        let url = `${this.config.client.host}:${this.config.client.port}/finish-signing-up?idToken=${encodeURIComponent(tokens.idToken || '')}`;
+        let url = `${this.config.client.host}:${this.config.client.port}?type=finish-signing-up?idToken=${encodeURIComponent(tokens.idToken || '')}`;
         if (tokens.accessToken) {
           url = `${this.config.client.host}:${this.config.client.port}?accessToken=${encodeURIComponent(tokens.accessToken || '')}&idToken=${encodeURIComponent(tokens.idToken || '')}`;
         }
