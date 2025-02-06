@@ -1,0 +1,63 @@
+name: Deploy Meeting Rooms Service
+
+on:
+  push:
+    branches:
+      - staging
+    paths:
+      - "services/meeting-rooms-service/**"
+
+jobs:
+  build-and-test-meeting-rooms:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:latest
+        ports:
+          - 5432:5432
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: meeting-rooms
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Dependencies, Test, and Build
+        working-directory: services/meeting-rooms-service
+        run: |
+          npm ci
+          npm run test
+          npm run test:e2e:ci
+          npm run build
+    
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v3
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: eu-central-1
+
+
+      # TODO: create runner image which has AWS Copilot CLI so we build time is shorter
+      - name: Install Copilot
+        run: |
+          curl -Lo copilot-cli "https://github.com/aws/copilot-cli/releases/latest/download/copilot-linux"
+          chmod +x copilot-cli
+          sudo mv copilot-cli /usr/local/bin/copilot
+
+      - name: Deploy to Staging with Copilot
+        run: |
+          copilot deploy --name meeting-rooms-service --env staging
