@@ -20,7 +20,12 @@ export default async function Home(props: IProps) {
         <HandleHomePageAuth accessToken={searchParams.accessToken} />
       )}
       <LandingPage />
-      <ReadAuthQueryParams email={searchParams.email} code={searchParams.code} type={searchParams.type} />
+      <ReadAuthQueryParams
+        email={searchParams.email}
+        code={searchParams.code}
+        type={searchParams.type}
+        idToken={searchParams.idToken}
+      />
     </>
   );
 }
