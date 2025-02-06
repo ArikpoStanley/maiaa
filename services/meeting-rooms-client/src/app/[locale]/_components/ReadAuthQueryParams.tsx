@@ -3,6 +3,7 @@
 import { useContext, useEffect } from 'react';
 import { AuthenticationContext, AuthModalType } from '@/providers/AuthenticationProvider';
 import { useRouter } from 'next/navigation';
+import { jwtDecode } from 'jwt-decode';
 
 interface IProps {
   email?: string;
@@ -26,7 +27,8 @@ export const ReadAuthQueryParams = ({ email, code, idToken, type }: IProps) => {
     }
 
     if (sanitizedAuthType === AuthModalType.FINISH_SIGNING_UP && idToken) {
-      setAuthModalState({ idToken });
+      const { email }: any = jwtDecode(idToken);
+      setAuthModalState({ email, idToken });
       setAuthModalOpen(AuthModalType.FINISH_SIGNING_UP);
       router.push('/');
       return;
