@@ -67,7 +67,7 @@ export const DesktopSearch = () => {
           </>
         )}
         <div className="ml-2">
-          <IconButton onClick={onSearch} size={isBrowsePage ? 'sm' : 'regular'} fill="white" icon={<SearchIcon />} />
+          <IconButton className={`${isBrowsePage ? 'w-8 h-8': ''}`} onClick={onSearch} size="regular" fill="white" icon={<SearchIcon />} />
         </div>
       </div>
     </div>
