@@ -20,6 +20,7 @@ export const Filters = () => {
     filterSections,
     setVenuePricingTabs,
     setFilterSections,
+    setFilterKeyword,
     setLengthTabs
   } = useContext(FiltersContext);
 
@@ -64,7 +65,12 @@ export const Filters = () => {
       </div>
       {!isMobile && <Separator type="horizontal" />}
 
-      <SpecificKeywordsBox onSelectOption={name => updateFilterElementSelection(name, true)} />
+      <SpecificKeywordsBox
+        onSelectOption={name => {
+          setFilterKeyword('');
+          updateFilterElementSelection(name, true);
+        }}
+      />
 
       {selectedFilters.length > 0 && (
         <AppliedFilters
