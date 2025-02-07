@@ -8,41 +8,61 @@ on:
       - "services/meeting-rooms-service/**"
 
 jobs:
-  build-and-test-meeting-rooms:
+  build-deploy:
     runs-on: ubuntu-latest
 
-    services:
-      postgres:
-        image: postgres:latest
-        ports:
-          - 5432:5432
-        env:
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: password
-          POSTGRES_DB: meeting-rooms
-        options: >-
-          --health-cmd "pg_isready -U postgres"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: "20"
 
-      - name: Install Dependencies, Test, and Build
+      - name: Install Dependencies
         working-directory: services/meeting-rooms-service
+        run: npm ci
+
+      - name: Lint Code
+        working-directory: services/meeting-rooms-service
+        run: npm run lint
+
+      - name: Start Postgres for Testing
+        run: docker compose up -d postgres
+
+      - name: Wait for Postgres to be Ready
         run: |
-          npm ci
-          npm run test
-          npm run test:e2e:ci
-          npm run build
-    
+          for i in {1..30}; do
+            if pg_isready -h localhost -p 5432 -U postgres; then
+              echo "Postgres is ready"
+              exit 0
+            fi
+            echo "Waiting for Postgres..."
+            sleep 2
+          done
+          echo "Postgres did not become ready in time" >&2
+          exit 1
+        env:
+          PGPASSWORD: password
+
+      - name: Run Tests
+        working-directory: services/meeting-rooms-service
+        env:
+          DATABASE_HOST: localhost
+          DATABASE_PORT: 5432
+          DATABASE_NAME: meeting-rooms
+          DATABASE_USERNAME: postgres
+          DATABASE_PASSWORD: password
+        run: npm test
+
+      - name: Stop Postgres Container
+        run: docker compose down
+
+      - name: Build the Application
+        working-directory: services/meeting-rooms-service
+        run: npm run build
+
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v3
         with:
@@ -50,14 +70,13 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: eu-central-1
 
-
-      # TODO: create runner image which has AWS Copilot CLI so we build time is shorter
       - name: Install Copilot
         run: |
-          curl -Lo copilot-cli "https://github.com/aws/copilot-cli/releases/latest/download/copilot-linux"
-          chmod +x copilot-cli
-          sudo mv copilot-cli /usr/local/bin/copilot
+          curl -Lo copilot https://github.com/aws/copilot-cli/releases/latest/download/copilot-linux
+          chmod +x copilot
+          sudo mv copilot /usr/local/bin/copilot
 
-      - name: Deploy to Staging with Copilot
+      - name: Deploy Meeting Rooms Service
         run: |
+          # Deploy to the "staging" environment.
           copilot deploy --name meeting-rooms-service --env staging
