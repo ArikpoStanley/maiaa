@@ -42,7 +42,7 @@ export const DesktopWhere = () => {
   };
 
   const placeholder = isTablet && isBrowsePage ? t('common:search.titleBrowse') : t('common:search.title');
-  const top = isBrowsePage ? '48px' : '52px';
+  const top = isBrowsePage ? '47px' : '52px';
 
   return (
     <div className="relative w-full">
