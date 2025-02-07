@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React, { ChangeEvent, useContext, useRef } from 'react';
 import { SearchContext } from '@/providers/SearchProvider';
 import { SearchColumnsEnum } from '@/enums/search-columns.enum';
 import classNames from 'classnames';
@@ -14,6 +14,7 @@ export const DesktopWhere = () => {
     useContext(SearchContext);
   const { t } = useTranslation();
   const isTablet = useIsTablet();
+  const inputRef = useRef<HTMLInputElement>(null);
   const hasValue = searchLocationInput.length > 0 || location;
 
   const isBrowsePage = usePathname().includes('browse');
@@ -27,9 +28,15 @@ export const DesktopWhere = () => {
     }
   );
 
-  const onInputChange = (value: string) => {
-    setSearchLocationInput(value);
-    if (!value) {
+  const filterInput = (event: ChangeEvent<HTMLInputElement>) => {
+    const sanitizedValue = event.target.value.replace(/[^\x20-\x7E]/g, '');
+
+    if (inputRef.current) {
+      inputRef.current.value = sanitizedValue;
+    }
+
+    setSearchLocationInput(sanitizedValue);
+    if (!sanitizedValue) {
       setLocation(undefined);
     }
   };
@@ -41,12 +48,13 @@ export const DesktopWhere = () => {
     <div className="relative w-full">
       <input
         className={inputStyle}
+        ref={inputRef}
         type="text"
         autoComplete="off"
         onFocus={() => setActiveColumn(SearchColumnsEnum.Where)}
         placeholder={placeholder}
         value={getWhereValue(searchLocationInput, location)}
-        onChange={e => onInputChange(e.target.value)}
+        onChange={filterInput}
       />
 
       {activeColumn === SearchColumnsEnum.Where && (searchLocationInput.length > 0 || location) && (

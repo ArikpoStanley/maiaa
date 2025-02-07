@@ -1,7 +1,7 @@
 'use client';
 
 import { SearchContext } from '@/providers/SearchProvider';
-import React, { useContext, useEffect } from 'react';
+import React, { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@ui/Button';
 import { useRouter } from 'next/navigation';
@@ -14,7 +14,7 @@ import { MobileHowMany } from '@/components/search/mobile/MobileHowMany';
 import { CloseIcon } from '@/app/[locale]/(shared)/icons/CloseIcon';
 
 export const SearchModal = () => {
-  const { isSearchModalOpen, setIsSearchModalOpen, location } = useContext(SearchContext);
+  const { isSearchModalOpen, setIsSearchModalOpen } = useContext(SearchContext);
   const ref = React.useRef<HTMLButtonElement>(null);
 
   const { t } = useTranslation();
@@ -28,12 +28,6 @@ export const SearchModal = () => {
     setIsSearchModalOpen(false);
     router.push('/browse');
   };
-
-  useEffect(() => {
-    if (ref.current) {
-      ref.current.setAttribute('style', 'background-color: #22213A');
-    }
-  }, [location]);
 
   return (
     <Dialog open={isSearchModalOpen} onClose={closeModal} className="relative z-10 animate-fade-in">

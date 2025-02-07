@@ -22,7 +22,7 @@ export const LoggedInDropdown = ({ closeDropdown }: IProps) => {
   return (
     <div
       ref={dropdownRef}
-      className="absolute bg-white z-50 py-2 shadow-elevationMd rounded-sm w-[240px] right-3 top-[88px]"
+      className="absolute bg-white z-50 py-2 border shadow-elevationMd rounded-sm w-[240px] right-3 top-[88px]"
     >
       <div className="py-3 px-4">
         <p className="text-placeholder text-label-sm font-semibold">

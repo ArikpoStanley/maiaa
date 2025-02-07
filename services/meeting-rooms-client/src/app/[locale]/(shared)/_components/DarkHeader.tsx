@@ -12,7 +12,6 @@ import { LanguageContext } from '@/providers/LanguageProvider';
 import classNames from 'classnames';
 import { LoggedInDropdown } from '@/app/[locale]/(shared)/_components/LoggedInDropdown';
 import { NotLoggedInDropdown } from '@/app/[locale]/(shared)/_components/NotLoggedInDropdown';
-import { useIsMobile } from '@/app/[locale]/(shared)/hooks/useIsMobile';
 import { SearchContext } from '@/providers/SearchProvider';
 import { DesktopSearch } from '@/components/search/desktop/DesktopSearch';
 import { SearchIcon } from '@/app/[locale]/(shared)/icons/SearchIcon';
@@ -26,16 +25,15 @@ export const HeaderDark = () => {
   const { setIsLanguageModalOpen, isLanguageModalOpen } = useContext(LanguageContext);
   const { setIsSearchModalOpen } = useContext(SearchContext);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const isMobile = useIsMobile();
 
   const isModalOpen = authModalOpen !== AuthModalType.NONE || isLanguageModalOpen;
 
   return (
     <>
-      <header className="p-6 tablet:pb-10 tablet:pr-2 desktop:px-10">
+      <header className="p-6 tablet:py-4 tablet:px-8 desktop:px-10">
         <div className="flex justify-between items-center">
           <div className="flex items-center">
-            <Link href="/" className="mr-10 mb-1">
+            <Link href="/" className="mr-10 mb-1.5">
               <Image src={`images/logo_dark.svg`} width={98} height={18} alt={'maiaa logo'} />
             </Link>
 
@@ -79,7 +77,7 @@ export const HeaderDark = () => {
                   onClick={() => setIsDropdownOpen(prev => !prev)}
                   src="icons/avatar.svg"
                   className={`cursor-pointer ${isUserLoggedIn ? 'ml-2.5 desktop:ml-0' : 'ml-2'}`}
-                  size={isMobile ? 'xs' : 'md'}
+                  size="md"
                 />
               </>
             ) : (

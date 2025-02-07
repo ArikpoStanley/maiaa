@@ -48,7 +48,7 @@ export const DesktopSearch = () => {
   const isTablet = useIsTablet();
 
   const styles = classNames(['p-2 pl-6 flex rounded-full items-center justify-between bg-white'], {
-    'w-[660px] h-[48px] hidden tablet:flex  border border-nebula-200': isBrowsePage,
+    'tablet:w-[500px] desktop:w-[690px] h-[48px] hidden tablet:flex border border-nebula-200': isBrowsePage,
     'w-[800px] h-[56px] shadow-search': !isBrowsePage,
     'w-[500px]': isBrowsePage && isTablet
   });

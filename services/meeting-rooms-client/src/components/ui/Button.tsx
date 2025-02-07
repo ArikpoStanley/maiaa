@@ -38,10 +38,10 @@ export const Button = forwardRef<HTMLButtonElement, IButtonProps>(
           lg: 'py-3 px-5 text-label-sm leading-6 h-12'
         },
         buttonType: {
-          primary: `${withOpacity ? 'bg-[rgba(46,46,61,0.4)]' : 'bg-nebula-950'} text-white hover:bg-nebula active:bg-nebula disabled:bg-nebula-200`,
+          primary: `${withOpacity ? 'bg-[rgba(46,46,61,0.4)]' : 'bg-nebula-950'} text-white tablet:hover:bg-nebula active:bg-nebula disabled:bg-nebula-200`,
           secondary:
-            'bg-white border border-nebula-100 text-default hover:bg-zinc-50 active:bg-zinc-100 disabled:bg-white disabled:text-nebula-200',
-          link: 'bg-transparent text-default hover:bg-zinc-50 active:bg-zinc-100 disabled:bg-white disabled:text-nebula-200'
+            'bg-white border border-nebula-100 text-default tablet:hover:bg-zinc-50 active:bg-zinc-100 disabled:bg-white disabled:text-nebula-200',
+          link: 'bg-transparent text-default tablet:hover:bg-zinc-50 active:bg-zinc-100 disabled:bg-white disabled:text-nebula-200'
         },
         fluid: {
           true: 'w-full'

@@ -10,7 +10,7 @@ export default function Layout({
   return (
     <>
       <BrowsePageHeaders />
-      <div className={'max-w-screen-wide mx-auto px-5 pt-[112px]'}>
+      <div className={'max-w-screen-wide mx-auto px-5 pt-20'}>
         <BrowsePageSubHeader />
         {children}
       </div>

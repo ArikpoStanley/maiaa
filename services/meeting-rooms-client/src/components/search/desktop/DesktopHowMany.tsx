@@ -29,8 +29,8 @@ export const DesktopHowMany = () => {
         onClick={onHowManyButtonClick}
       />
 
-      {activeColumn === SearchColumnsEnum.HowMany  && (
-        <div className={`absolute ${isBrowsePage ? 'top-[54px]': 'top-[62px]'} left-[-40px]`}>
+      {activeColumn === SearchColumnsEnum.HowMany   && (
+        <div className={`absolute ${isBrowsePage ? 'top-[52px]': 'top-[61px]'} left-[-40px]`}>
           <GuestsInput />
         </div>
       )}

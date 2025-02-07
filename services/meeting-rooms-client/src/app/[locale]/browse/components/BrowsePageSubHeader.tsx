@@ -24,8 +24,8 @@ export const BrowsePageSubHeader = () => {
   const headerWidth = document?.getElementById('meeting-rooms-list')?.offsetWidth;
 
   return (
-    <div className={`fixed top-90 bg-white ${isModalOpen ? 'z-10' : 'z-30'} `} style={{ width: headerWidth }}>
-      <div className="flex items-center justify-between mb-4 tablet:mb-8">
+    <div className={`fixed h-[80px] tablet:h-[112px] bg-white ${isModalOpen ? 'z-10' : 'z-30'} `} style={{ width: headerWidth }}>
+      <div className="flex pt-4 tablet:pt-10 items-center justify-between">
         <p className="text-default text-label-lg">
           {t('browse:weFound')} 10 {t('browse:locations')}
         </p>

@@ -3,7 +3,6 @@ import React, { useContext, useState } from 'react';
 import { AuthenticationContext, AuthModalType } from '@/providers/AuthenticationProvider';
 import { LanguageContext } from '@/providers/LanguageProvider';
 import { useRouter } from 'next/navigation';
-import { useIsMobile } from '@/app/[locale]/(shared)/hooks/useIsMobile';
 import { LoggedInDropdown } from '@/app/[locale]/(shared)/_components/LoggedInDropdown';
 import { NotLoggedInDropdown } from '@/app/[locale]/(shared)/_components/NotLoggedInDropdown';
 import Link from 'next/link';
@@ -20,14 +19,13 @@ export const HeaderLight = () => {
   const { setAuthModalOpen, isUserLoggedIn } = useContext(AuthenticationContext);
   const { setIsLanguageModalOpen } = useContext(LanguageContext);
   const router = useRouter();
-  const isMobile = useIsMobile();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   return (
     <>
-      <header className="p-6 tablet:px-10">
+      <header className="p-6 tablet:py-5 tablet:px-8 desktop:px-10 desktop:pr-12">
         <div className="flex justify-between items-center">
-          <Link href="/" className="mb-1">
+          <Link href="/" className="mb-1.5">
             <Image src={`images/logo_light.svg`} width={98} height={18} alt={'maiaa logo'} />
           </Link>
 
@@ -68,7 +66,7 @@ export const HeaderLight = () => {
                   onClick={() => setIsDropdownOpen(prev => !prev)}
                   src="icons/avatar.svg"
                   className={`cursor-pointer ${isUserLoggedIn ? 'ml-2.5 tablet:ml-6' : 'ml-2'}`}
-                  size={isMobile ? 'xs' : 'md'}
+                  size="md"
                 />
               </>
             ) : (
