@@ -22,6 +22,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { Amenity } from '../src/amenity/amenity.model';
 import { VenueOffer } from '../src/venue-offer/venue-offer.model';
 import { AccessibiltyAndCertification } from '../src/accessibilty-and-certification/accessibilty-and-certification.model';
+import { IDMSService } from '../src/idms/idms.service';
 
 describe('MeetingRoomController', () => {
   const BASE_URL = '/api/v1/meeting-rooms';
@@ -35,6 +36,9 @@ describe('MeetingRoomController', () => {
   let accessibilityAndCertificationRepository: Repository<AccessibiltyAndCertification>;
 
   beforeAll(() => {
+    const idmsService = app.get(IDMSService); // mocked call to IDMS
+    idmsService.verifyToken = jest.fn().mockResolvedValue(true);
+
     cityRepository = app.get(getRepositoryToken(City));
     cityNeighborhoodRepository = app.get(getRepositoryToken(CityNeighborhood));
     locationRepository = app.get(getRepositoryToken(Location));
@@ -107,6 +111,7 @@ describe('MeetingRoomController', () => {
     it('should create a new meeting room and return the created room', async () => {
       return request(app.getHttpServer())
         .post(BASE_URL)
+        .set('Authorization', 'mockJWT')
         .send(mockMeetingRoomData)
         .expect((response) => {
           expect(response.status).toEqual(201);
@@ -129,6 +134,7 @@ describe('MeetingRoomController', () => {
       // create meeting room and store id to meetingRoomId
       const response = await request(app.getHttpServer())
         .post(BASE_URL)
+        .set('Authorization', 'mockJWT')
         .send(mockMeetingRoomData);
       meetingRoomId = (response.body as MeetingRoom)?.id as string;
     });
@@ -175,6 +181,7 @@ describe('MeetingRoomController', () => {
       // create meeting room and store id to meetingRoomId
       const response = await request(app.getHttpServer())
         .post(BASE_URL)
+        .set('Authorization', 'mockJWT')
         .send(mockMeetingRoomData);
       meetingRoomId = (response.body as MeetingRoom)?.id as string;
     });
@@ -193,9 +200,9 @@ describe('MeetingRoomController', () => {
 
       expect(meetingRoomBeforeDelete).toBeTruthy();
 
-      const response = await request(app.getHttpServer()).delete(
-        `${BASE_URL}/${meetingRoomId}`,
-      );
+      const response = await request(app.getHttpServer())
+        .delete(`${BASE_URL}/${meetingRoomId}`)
+        .set('Authorization', 'mockJWT');
 
       expect(response.status).toBe(200);
 

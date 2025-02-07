@@ -18,11 +18,13 @@ import {
   UpdateMeetingRoomDTO,
   UpdateMeetingRoomDTOSchema,
 } from './dto/update-meeting-room.dto';
+import { Public } from '../../auth/public.decorator';
 
 @Controller('/api/v1/meeting-rooms') //TODO: add global path insead of this
 export class MeetingRoomController {
   constructor(private meetingRoomsService: MeetingRoomsService) {}
 
+  @Public()
   @Get(':id')
   findOneById(@Param('id') id: string) {
     return this.meetingRoomsService.findOneById(id);

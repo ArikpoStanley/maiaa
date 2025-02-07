@@ -15,6 +15,8 @@ import { ScheduleModule } from '@nestjs/schedule';
 import { ExchangeRatesModule } from './exchange-rates-api/exchange-rates.module';
 import { VenueOfferModule } from './venue-offer/venue-offer.module';
 import { AccessibiltyAndCertificationModule } from './accessibilty-and-certification/accessibilty-and-certification.module';
+import { APP_GUARD } from '@nestjs/core';
+import { AuthGuard } from './auth/auth.guard';
 
 @Module({
   imports: [
@@ -40,6 +42,11 @@ import { AccessibiltyAndCertificationModule } from './accessibilty-and-certifica
     VenueOfferModule,
     AccessibiltyAndCertificationModule,
   ],
-  providers: [],
+  providers: [
+    {
+      provide: APP_GUARD,
+      useClass: AuthGuard,
+    },
+  ],
 })
 export class AppModule {}

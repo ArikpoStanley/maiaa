@@ -59,6 +59,9 @@ class EnvironmentVariables {
   @IsNotEmpty()
   @ToBoolean()
   SHOULD_FETCH_EXCHANGE_RATES: boolean;
+
+  @IsString()
+  IDMS_BASE_URL: string;
 }
 
 const defaultEnvironmentVariables: EnvironmentVariables = {
@@ -73,6 +76,7 @@ const defaultEnvironmentVariables: EnvironmentVariables = {
   SEED_DATABASE: 0,
   EXCHANGE_RATES_API_KEY: '',
   SHOULD_FETCH_EXCHANGE_RATES: false,
+  IDMS_BASE_URL: 'http://localhost:4000',
 };
 
 export function validate(config: Record<string, unknown>) {
