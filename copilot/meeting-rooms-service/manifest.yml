@@ -1,27 +1,19 @@
-# The manifest for the "idms-service" service.
-# Read the full specification for the "Load Balanced Web Service" type at:
-#  https://aws.github.io/copilot-cli/docs/manifest/lb-web-service/
+# The manifest for the "meeting-rooms-service" service.
+# Read the full specification for the "Backend Service" type at:
+#  https://aws.github.io/copilot-cli/docs/manifest/backend-service/
 
 # Your service name will be used in naming your resources like log groups, ECS services, etc.
 name: meeting-rooms-service
-type: Load Balanced Web Service
+type: Backend Service
 
-# Distribute traffic to your service.
-http:
-  # Requests to this path will be forwarded to your service.
-  # To match all requests you can use the "/" path.
-  path: '/'
-  alias: meeting-rooms-service.maiaa.app
-  # You can specify a custom health check path. The default is "/".
-  healthcheck: '/health'
+# Your service is reachable at "http://meeting-rooms-service.${COPILOT_SERVICE_DISCOVERY_ENDPOINT}:3001" but is not public.
 
 # Configuration for your containers and service.
 image:
-  # Docker build arguments. For additional overrides: https://aws.github.io/copilot-cli/docs/manifest/lb-web-service/#image-build
+  # Docker build arguments. For additional overrides: https://aws.github.io/copilot-cli/docs/manifest/backend-service/#image-build
   build: services/meeting-rooms-service/Dockerfile
   # Port exposed through your container to route traffic to it.
   port: 3001
-  # env_file: ../../packages/idms-service/staging.env
 
 cpu: 256       # Number of CPU units for the task.
 memory: 512    # Amount of memory in MiB used by the task.
@@ -38,25 +30,9 @@ network:
 #variables:                    # Pass environment variables as key value pairs.
 #  LOG_LEVEL: info
 
-variables:
-  NODE_ENV: prod
-  DATABASE_HOST: postges        #TODO: store in parameter store
-  DATABASE_PORT: 5432
-  DATABASE_NAME: meeting-rooms  
-  DATABASE_USERNAME: postgres   #TODO: store in secret manager or parameter store
-  DATABASE_PASSWORD: password   #TODO: store in secret manager or parameter store
-  PORT: 3001
-  SEED_DATABASE: 1
-
-
 #secrets:                      # Pass secrets from AWS Systems Manager (SSM) Parameter Store.
 #  GITHUB_TOKEN: GITHUB_TOKEN  # The key is the name of the environment variable, the value is the name of the SSM parameter.
 
-secrets:
-    AWS_ACCESS_KEY_ID: /copilot/${COPILOT_APPLICATION_NAME}/${COPILOT_ENVIRONMENT_NAME}/secrets/AWS_ACCESS_KEY_ID
-    AWS_SECRET_ACCESS_KEY: /copilot/${COPILOT_APPLICATION_NAME}/${COPILOT_ENVIRONMENT_NAME}/secrets/AWS_SECRET_ACCESS_KEY
-    COGNITO_CLIENT_SECRET: /copilot/${COPILOT_APPLICATION_NAME}/${COPILOT_ENVIRONMENT_NAME}/secrets/COGNITO_CLIENT_SECRET
-    
 # You can override any of the values defined above by environment.
 #environments:
 #  test:
