@@ -1,23 +1,23 @@
 services:
   meeting-rooms-client:
     build:
-      context: ./packages/meeting-rooms-client
+      context: ./services/meeting-rooms-client
       dockerfile: Dockerfile
     ports:
       - "3000:3000"
     env_file:
-      - ./packages/meeting-rooms-client/.env.development
+      - ./services/meeting-rooms-client/.env.development
     networks:
       - app-network
 
   idms-service:
     build:
-      context: ./packages/idms-service
+      context: ./services/idms-service
       dockerfile: Dockerfile
     ports:
       - "4000:4000"
     env_file:
-      - ./packages/idms-service/.env
+      - ./services/idms-service/.env
     networks:
       - app-network
 
@@ -29,12 +29,12 @@ services:
 
   meeting-rooms-microservice:
     build:
-      context: ./packages/meeting-rooms-microservice
+      context: ./services/meeting-rooms-microservice
       dockerfile: Dockerfile
     ports:
       - "3001:3001"
     env_file:
-      - ./packages/meeting-rooms-microservice/.env.test-ci
+      - ./services/meeting-rooms-microservice/.env.test-ci
     networks:
       - app-network
     restart: on-failure:5 # in case it is started before postgresql
