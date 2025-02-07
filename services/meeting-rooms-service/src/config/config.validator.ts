@@ -13,6 +13,7 @@ import { ToBoolean } from './utils';
 
 export enum Environment {
   dev = 'dev',
+  staging = 'staging',
   test = 'test',
   prod = 'prod',
   test_ci = 'test-ci',
@@ -97,3 +98,43 @@ export function validate(config: Record<string, unknown>) {
   }
   return validatedConfig;
 }
+
+
+// This function will be used in production to validate and merge configuration settings.
+
+// export function validate(config: Record<string, unknown>) {
+
+//   const mergedConfig = {
+//     ...defaultEnvironmentVariables,
+//     ...config,
+//   };
+
+
+//   if (process.env.MEETINGROOMSDB_SECRET) {
+//     try {
+//       const secret = JSON.parse(process.env.MEETINGROOMSDB_SECRET);
+//       mergedConfig.DATABASE_HOST = secret.host;
+//       mergedConfig.DATABASE_PORT = +secret.port;
+//       mergedConfig.DATABASE_NAME = secret.dbname;
+//       mergedConfig.DATABASE_USERNAME = secret.username;
+//       mergedConfig.DATABASE_PASSWORD = secret.password;
+//     } catch (err) {
+//       throw new Error(
+//         `Failed to parse MEETINGROOMSDB_SECRET JSON: ${err.message}`
+//       );
+//     }
+//   }
+
+
+//   const validatedConfig = plainToInstance(EnvironmentVariables, mergedConfig, {
+//     enableImplicitConversion: true,
+//   });
+
+
+//   const errors = validateSync(validatedConfig, { skipMissingProperties: false });
+//   if (errors.length > 0) {
+//     throw new Error(errors.toString());
+//   }
+
+//   return validatedConfig;
+// }
