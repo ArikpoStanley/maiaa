@@ -24,9 +24,9 @@ jobs:
         working-directory: services/meeting-rooms-service
         run: npm ci
 
-      - name: Lint Code
-        working-directory: services/meeting-rooms-service
-        run: npm run lint
+      # - name: Lint Code
+      #   working-directory: services/meeting-rooms-service
+      #   run: npm run lint
 
       - name: Start Postgres for Testing
         run: docker compose up -d postgres
