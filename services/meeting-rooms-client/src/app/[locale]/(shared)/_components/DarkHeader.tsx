@@ -91,7 +91,7 @@ export const HeaderDark = () => {
                   size="regular"
                   buttonType="link"
                 />
-                <div className="hidden desktop:flex gap-2 items-center">
+                <div className="hidden desktop:flex gap-4 items-center">
                   <Button
                     className={classNames('shadow-button', {
                       '!bg-transparent !border-transparent': isModalOpen

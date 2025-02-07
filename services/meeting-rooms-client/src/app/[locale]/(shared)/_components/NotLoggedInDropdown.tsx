@@ -14,6 +14,7 @@ export const NotLoggedInDropdown = ({ closeDropdown }: IProps) => {
   const router = useRouter();
   const { t } = useTranslation();
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const isBrowsePage = usePathname().includes('browse');
 
   useClickOutside(dropdownRef, () => {
     setTimeout(() => {
@@ -21,12 +22,10 @@ export const NotLoggedInDropdown = ({ closeDropdown }: IProps) => {
     }, 100);
   });
 
-  const isBrowsePage = usePathname().includes('browse');
-
   return (
     <div
       ref={dropdownRef}
-      className="fixed bg-white z-50 py-2 shadow-elevationMd border rounded-sm w-[240px] right-6 top-[88px]"
+      className={`fixed bg-white z-50 py-2 ${isBrowsePage ? 'shadow-elevationMd border' : ''} rounded-sm w-[240px] right-6 top-[88px]`}
     >
       {!isBrowsePage && (
         <div className="py-3 px-4 cursor-pointer hover:bg-slate-50 active:bg-zinc-100">

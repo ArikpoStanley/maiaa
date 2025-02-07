@@ -2,7 +2,14 @@ import { IconProps } from '@/app/[locale]/(shared)/interfaces/IconProps';
 
 export const MessagesIcon = ({ fill }: IconProps) => {
   return (
-    <svg width="100%" height="100%" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg
+      width="24px"
+      height="24px"
+      overflow="visible"
+      viewBox="0 0 24 25"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
       <path
         fillRule="evenodd"
         clipRule="evenodd"

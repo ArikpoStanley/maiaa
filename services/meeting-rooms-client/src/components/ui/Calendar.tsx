@@ -2,6 +2,7 @@ import { DayPicker } from 'react-day-picker';
 import React from 'react';
 import '../../../src/styles/calendar.css';
 import { Chevron } from '@ui/Chevron';
+import { useIsMobile } from '@/app/[locale]/(shared)/hooks/useIsMobile';
 
 interface ICalendarProps {
   selectedDate: Date | undefined;
@@ -11,6 +12,7 @@ interface ICalendarProps {
 export const Calendar = ({ selectedDate, setDate }: ICalendarProps) => {
   const todaysDate = new Date(new Date().setHours(0, 0, 0, 0));
   const isTodayDateSelected = todaysDate.getTime() === selectedDate?.getTime();
+  const isMobile = useIsMobile();
 
   return (
     <DayPicker
@@ -19,6 +21,7 @@ export const Calendar = ({ selectedDate, setDate }: ICalendarProps) => {
       components={{ Chevron: props => <Chevron orientation={props.orientation} /> }}
       showOutsideDays
       defaultMonth={selectedDate ?? todaysDate}
+      fixedWeeks={isMobile}
       startMonth={todaysDate}
       weekStartsOn={1}
       classNames={{
