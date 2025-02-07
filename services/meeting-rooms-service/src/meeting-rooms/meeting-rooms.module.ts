@@ -10,6 +10,8 @@ import { AmenityModule } from '../amenity/amenity.module';
 import { CancellationPolicyModule } from '../cancellation-policy/cancellation-policy.module';
 import { PricingPlanModule } from '../pricing/pricing-plan/pricing-plan.module';
 import { GeoModule } from '../geo/geo.module';
+import { VenueOfferModule } from '../venue-offer/venue-offer.module';
+import { AccessibiltyAndCertificationModule } from '../accessibilty-and-certification/accessibilty-and-certification.module';
 
 @Module({
   imports: [
@@ -19,6 +21,8 @@ import { GeoModule } from '../geo/geo.module';
     CancellationPolicyModule,
     PricingPlanModule,
     GeoModule,
+    VenueOfferModule,
+    AccessibiltyAndCertificationModule,
   ],
   providers: [
     MeetingRoomsService,

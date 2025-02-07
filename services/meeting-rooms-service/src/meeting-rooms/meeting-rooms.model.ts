@@ -6,6 +6,8 @@ import {
   OneToOne,
   JoinColumn,
   OneToMany,
+  ManyToMany,
+  JoinTable,
 } from 'typeorm';
 import { Location } from '../geo/location/location.model';
 import { Host } from './host/host.interface';
@@ -14,8 +16,8 @@ import { Amenity } from '../amenity/amenity.model';
 import { MeetingRoomActivity } from './activity/meeting-rooms-activitity.interface';
 import { CancellationPolicy } from '../cancellation-policy/cancellation-policy.model';
 import { PricingPlan } from '../pricing/pricing-plan/pricing-plan.model';
-import { AccessibiltyAndCertification } from './accessibility-and-certification/accessibility-and-certification.interface';
-import { VenueOffer } from './venue-offer/venue-offer.interface';
+import { VenueOffer } from '../venue-offer/venue-offer.model';
+import { AccessibiltyAndCertification } from '../accessibilty-and-certification/accessibilty-and-certification.model';
 
 @Entity()
 export class MeetingRoom {
@@ -60,7 +62,8 @@ export class MeetingRoom {
   @JoinColumn()
   pricingPlans: PricingPlan[];
 
-  @Column('json')
+  @ManyToMany(() => Amenity)
+  @JoinTable({ name: 'meeting_room_amenity' })
   amenities: Amenity[];
 
   @Column('json')
@@ -102,9 +105,11 @@ export class MeetingRoom {
   @ManyToOne(() => CancellationPolicy)
   cancellationPolicy!: CancellationPolicy;
 
-  @Column('json')
+  @ManyToMany(() => AccessibiltyAndCertification)
+  @JoinTable({ name: 'meeting_room_accessibility_and_certification' })
   accessibiltyAndCertifications: AccessibiltyAndCertification[];
 
-  @Column('json')
-  venueOfferings: VenueOffer[];
+  @ManyToMany(() => VenueOffer)
+  @JoinTable({ name: 'meeting_room_venue_offer' })
+  venueOffers: VenueOffer[];
 }

@@ -11,9 +11,14 @@ import { AmenityModule } from './amenity/amenity.module';
 import { ActivityModule } from './activity/activity.module';
 import { PricingPlanModule } from './pricing/pricing-plan/pricing-plan.module';
 import { IdmsModule } from './idms/idms.module';
+import { ScheduleModule } from '@nestjs/schedule';
+import { ExchangeRatesModule } from './exchange-rates-api/exchange-rates.module';
+import { VenueOfferModule } from './venue-offer/venue-offer.module';
+import { AccessibiltyAndCertificationModule } from './accessibilty-and-certification/accessibilty-and-certification.module';
 
 @Module({
   imports: [
+    ScheduleModule.forRoot(),
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: [`.env.${process.env.NODE_ENV}`, '.env'],
@@ -31,6 +36,9 @@ import { IdmsModule } from './idms/idms.module';
     AmenityModule,
     ActivityModule,
     IdmsModule,
+    ExchangeRatesModule,
+    VenueOfferModule,
+    AccessibiltyAndCertificationModule,
   ],
   providers: [],
 })

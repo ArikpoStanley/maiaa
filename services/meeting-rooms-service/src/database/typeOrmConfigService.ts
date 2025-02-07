@@ -8,6 +8,9 @@ import { CityNeighborhood } from '../geo/city-neighborhoods/city-neighborhoods.m
 import { PricingPlan } from '../pricing/pricing-plan/pricing-plan.model';
 import { Location } from '../geo/location/location.model';
 import { Environment } from '../config/config.validator';
+import { Amenity } from '../amenity/amenity.model';
+import { VenueOffer } from '../venue-offer/venue-offer.model';
+import { AccessibiltyAndCertification } from '../accessibilty-and-certification/accessibilty-and-certification.model';
 
 @Injectable()
 export class TypeOrmConfigService implements TypeOrmOptionsFactory {
@@ -28,6 +31,9 @@ export class TypeOrmConfigService implements TypeOrmOptionsFactory {
         CityNeighborhood,
         Location,
         PricingPlan,
+        Amenity,
+        VenueOffer,
+        AccessibiltyAndCertification,
       ],
       synchronize:
         this.configService.get('NODE_ENV') != Environment.prod ? true : false,

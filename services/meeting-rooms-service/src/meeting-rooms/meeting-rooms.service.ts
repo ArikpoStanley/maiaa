@@ -17,6 +17,10 @@ import { ActivityService } from '../activity/acitivity.service';
 import { MeetingRoomActivity } from './activity/meeting-rooms-activitity.interface';
 import { PricingPlanService } from '../pricing/pricing-plan/pricing-plan.service';
 import { UpdateMeetingRoomDTO } from './http/dto/update-meeting-room.dto';
+import { VenueOffer } from '../venue-offer/venue-offer.model';
+import { VenueOfferService } from '../venue-offer/venue-offer.service';
+import { AccessibiltyAndCertification } from '../accessibilty-and-certification/accessibilty-and-certification.model';
+import { AccessibiltyAndCertificationService } from '../accessibilty-and-certification/accessibilty-and-certification.service';
 
 @Injectable()
 export class MeetingRoomsService {
@@ -28,6 +32,8 @@ export class MeetingRoomsService {
     private amenityService: AmenityService,
     private activityService: ActivityService,
     private pricingPlanService: PricingPlanService,
+    private venueOfferService: VenueOfferService,
+    private accessibilityAndCertitificationService: AccessibiltyAndCertificationService,
   ) {}
 
   async findOneById(id: string) {
@@ -46,17 +52,41 @@ export class MeetingRoomsService {
   private async createAmenities(
     payload: CreateMeetingRoomDTO['amenities'],
   ): Promise<Amenity[]> {
-    const retVal: Amenity[] = [];
-    const allAmenityNames = new Set(
-      (await this.amenityService.findAll()).map((amenity) => amenity.name),
+    const amenityToAddNames = new Set(
+      payload.map((amenityToAdd) => amenityToAdd.name),
     );
+    const allAmenities = await this.amenityService.findAll();
+    const amenitiestToAdd = allAmenities.filter((amenity) =>
+      amenityToAddNames.has(amenity.name),
+    );
+    return amenitiestToAdd;
+  }
 
-    for (const amenityToAdd of payload) {
-      if (allAmenityNames.has(amenityToAdd.name)) {
-        retVal.push(amenityToAdd);
-      }
-    }
-    return retVal;
+  private async createVenueOfferings(
+    payload: CreateMeetingRoomDTO['venueOfferings'],
+  ): Promise<VenueOffer[]> {
+    const venueOffersToAddNames = new Set(
+      payload.map((venueOfferToAdd) => venueOfferToAdd.name),
+    );
+    const allVenueOfferings = await this.venueOfferService.getAll();
+    const venueOffersToAdd = allVenueOfferings.filter((venueOffer) =>
+      venueOffersToAddNames.has(venueOffer.name),
+    );
+    return venueOffersToAdd;
+  }
+
+  private async createAccessibiltyAndCertifications(
+    payload: CreateMeetingRoomDTO['accessibiltyAndCertifications'],
+  ): Promise<AccessibiltyAndCertification[]> {
+    const entityToAddNames = new Set(
+      payload.map((venueOfferToAdd) => venueOfferToAdd.name),
+    );
+    const allEntities =
+      await this.accessibilityAndCertitificationService.getAll();
+    const entitiesToAdd = allEntities.filter((entity) =>
+      entityToAddNames.has(entity.name),
+    );
+    return entitiesToAdd;
   }
 
   private async createActivities(payload: MeetingRoomActivity[]) {
@@ -104,6 +134,15 @@ export class MeetingRoomsService {
       newMeetingRoomDTO.pricing,
     );
 
+    const venueOffers = await this.createVenueOfferings(
+      newMeetingRoomDTO.venueOfferings,
+    );
+
+    const accessibiltyAndCertifications =
+      await this.createAccessibiltyAndCertifications(
+        newMeetingRoomDTO.accessibiltyAndCertifications,
+      );
+
     const newMeetingRoom: MeetingRoom = {
       name: newMeetingRoomDTO.name,
       about: newMeetingRoomDTO.about,
@@ -123,9 +162,8 @@ export class MeetingRoomsService {
       transportation: newMeetingRoomDTO.transportation,
       transitionTime: newMeetingRoomDTO.transitionTime, // TODO: do we need this, can we merge it with transportation
       cancellationPolicy,
-      accessibiltyAndCertifications:
-        newMeetingRoomDTO.accessibiltyAndCertifications,
-      venueOfferings: newMeetingRoomDTO.venueOfferings,
+      accessibiltyAndCertifications: accessibiltyAndCertifications,
+      venueOffers: venueOffers,
     };
 
     return this.meetingRoomsRepository.create(newMeetingRoom);

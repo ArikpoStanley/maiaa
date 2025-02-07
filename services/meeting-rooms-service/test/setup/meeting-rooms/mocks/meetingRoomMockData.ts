@@ -38,6 +38,25 @@ export const mockCancellationPolicyForMeetingRoom: CancellationPolicy = {
   duration: { amount: 24, unit: 'hours' },
 };
 
+export const mockAmenities = [
+  {
+    icon: 'https://example.com/icon1.jpg',
+    name: 'Wi-Fi',
+    description: 'High-speed internet access',
+  },
+  {
+    icon: 'https://example.com/icon2.jpg',
+    name: 'Projector',
+    description: 'HD projector available',
+  },
+];
+
+export const mockVenueOfferings = [{ name: 'Yoga class' }];
+
+export const mockAccesibilityAndCertification = [
+  { name: 'firstCertification' },
+];
+
 export const mockMeetingRoomData: CreateMeetingRoomDTO = {
   name: 'Example Meeting Room',
   about: 'Description of the meeting room',

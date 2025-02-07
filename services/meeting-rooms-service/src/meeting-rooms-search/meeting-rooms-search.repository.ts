@@ -61,10 +61,12 @@ export class TypeORMMeetingRoomsSearchRepository
         qb.innerJoin(
           'meetingRoom.pricingPlans',
           'pricingPlan',
-          'pricingPlan.type = :pricingType AND pricingPlan.reservationType = :reservationType',
+          'pricingPlan.type = :pricingType AND pricingPlan.reservationType = :reservationType AND pricingPlan.estimatedAmount >= :minPrice AND pricingPlan.estimatedAmount <= :maxPrice',
           {
             pricingType: PricingPlanType.PER_PERSON,
             reservationType: ReservationType.FULL_DAY,
+            minPrice: filterInput.min,
+            maxPrice: filterInput.max,
           },
         );
       } else if (justPerMeetingRoom) {
@@ -73,10 +75,12 @@ export class TypeORMMeetingRoomsSearchRepository
         qb.innerJoin(
           'meetingRoom.pricingPlans',
           'pricingPlan',
-          'pricingPlan.type = :pricingType AND pricingPlan.reservationType = :reservationType',
+          'pricingPlan.type = :pricingType AND pricingPlan.reservationType = :reservationType AND pricingPlan.estimatedAmount >= :minPrice AND pricingPlan.estimatedAmount <= :maxPrice',
           {
             pricingType: PricingPlanType.PEER_MEETING_ROOM,
             reservationType: ReservationType.FULL_DAY,
+            minPrice: filterInput.min,
+            maxPrice: filterInput.max,
           },
         );
       } else {
@@ -85,9 +89,11 @@ export class TypeORMMeetingRoomsSearchRepository
         qb.innerJoin(
           'meetingRoom.pricingPlans',
           'pricingPlan',
-          'pricingPlan.reservationType = :reservationType',
+          'pricingPlan.reservationType = :reservationType AND pricingPlan.estimatedAmount >= :minPrice AND pricingPlan.estimatedAmount <= :maxPrice',
           {
             reservationType: ReservationType.FULL_DAY,
+            minPrice: filterInput.min,
+            maxPrice: filterInput.max,
           },
         );
       }
@@ -98,10 +104,12 @@ export class TypeORMMeetingRoomsSearchRepository
         qb.innerJoin(
           'meetingRoom.pricingPlans',
           'pricingPlan',
-          'pricingPlan.type = :pricingType AND pricingPlan.reservationType = :reservationType',
+          'pricingPlan.type = :pricingType AND pricingPlan.reservationType = :reservationType AND pricingPlan.estimatedAmount >= :minPrice AND pricingPlan.estimatedAmount <= :maxPrice',
           {
             pricingType: PricingPlanType.PER_PERSON,
             reservationType: ReservationType.HALF_DAY,
+            minPrice: filterInput.min,
+            maxPrice: filterInput.max,
           },
         );
       } else if (justPerMeetingRoom) {
@@ -110,10 +118,12 @@ export class TypeORMMeetingRoomsSearchRepository
         qb.innerJoin(
           'meetingRoom.pricingPlans',
           'pricingPlan',
-          'pricingPlan.type = :pricingType AND pricingPlan.reservationType = :reservationType',
+          'pricingPlan.type = :pricingType AND pricingPlan.reservationType = :reservationType AND pricingPlan.estimatedAmount >= :minPrice AND pricingPlan.estimatedAmount <= :maxPrice',
           {
             pricingType: PricingPlanType.PEER_MEETING_ROOM,
             reservationType: ReservationType.HALF_DAY,
+            minPrice: filterInput.min,
+            maxPrice: filterInput.max,
           },
         );
       } else {
@@ -122,9 +132,11 @@ export class TypeORMMeetingRoomsSearchRepository
         qb.innerJoin(
           'meetingRoom.pricingPlans',
           'pricingPlan',
-          'pricingPlan.reservationType = :reservationType',
+          'pricingPlan.reservationType = :reservationType AND pricingPlan.estimatedAmount >= :minPrice AND pricingPlan.estimatedAmount <= :maxPrice',
           {
             reservationType: ReservationType.HALF_DAY,
+            minPrice: filterInput.min,
+            maxPrice: filterInput.max,
           },
         );
       }
@@ -134,9 +146,11 @@ export class TypeORMMeetingRoomsSearchRepository
         qb.innerJoin(
           'meetingRoom.pricingPlans',
           'pricingPlan',
-          'pricingPlan.type = :pricingType',
+          'pricingPlan.type = :pricingType AND pricingPlan.estimatedAmount >= :minPrice AND pricingPlan.estimatedAmount <= :maxPrice',
           {
             pricingType: PricingPlanType.PER_PERSON,
+            minPrice: filterInput.min,
+            maxPrice: filterInput.max,
           },
         );
       } else if (justPerMeetingRoom) {
@@ -144,14 +158,24 @@ export class TypeORMMeetingRoomsSearchRepository
         qb.innerJoin(
           'meetingRoom.pricingPlans',
           'pricingPlan',
-          'pricingPlan.type = :pricingType',
+          'pricingPlan.type = :pricingType AND pricingPlan.estimatedAmount >= :minPrice AND pricingPlan.estimatedAmount <= :maxPrice',
           {
             pricingType: PricingPlanType.PEER_MEETING_ROOM,
+            minPrice: filterInput.min,
+            maxPrice: filterInput.max,
           },
         );
       } else {
         // justFullDay == true && justHalfDay == true && justPerPerson == true && justPerMeetingRoom = true
-        qb.innerJoin('meetingRoom.pricingPlans', 'pricingPlan');
+        qb.innerJoin(
+          'meetingRoom.pricingPlans',
+          'pricingPlan',
+          'pricingPlan.estimatedAmount >= :minPrice AND pricingPlan.estimatedAmount <= :maxPrice',
+          {
+            minPrice: filterInput.min,
+            maxPrice: filterInput.max,
+          },
+        );
       }
     }
 
@@ -174,7 +198,7 @@ export class TypeORMMeetingRoomsSearchRepository
     }
 
     if (filterInput?.styles) {
-      qb.andWhere('meetingRoom.styles && ARRAY[:...styles]::text[]', {
+      qb.andWhere('meetingRoom.styles @> ARRAY[:...styles]::text[]', {
         styles: Array.isArray(filterInput?.styles)
           ? filterInput.styles
           : [filterInput.styles],
@@ -182,7 +206,7 @@ export class TypeORMMeetingRoomsSearchRepository
     }
 
     if (filterInput?.eventTypes) {
-      qb.andWhere('meetingRoom.eventTypes && ARRAY[:...eventTypes]::text[]', {
+      qb.andWhere('meetingRoom.eventTypes @> ARRAY[:...eventTypes]::text[]', {
         eventTypes: Array.isArray(filterInput?.eventTypes)
           ? filterInput?.eventTypes
           : [filterInput.eventTypes],
@@ -190,37 +214,49 @@ export class TypeORMMeetingRoomsSearchRepository
     }
 
     if (filterInput?.accesibilityAndCertifications) {
-      qb.andWhere(
-        `meetingRoom.accessibiltyAndCertifications @> :accessibilityAndCertificationsNames::json`,
+      qb.innerJoin(
+        'meetingRoom.accessibiltyAndCertifications',
+        'accessibiltyAndCertification',
+        'accessibiltyAndCertification.name IN (:...accessibiltyAndCertificationNames)',
         {
-          accessibilityAndCertificationsNames: JSON.stringify(
-            Array.isArray(filterInput?.accesibilityAndCertifications)
-              ? filterInput?.accesibilityAndCertifications.map((name) => ({
-                  name,
-                }))
-              : [{ name: filterInput.accesibilityAndCertifications }],
-          ),
+          accessibiltyAndCertificationNames:
+            filterInput?.accesibilityAndCertifications,
+        },
+      );
+      qb.andHaving(
+        'COUNT(DISTINCT accessibiltyAndCertification.id) = :certificationsCount',
+        {
+          certificationsCount:
+            filterInput?.accesibilityAndCertifications.length,
         },
       );
     }
 
     if (filterInput?.amenities) {
-      qb.andWhere(`meetingRoom.amenities @> :amenitiesNames::json`, {
-        amenitiesNames: JSON.stringify(
-          Array.isArray(filterInput.amenities)
-            ? filterInput?.amenities.map((name) => ({ name }))
-            : [{ name: filterInput.amenities }],
-        ),
+      qb.innerJoin(
+        'meetingRoom.amenities',
+        'amenity',
+        'amenity.name IN (:...amenityNames)',
+        {
+          amenityNames: filterInput?.amenities,
+        },
+      );
+      qb.andHaving('COUNT(DISTINCT amenity.id) = :amenitiesCount', {
+        amenitiesCount: filterInput?.amenities.length,
       });
     }
 
     if (filterInput?.venueOfferings) {
-      qb.andWhere(`meetingRoom.venueOfferings @> :venueOfferingsNames::json`, {
-        venueOfferingsNames: JSON.stringify(
-          Array.isArray(filterInput.venueOfferings)
-            ? filterInput?.venueOfferings.map((name) => ({ name }))
-            : [{ name: filterInput.venueOfferings }],
-        ),
+      qb.innerJoin(
+        'meetingRoom.venueOffers',
+        'venueOffer',
+        'venueOffer.name IN (:...venueOfferNames)',
+        {
+          venueOfferNames: filterInput?.venueOfferings,
+        },
+      );
+      qb.andHaving('COUNT(DISTINCT venueOffer.id) = :venueOffersCount', {
+        venueOffersCount: filterInput?.venueOfferings.length,
       });
     }
 
@@ -241,8 +277,8 @@ export class TypeORMMeetingRoomsSearchRepository
     qb.innerJoin('primaryLocation.neighborhood', 'primaryCityNeighborhood');
 
     qb.leftJoin('meetingRoom.secondaryLocation', 'secondaryLocation');
-    qb.innerJoin('secondaryLocation.city', 'secondaryCity');
-    qb.innerJoin('secondaryLocation.neighborhood', 'secondaryCityNeighborhood');
+    qb.leftJoin('secondaryLocation.city', 'secondaryCity');
+    qb.leftJoin('secondaryLocation.neighborhood', 'secondaryCityNeighborhood');
 
     if (locatinInput) {
       if (locatinInput.neighborhood) {
@@ -353,7 +389,8 @@ export class TypeORMMeetingRoomsSearchRepository
             'reservationType', "pricingPlan"."reservationType",
             'type', "pricingPlan"."type",
             'currency', "pricingPlan"."currency",
-            'amount', "pricingPlan"."amount"
+            'amount', "pricingPlan"."amount",
+            'estimatedAmount', "pricingPlan"."estimatedAmount"
           )
         )
       `,
@@ -384,8 +421,8 @@ export class TypeORMMeetingRoomsSearchRepository
         (${searchSubQuery}) AS subquery
         LEFT JOIN LATERAL (
           SELECT 
-              MIN((pricingPlan->>'amount')::numeric) AS min_pricing_plan_amount,
-              MAX((pricingPlan->>'amount')::numeric) AS max_pricing_plan_amount
+              MIN((pricingPlan->>'estimatedAmount')::numeric) AS min_pricing_plan_amount,
+              MAX((pricingPlan->>'estimatedAmount')::numeric) AS max_pricing_plan_amount
           FROM 
               json_array_elements(subquery."pricing_plans"::json) AS pricingPlan
         ) AS minPricingPlans ON true

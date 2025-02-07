@@ -13,41 +13,53 @@ import { Amenity } from '../amenity/amenity.model';
 import { MeetingRoomActivity } from '../meeting-rooms/activity/meeting-rooms-activitity.interface';
 import { MeetingRoom } from '../meeting-rooms/meeting-rooms.model';
 import { findAllAndDelete } from '../utils';
-import { VenueOffer } from '../meeting-rooms/venue-offer/venue-offer.interface';
-import { AccessibiltyAndCertification } from '../meeting-rooms/accessibility-and-certification/accessibility-and-certification.interface';
+import { ExchangeRateApiInterface } from '../exchange-rates-api/exchange-rates.api.interface';
+import { VenueOffer } from '../venue-offer/venue-offer.model';
+import { AccessibiltyAndCertification } from '../accessibilty-and-certification/accessibilty-and-certification.model';
+
+const possibleVeneuOfferNames = [
+  'Barista',
+  'Catering available',
+  'Onsite chef',
+  'Beer tasting',
+  'Wine tasting',
+  'Guided tour',
+];
 
 // Function to create a list of 3 unique random VenueOffer objects
-function getRandomVenueOffers(): VenueOffer[] {
-  const possibleVeneuOfferNames = [
-    'Barista',
-    'Catering available',
-    'Onsite chef',
-    'Beer tasting',
-    'Wine tasting',
-    'Guided tour',
-  ];
+function getRandomVenueOffers(venueOfferRecords: VenueOffer[]): VenueOffer[] {
   const shuffledNames = [...possibleVeneuOfferNames].sort(
     () => 0.5 - Math.random(),
   );
   const selectedNames = shuffledNames.slice(0, 3);
 
-  return selectedNames.map((name) => ({ name }));
+  const filteredVenueOffers = venueOfferRecords.filter((venueOffer) =>
+    selectedNames.includes(venueOffer.name),
+  );
+  return filteredVenueOffers;
 }
 
-// Function to create a list of 3 unique random AccessibiltyAndCertification objects
-function getRandomAccessibilityAndCertifications(): AccessibiltyAndCertification[] {
-  const possibleNames = [
-    'Easy to park',
-    'Close to public transportation',
-    'ISO 20121:2024 certified',
-    'Green Key certified',
-  ];
+const possibleAccessibiltyAndCertificationNames = [
+  'Easy to park',
+  'Close to public transportation',
+  'ISO 20121:2024 certified',
+  'Green Key certified',
+];
 
-  const shuffledNames = [...possibleNames].sort(() => 0.5 - Math.random());
+// Function to create a list of 3 unique random AccessibiltyAndCertification objects
+function getRandomAccessibilityAndCertifications(
+  savedRecords: AccessibiltyAndCertification[],
+): AccessibiltyAndCertification[] {
+  const shuffledNames = [...possibleAccessibiltyAndCertificationNames].sort(
+    () => 0.5 - Math.random(),
+  );
   const selectedNames = shuffledNames.slice(0, 3);
 
-  // Map selected names to AccessibiltyAndCertification objects
-  return selectedNames.map((name) => ({ name }));
+  const filtered = savedRecords.filter((entity) =>
+    selectedNames.includes(entity.name),
+  );
+
+  return filtered;
 }
 
 // Function to generate a random array of 3 unique event types
@@ -70,7 +82,10 @@ function getRandomEventTypes(): MeetingRoom['eventTypes'] {
   return shuffledTypes.slice(0, 3);
 }
 
-export const seedDatabase = async (dataSource: DataSource) => {
+export const seedDatabase = async (
+  dataSource: DataSource,
+  exchangeRateApiService: ExchangeRateApiInterface,
+) => {
   try {
     const cityRepository = dataSource.getRepository(City);
     const neighborhoodRepository = dataSource.getRepository(CityNeighborhood);
@@ -79,14 +94,67 @@ export const seedDatabase = async (dataSource: DataSource) => {
     const cancellationPolicyRepository =
       dataSource.getRepository(CancellationPolicy);
     const meetingRoomRepository = dataSource.getRepository(MeetingRoom);
+    const amenityRepository = dataSource.getRepository(Amenity);
+    const venueOfferRepository = dataSource.getRepository(VenueOffer);
+    const accessibilityAndCertificationRepository = dataSource.getRepository(
+      AccessibiltyAndCertification,
+    );
 
     // Clear repositories in dependency order
+    await findAllAndDelete(accessibilityAndCertificationRepository);
+    await findAllAndDelete(venueOfferRepository);
+    await findAllAndDelete(amenityRepository);
     await findAllAndDelete(meetingRoomRepository);
     await findAllAndDelete(cancellationPolicyRepository);
     await findAllAndDelete(pricingPlanRepository);
     await findAllAndDelete(locationRepository);
     await findAllAndDelete(neighborhoodRepository);
     await findAllAndDelete(cityRepository);
+
+    // create accessibiltyAndCertification
+    const savedAccessibiltyAndCertification: AccessibiltyAndCertification[] =
+      [];
+    for (const name of possibleAccessibiltyAndCertificationNames) {
+      const savedAccesibilityAndCertification =
+        accessibilityAndCertificationRepository.create({
+          name: name,
+        });
+      const dbAccessibilityAndCertification =
+        await accessibilityAndCertificationRepository.save(
+          savedAccesibilityAndCertification,
+        );
+      savedAccessibiltyAndCertification.push(dbAccessibilityAndCertification);
+    }
+
+    // create venue offers
+    const savedVenueOffers: VenueOffer[] = [];
+    for (const venueOfferName of possibleVeneuOfferNames) {
+      const savedVenueOffer = venueOfferRepository.create({
+        name: venueOfferName,
+      });
+      const dbVenueOffer = await venueOfferRepository.save(savedVenueOffer);
+      savedVenueOffers.push(dbVenueOffer);
+    }
+
+    //create amenities
+    const savedAmenities: Amenity[] = [];
+    const amenitiesToSave: Amenity[] = [
+      {
+        icon: 'wifi_icon.png',
+        name: 'Wi-Fi',
+        description: 'High-speed internet',
+      },
+      {
+        icon: 'projector_icon.png',
+        name: 'Projector',
+        description: 'HD projector available',
+      },
+    ];
+    for (const amenityToSave of amenitiesToSave) {
+      const savedAmenity = amenityRepository.create(amenityToSave);
+      const dbAmenity = await amenityRepository.save(savedAmenity);
+      savedAmenities.push(dbAmenity);
+    }
 
     // Create 4 cancellation policies
     const savedCancelationPolicies: CancellationPolicy[] = [];
@@ -206,19 +274,6 @@ export const seedDatabase = async (dataSource: DataSource) => {
             image: 'path_to_host_image',
           };
 
-          const amenities: Amenity[] = [
-            {
-              icon: 'wifi_icon.png',
-              name: 'Wi-Fi',
-              description: 'High-speed internet',
-            },
-            {
-              icon: 'projector_icon.png',
-              name: 'Projector',
-              description: 'HD projector available',
-            },
-          ];
-
           const activities: MeetingRoomActivity[] = [
             { name: 'Presentation', distance: Math.random() * 10 },
             { name: 'Workshop', distance: Math.random() * 10 },
@@ -238,14 +293,23 @@ export const seedDatabase = async (dataSource: DataSource) => {
           const createHalfDay = Math.random() > 0.5 || !createFullDay;
 
           if (createFullDay) {
+            const amount = parseFloat((Math.random() * 1000 + 300).toFixed(2)); // Random full-day rate between 300 and 1300
+            const currency =
+              currencies[Math.floor(Math.random() * currencies.length)];
+            const estimatedAmount = await exchangeRateApiService.convert(
+              currency,
+              'EUR',
+              amount,
+            );
+
             const fullDayPricingPlan = pricingPlanRepository.create({
               type: pricingPlanTypes[
                 Math.floor(Math.random() * pricingPlanTypes.length)
               ],
               reservationType: ReservationType.FULL_DAY,
-              amount: parseFloat((Math.random() * 1000 + 300).toFixed(2)), // Random full-day rate between 300 and 1300
-              currency:
-                currencies[Math.floor(Math.random() * currencies.length)],
+              amount: amount,
+              estimatedAmount: estimatedAmount,
+              currency: currency,
               reservationConstraints: {
                 minimumCharge: parseFloat(
                   (Math.random() * 200 + 100).toFixed(2),
@@ -259,14 +323,23 @@ export const seedDatabase = async (dataSource: DataSource) => {
           }
 
           if (createHalfDay) {
+            const amount = parseFloat((Math.random() * 500 + 150).toFixed(2)); // Random half-day rate between 150 and 650
+            const currency =
+              currencies[Math.floor(Math.random() * currencies.length)];
+            const estimatedAmount = await exchangeRateApiService.convert(
+              currency,
+              'EUR',
+              amount,
+            );
+
             const halfDayPricingPlan = pricingPlanRepository.create({
               type: pricingPlanTypes[
                 Math.floor(Math.random() * pricingPlanTypes.length)
               ],
               reservationType: ReservationType.HALF_DAY,
-              amount: parseFloat((Math.random() * 500 + 150).toFixed(2)), // Random half-day rate between 150 and 650
-              currency:
-                currencies[Math.floor(Math.random() * currencies.length)],
+              amount: amount,
+              estimatedAmount: estimatedAmount,
+              currency: currency,
               reservationConstraints: {
                 minimumCharge: parseFloat(
                   (Math.random() * 150 + 75).toFixed(2),
@@ -309,7 +382,7 @@ export const seedDatabase = async (dataSource: DataSource) => {
             },
             host,
             pricingPlans,
-            amenities,
+            amenities: savedAmenities,
             addOns: [
               {
                 id: '1',
@@ -324,10 +397,12 @@ export const seedDatabase = async (dataSource: DataSource) => {
             activities,
             transitionTime: Math.floor(Math.random() * 15 + 5), // Random transition time (5 to 20 minutes)
             cancellationPolicy: savedCancelationPolicy,
-            venueOfferings: getRandomVenueOffers(),
+            venueOffers: getRandomVenueOffers(savedVenueOffers),
             eventTypes: getRandomEventTypes(),
             accessibiltyAndCertifications:
-              getRandomAccessibilityAndCertifications(),
+              getRandomAccessibilityAndCertifications(
+                savedAccessibiltyAndCertification,
+              ),
           });
 
           await meetingRoomRepository.save(meetingRoom); // Save the meeting room

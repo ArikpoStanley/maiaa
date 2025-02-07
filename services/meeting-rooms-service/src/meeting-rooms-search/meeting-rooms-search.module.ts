@@ -6,9 +6,14 @@ import { TypeORMMeetingRoomsSearchRepository } from './meeting-rooms-search.repo
 import { GeoModule } from '../geo/geo.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { MeetingRoom } from '../meeting-rooms/meeting-rooms.model';
+import { ExchangeRatesModule } from '../exchange-rates-api/exchange-rates.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([MeetingRoom]), GeoModule],
+  imports: [
+    TypeOrmModule.forFeature([MeetingRoom]),
+    GeoModule,
+    ExchangeRatesModule,
+  ],
   providers: [
     MeetingRoomsSearchService,
     {

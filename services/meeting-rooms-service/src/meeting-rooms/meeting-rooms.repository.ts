@@ -11,14 +11,28 @@ export class TypeORMMeetingRoomRepository implements MeetingRoomRepository {
 
   async findAll(): Promise<MeetingRoom[]> {
     return this.meetingRoomsRepository.find({
-      relations: ['primaryLocation', 'secondaryLocation', 'pricingPlans'],
+      relations: [
+        'primaryLocation',
+        'secondaryLocation',
+        'pricingPlans',
+        'venueOffers',
+        'amenities',
+        'accessibiltyAndCertifications',
+      ],
     });
   }
 
   async findOneById(id: string): Promise<MeetingRoom | null> {
     return this.meetingRoomsRepository.findOne({
       where: { id },
-      relations: ['primaryLocation', 'secondaryLocation', 'pricingPlans'],
+      relations: [
+        'primaryLocation',
+        'secondaryLocation',
+        'pricingPlans',
+        'venueOffers',
+        'amenities',
+        'accessibiltyAndCertifications',
+      ],
     });
   }
 

@@ -3,14 +3,16 @@ import { AppModule } from './app.module';
 import { ConfigService } from '@nestjs/config';
 import { seedDatabase } from './database/seed';
 import { DataSource } from 'typeorm';
+import { EXCHANGE_RATE_API } from './exchange-rates-api/exchange-rates.api.constants';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   const shouldSeedDatabase = app.get(ConfigService).get('SEED_DATABASE') === 1;
+  const exchangeRateApiService = app.get(EXCHANGE_RATE_API);
   if (shouldSeedDatabase) {
     const dataSource = app.get(DataSource);
-    await seedDatabase(dataSource);
+    await seedDatabase(dataSource, exchangeRateApiService);
   }
 
   await app.listen(app.get(ConfigService).get('PORT') ?? 3000);

@@ -1,42 +1,16 @@
 ## In Progress
 
-today:
- - find app to fetch currency rates
- - add caching module
- - add idms and auth guards
- - add estimated price in pricing plan which will be calcuated once per day or when vendor update meeting room,
-    this way we can search by price and do not need to worry about differenc currencies.
-        - for example estimated price can be in EUR and we can convert user price filter to EUR and then do searching...
-
-
-- search functionality
-  - improve search by:
-    - venueOfferings
-    - eventTypes
-    - amenities'
-
 - from meeting with William:
   - show all filter categories and all values for each filter category
 
-  - price range returned from search result should be calculated as following:
-    - find cheepest room booking from all rooms which satisfy all other criterias and this is your min
-    - find most expensive room booking from all rooms which satisfy all other criterias and this is your max
-    - selection full day or half day affect price range returned
-
-  - when user search it can select as many styles(meeting-room) as they want
-    - if not selected any it same as selected all it will not effect search
-    - do meeting room style need to match all stiles or just one of selected styles in filter?
-
-    - venue offerings is basically called experiences which is not part of old app.
+  - venue offerings is basically called experiences which is not part of old app.
         this is experience which vendor offers like joga class, hiking, team-building
+  - accessibilityAndCertifications
+    - admin will manage the values
+    - vendor can just select multipl predefied values
+    - we are searching based on predefined values
 
-    - accessibilityAndCertifications
-      - admin will manage the values
-      - vendor can just select multipl predefied values
-      - we are searching based on predefined values
-
-
-    - filter by keyword is basicaly selection one of filters from avaiable value ---> it is front-end feature... same as on `peerspace.com`
+  - filter by keyword is basicaly selection one of filters from avaiable value ---> it is front-end feature... same as on `peerspace.com`
 
 
 ## next sprint

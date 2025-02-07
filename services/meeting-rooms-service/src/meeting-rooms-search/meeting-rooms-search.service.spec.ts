@@ -2,6 +2,8 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { MeetingRoomsSearchService } from './meeting-rooms-search.service';
 import { MEETING_ROOMS_SEARCH_REPOSITORY } from './meeting-roooms-search.constants';
 import { MeetingRoomsSearchRepository } from './meeting-rooms-search.repository.interface';
+import { ExchangeRateApiInterface } from '../exchange-rates-api/exchange-rates.api.interface';
+import { EXCHANGE_RATE_API } from '../exchange-rates-api/exchange-rates.api.constants';
 
 describe('MeetingRoomsSearchService', () => {
   let service: MeetingRoomsSearchService;
@@ -10,12 +12,20 @@ describe('MeetingRoomsSearchService', () => {
     search: jest.fn().mockResolvedValue({}),
   };
 
+  const mockExchangeRateAPI: ExchangeRateApiInterface = {
+    convert: jest.fn().mockResolvedValue({}),
+  };
+
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         {
           provide: MEETING_ROOMS_SEARCH_REPOSITORY,
           useValue: mockMeetingRoomRepository,
+        },
+        {
+          provide: EXCHANGE_RATE_API,
+          useValue: mockExchangeRateAPI,
         },
         MeetingRoomsSearchService,
       ],

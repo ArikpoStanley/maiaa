@@ -34,6 +34,9 @@ export class PricingPlan {
   @Column('real')
   amount: number;
 
+  @Column('real')
+  estimatedAmount: number;
+
   @Column()
   currency: string;
 

@@ -6,7 +6,10 @@ import {
   Min,
   validateSync,
   IsString,
+  IsBoolean,
+  IsNotEmpty,
 } from 'class-validator';
+import { ToBoolean } from './utils';
 
 export enum Environment {
   dev = 'dev',
@@ -48,6 +51,14 @@ class EnvironmentVariables {
   @Min(0)
   @Max(1)
   SEED_DATABASE: number;
+
+  @IsString()
+  EXCHANGE_RATES_API_KEY: string;
+
+  @IsBoolean()
+  @IsNotEmpty()
+  @ToBoolean()
+  SHOULD_FETCH_EXCHANGE_RATES: boolean;
 }
 
 const defaultEnvironmentVariables: EnvironmentVariables = {
@@ -60,6 +71,8 @@ const defaultEnvironmentVariables: EnvironmentVariables = {
   DATABASE_USERNAME: 'postgres',
   DATABASE_PASSWORD: 'password',
   SEED_DATABASE: 0,
+  EXCHANGE_RATES_API_KEY: '',
+  SHOULD_FETCH_EXCHANGE_RATES: false,
 };
 
 export function validate(config: Record<string, unknown>) {

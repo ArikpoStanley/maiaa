@@ -4,10 +4,13 @@ import { Repository } from 'typeorm';
 import { MeetingRoom } from '../src/meeting-rooms/meeting-rooms.model';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import {
+  mockAccesibilityAndCertification,
+  mockAmenities,
   mockCancellationPolicyForMeetingRoom,
   mockCitiesForMeetingRoom,
   mockCityNeighborhood,
   mockMeetingRoomData,
+  mockVenueOfferings,
 } from './setup/meeting-rooms/mocks/meetingRoomMockData';
 import { findAllAndDelete } from '../src/utils';
 import { City } from '../src/geo/city/city.model';
@@ -16,6 +19,9 @@ import { NotFoundException } from '@nestjs/common';
 import { Location } from '../src/geo/location/location.model';
 import { CancellationPolicy } from '../src/cancellation-policy/cancellation-policy.model';
 import { v4 as uuidv4 } from 'uuid';
+import { Amenity } from '../src/amenity/amenity.model';
+import { VenueOffer } from '../src/venue-offer/venue-offer.model';
+import { AccessibiltyAndCertification } from '../src/accessibilty-and-certification/accessibilty-and-certification.model';
 
 describe('MeetingRoomController', () => {
   const BASE_URL = '/api/v1/meeting-rooms';
@@ -24,6 +30,9 @@ describe('MeetingRoomController', () => {
   let cityNeighborhoodRepository: Repository<CityNeighborhood>;
   let locationRepository: Repository<Location>;
   let cancellationPolicyRepository: Repository<CancellationPolicy>;
+  let amenityRepository: Repository<Amenity>;
+  let venueOfferRepository: Repository<VenueOffer>;
+  let accessibilityAndCertificationRepository: Repository<AccessibiltyAndCertification>;
 
   beforeAll(() => {
     cityRepository = app.get(getRepositoryToken(City));
@@ -33,9 +42,18 @@ describe('MeetingRoomController', () => {
     cancellationPolicyRepository = app.get(
       getRepositoryToken(CancellationPolicy),
     );
+
+    amenityRepository = app.get(getRepositoryToken(Amenity));
+    venueOfferRepository = app.get(getRepositoryToken(VenueOffer));
+    accessibilityAndCertificationRepository = app.get(
+      getRepositoryToken(AccessibiltyAndCertification),
+    );
   });
 
   beforeEach(async () => {
+    await findAllAndDelete(accessibilityAndCertificationRepository);
+    await findAllAndDelete(venueOfferRepository);
+    await findAllAndDelete(amenityRepository);
     await findAllAndDelete(meetingRoomsRepository);
     await findAllAndDelete(locationRepository);
     await findAllAndDelete(cityNeighborhoodRepository);
@@ -59,7 +77,26 @@ describe('MeetingRoomController', () => {
       };
       await cityNeighborhoodRepository.save(toSaveNeighborhood);
     }
+
+    // create cancelation policy
     cancellationPolicyRepository.save(mockCancellationPolicyForMeetingRoom);
+
+    // create amenities
+    for (const mockAmenity of mockAmenities) {
+      await amenityRepository.save(mockAmenity);
+    }
+
+    // creat venue offerings
+    for (const venueOffer of mockVenueOfferings) {
+      await venueOfferRepository.save(venueOffer);
+    }
+
+    // create accessibility and certification
+    for (const accesiblityAndCertificaon of mockAccesibilityAndCertification) {
+      await accessibilityAndCertificationRepository.save(
+        accesiblityAndCertificaon,
+      );
+    }
   });
 
   afterEach(() => {
