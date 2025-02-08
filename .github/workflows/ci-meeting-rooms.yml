@@ -27,10 +27,7 @@ jobs:
       # - name: Lint CI/TEST
       #   working-directory: services/meeting-rooms-service
       #   run: npm run lint
-
-      - name: Copy Test Environment Variables
-        run: cp services/meeting-rooms-service/.env.test-ci.example services/meeting-rooms-service/.env.test-ci
-
+      
       - name: Start Postgres for Testing
         working-directory: services/meeting-rooms-service
         run: docker compose up -d postgres
