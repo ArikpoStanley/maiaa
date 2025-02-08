@@ -20,11 +20,11 @@ jobs:
           node-version: "18"
 
       - name: Install Dependencies
-        working-directory: packages/communication-service
+        working-directory: services/communication-service
         run: npm ci
 
       - name: Build the Application
-        working-directory: packages/communication-service
+        working-directory: services/communication-service
         run: npm run build
 
       - name: Configure AWS Credentials
