@@ -6,17 +6,17 @@ import { useRouter } from 'next/navigation';
 
 interface IProps {
   accessToken: string;
+  idToken: string;
 }
 
-export const HandleHomePageAuth = ({ accessToken }: IProps) => {
-  const { setIsUserLoggedIn } = useContext(AuthenticationContext);
+export const HandleHomePageAuth = ({ accessToken, idToken }: IProps) => {
+  const { login } = useContext(AuthenticationContext);
   const router = useRouter();
 
   useEffect(() => {
-    setIsUserLoggedIn(true);
-    localStorage.setItem('accessToken', accessToken);
+    login(accessToken, idToken);
     router.replace('/');
-  }, [accessToken, router, setIsUserLoggedIn]);
+  }, [accessToken, router, idToken, login]);
 
   return <></>;
 };

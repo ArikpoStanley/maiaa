@@ -17,7 +17,7 @@ export default async function Home(props: IProps) {
   return (
     <>
       {searchParams.idToken && searchParams.accessToken && (
-        <HandleHomePageAuth accessToken={searchParams.accessToken} />
+        <HandleHomePageAuth accessToken={searchParams.accessToken} idToken={searchParams.idToken} />
       )}
       <LandingPage />
       <ReadAuthQueryParams
