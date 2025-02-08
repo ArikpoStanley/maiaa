@@ -16,7 +16,7 @@ export const MobileHowMany = () => {
     <div className="relative rounded-sm border border-nebula-100 shadow-sm px-4 py-3 my-2">
       <p className="label-sm font-medium text-strong">{t('common:search.guestsTitle')}</p>
       <p className={`body-md  ${numberOfGuests ? 'text-strong' : 'text-placeholder'}`}>{guestsSuffix}</p>
-      <div className="absolute top-1 right-0">
+      <div className="absolute top-2 right-0">
         <GuestsInput />
       </div>
     </div>

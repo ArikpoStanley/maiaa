@@ -43,7 +43,7 @@ export const GuestsInput = () => {
   return (
     <div
       ref={wrapperRef}
-      className={`bg-white rounded-full flex p-2 items-center w-fit animate-fade-in ${isBrowsePage ? 'border shadow-elevationMd' : ''}`}
+      className={`bg-white rounded-full flex p-2 items-center w-fit animate-fade-in ${isBrowsePage ? 'tablet:border tablet:shadow-elevationMd' : ''}`}
     >
       <IconButton buttonType="tertiary" onClick={decreaseNumberOfGuests} icon={<MinusIcon />} />
 

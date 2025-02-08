@@ -23,7 +23,7 @@ export const HeaderLight = () => {
 
   return (
     <>
-      <header className="p-6 tablet:py-5 tablet:px-8 desktop:px-10 desktop:pr-12">
+      <header className={`p-6 ${isUserLoggedIn ? '': 'pr-4'} tablet:py-5 tablet:px-8 desktop:px-10`}>
         <div className="flex justify-between items-center">
           <Link href="/" className="mb-1.5">
             <Image src={`images/logo_light.svg`} width={98} height={18} alt={'maiaa logo'} />

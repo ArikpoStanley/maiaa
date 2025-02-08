@@ -30,7 +30,7 @@ export const HeaderDark = () => {
 
   return (
     <>
-      <header className="p-6 tablet:py-4 tablet:px-8 desktop:px-10">
+      <header className={`p-6 ${isUserLoggedIn ? '': 'pr-4'} tablet:py-4 tablet:px-8 desktop:pl-10 desktop:pr-6`}>
         <div className="flex justify-between items-center">
           <div className="flex items-center">
             <Link href="/" className="mr-10 mb-1.5">
