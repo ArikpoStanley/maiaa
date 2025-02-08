@@ -5,7 +5,7 @@ on:
     branches:
       - staging
     paths:
-      - "packages/communication-service/**"
+      - "services/communication-service/**"
 
 jobs:
   build-deploy:
