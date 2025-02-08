@@ -4,7 +4,7 @@ Meeting rooms microservice
 
 ## Getting Started
 
-###Prerequisites
+## Prerequisites
 
 To run this project, you must have Docker and Docker Compose installed. Follow the instructions on the official Docker website to download and install them on your machine:
 
