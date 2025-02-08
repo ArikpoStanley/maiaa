@@ -27,8 +27,11 @@ export const ReadAuthQueryParams = ({ email, code, idToken, type }: IProps) => {
     }
 
     if (sanitizedAuthType === AuthModalType.FINISH_SIGNING_UP && idToken) {
-      const { email }: any = jwtDecode(idToken);
-      setAuthModalState({ email, idToken });
+      const decoded: any = jwtDecode(idToken);
+      const email = decoded.sub;
+      const firstName = decoded.given_name;
+      const lastName = decoded.family_name;
+      setAuthModalState({ firstName, lastName, email, idToken });
       setAuthModalOpen(AuthModalType.FINISH_SIGNING_UP);
       router.push('/');
       return;

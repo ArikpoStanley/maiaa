@@ -3,7 +3,7 @@ import { Button } from '@ui/Button';
 import { useTranslation } from 'react-i18next';
 import { IconButton } from '@ui/IconButton';
 import { FiltersContext } from '@/providers/FiltersProvider';
-import React, { useContext } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { SearchContext } from '@/providers/SearchProvider';
 import { AuthenticationContext, AuthModalType } from '@/providers/AuthenticationProvider';
 import { useScreenWidth } from '@/app/[locale]/(shared)/hooks/useScreenWidth';
@@ -16,15 +16,22 @@ export const BrowsePageSubHeader = () => {
 
   const { isSearchModalOpen } = useContext(SearchContext);
   const { authModalOpen } = useContext(AuthenticationContext);
+  const [headerWidth, setHeaderWidth] = useState(0);
 
   const isModalOpen = authModalOpen !== AuthModalType.NONE || isSearchModalOpen;
 
-  useScreenWidth();
+  const screenWidth = useScreenWidth();
 
-  const headerWidth = document?.getElementById('meeting-rooms-list')?.offsetWidth;
+  useEffect(() => {
+    const updatedHeaderWidth = document.getElementById('meeting-rooms-list')?.offsetWidth;
+    setHeaderWidth(updatedHeaderWidth || 0);
+  }, [screenWidth]);
 
   return (
-    <div className={`fixed h-[80px] tablet:h-[112px] bg-white ${isModalOpen ? 'z-10' : 'z-30'} `} style={{ width: headerWidth }}>
+    <div
+      className={`fixed h-[80px] tablet:h-[112px] bg-white ${isModalOpen ? 'z-10' : 'z-30'} `}
+      style={{ width: headerWidth }}
+    >
       <div className="flex pt-4 tablet:pt-10 items-center justify-between">
         <p className="text-default text-label-lg">
           {t('browse:weFound')} 10 {t('browse:locations')}

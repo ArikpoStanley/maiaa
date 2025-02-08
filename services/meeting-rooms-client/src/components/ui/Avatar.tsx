@@ -58,7 +58,6 @@ export const Avatar = ({ size = 'md', src, alt, initials = '', className, onClic
           className="rounded-full"
           width={getImageSize()}
           height={getImageSize()}
-          objectFit="cover"
         />
       ) : (
         <div className="flex items-center justify-center w-full h-full bg-slate-100 text-slate-500">{initials}</div>

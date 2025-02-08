@@ -144,7 +144,12 @@ export const SignUpModal = () => {
   const signUpWithSocialProvider = async (provider: SocialProvidersEnum) => {
     const formData = new FormData();
     formData.append('idp', provider);
-    await signInWithExternalIdp(formData);
+    const response = await signInWithExternalIdp(formData);
+    const redirectUri = response?.redirectUrl;
+
+    if (redirectUri) {
+      window.location.href = redirectUri;
+    }
   };
 
   const signUpBody = (

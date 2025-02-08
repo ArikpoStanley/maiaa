@@ -31,6 +31,19 @@ export const FinishSigningUpModal = () => {
   const [phoneNumberError, setPhoneNumberError] = useState('');
 
   useEffect(() => {
+    if (authModalState.firstName) {
+      setFirstname(authModalState.firstName);
+    }
+  }, [authModalState.firstName]);
+
+  useEffect(() => {
+    if (authModalState.lastName) {
+      setLastname(authModalState.lastName);
+    }
+  }, [authModalState.lastName]);
+
+
+  useEffect(() => {
     if (!isFormSubmitted) {
       return;
     }

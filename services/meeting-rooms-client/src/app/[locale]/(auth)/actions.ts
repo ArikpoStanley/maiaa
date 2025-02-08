@@ -1,7 +1,7 @@
 'use server';
 
 const createApiRequest = async (path: string, formData: FormData) => {
-  const BASE_URL = process.env.BASE_URL;
+  const BASE_URL = process.env.IDMS_BASE_URL;
 
   const data = Object.fromEntries(formData);
 
