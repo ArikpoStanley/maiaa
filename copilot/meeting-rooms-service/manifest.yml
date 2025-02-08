@@ -32,6 +32,9 @@ variables:
  LOG_LEVEL: info
  SEED_DATABASE: 1
  DATABASE_PORT: 5432
+ EXCHANGE_RATES_API_KEY: ac1c5fe08dae426bb51a14d3e6c48bd6  # TODO: set in parameter store when we reach production
+ SHOULD_FETCH_EXCHANGE_RATES: false
+ IDMS_BASE_URL: https://idms.maiaa.app  # TODO: should be configured for each env
 
 #secrets:                      # Pass secrets from AWS Systems Manager (SSM) Parameter Store.
 #  GITHUB_TOKEN: GITHUB_TOKEN  # The key is the name of the environment variable, the value is the name of the SSM parameter.
