@@ -24,7 +24,7 @@ jobs:
         working-directory: services/meeting-rooms-service
         run: npm ci
 
-      # - name: Lint
+      # - name: Lint CI/TEST
       #   working-directory: services/meeting-rooms-service
       #   run: npm run lint
 
