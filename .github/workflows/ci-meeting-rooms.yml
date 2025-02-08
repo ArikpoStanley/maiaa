@@ -28,7 +28,11 @@ jobs:
       #   working-directory: services/meeting-rooms-service
       #   run: npm run lint
 
+      - name: Copy Test Environment Variables
+        run: cp services/meeting-rooms-service/.env.test-ci.example services/meeting-rooms-service/.env.test-ci
+
       - name: Start Postgres for Testing
+        working-directory: services/meeting-rooms-service
         run: docker compose up -d postgres
 
       - name: Wait for Postgres to be Ready
@@ -57,6 +61,7 @@ jobs:
         run: npm test
 
       - name: Stop Postgres Container
+        working-directory: services/meeting-rooms-service
         run: docker compose down
 
       - name: Build the Application
@@ -78,5 +83,4 @@ jobs:
 
       - name: Deploy Meeting Rooms Service
         run: |
-          # Deploy to the "staging" environment.
           copilot deploy --name meeting-rooms-service --env staging
