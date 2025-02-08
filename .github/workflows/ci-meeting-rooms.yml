@@ -27,7 +27,7 @@ jobs:
       # - name: Lint CI/TEST
       #   working-directory: services/meeting-rooms-service
       #   run: npm run lint
-      
+
       - name: Start Postgres for Testing
         working-directory: services/meeting-rooms-service
         run: docker compose up -d postgres
@@ -74,9 +74,9 @@ jobs:
 
       - name: Install Copilot
         run: |
-          curl -Lo copilot https://github.com/aws/copilot-cli/releases/latest/download/copilot-linux
-          chmod +x copilot
-          sudo mv copilot /usr/local/bin/copilot
+          curl -Lo copilot-cli "https://github.com/aws/copilot-cli/releases/latest/download/copilot-linux"
+          chmod +x copilot-cli
+          sudo mv copilot-cli /usr/local/bin/copilot
 
       - name: Deploy Meeting Rooms Service
         run: |
