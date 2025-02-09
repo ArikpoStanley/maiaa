@@ -5,6 +5,7 @@ import React from 'react';
 import { Providers } from '@/providers/Providers';
 import initTranslations from '@/app/i18n';
 import { AppModals } from '@/app/[locale]/_components/AppModals';
+import { AuthTracker } from '@/app/[locale]/_components/AuthTracker';
 
 const font = Poppins({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700', '800', '900'] });
 
@@ -33,6 +34,7 @@ export default async function RootLayout(
           <>
             {children}
             <AppModals />
+            <AuthTracker />
           </>
         </Providers>
       </body>

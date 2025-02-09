@@ -15,6 +15,7 @@ interface IProps {
 export const ReadAuthQueryParams = ({ email, code, idToken, type }: IProps) => {
   const { setAuthModalState, setAuthModalOpen } = useContext(AuthenticationContext);
   const router = useRouter();
+  const routeToRedirect = localStorage.getItem('currentRoute') || '/';
 
   useEffect(() => {
     const sanitizedAuthType = type?.replace(/^['"]|['"]$/g, '');
@@ -22,7 +23,7 @@ export const ReadAuthQueryParams = ({ email, code, idToken, type }: IProps) => {
     if (sanitizedAuthType === AuthModalType.UPDATE_PASSWORD && email && code) {
       setAuthModalState({ email, code });
       setAuthModalOpen(AuthModalType.UPDATE_PASSWORD);
-      router.push('/');
+      router.push(routeToRedirect);
       return;
     }
 
@@ -33,7 +34,7 @@ export const ReadAuthQueryParams = ({ email, code, idToken, type }: IProps) => {
       const lastName = decoded.family_name;
       setAuthModalState({ firstName, lastName, email, idToken });
       setAuthModalOpen(AuthModalType.FINISH_SIGNING_UP);
-      router.push('/');
+      router.push(routeToRedirect);
       return;
     }
   }, []);
