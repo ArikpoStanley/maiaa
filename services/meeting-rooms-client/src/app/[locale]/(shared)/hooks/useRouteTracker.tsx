@@ -5,6 +5,9 @@ const useRouteTracker = (): string => {
   const pathname = usePathname();
 
   useEffect(() => {
+    if (!window.localStorage) {
+      return;
+    }
     const currentPath = localStorage.getItem('currentRoute') || '/';
 
     if (currentPath !== pathname) {
