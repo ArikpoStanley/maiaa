@@ -15,10 +15,10 @@ interface IProps {
 export const ReadAuthQueryParams = ({ email, code, idToken, type }: IProps) => {
   const { setAuthModalState, setAuthModalOpen } = useContext(AuthenticationContext);
   const router = useRouter();
-  const routeToRedirect = localStorage.getItem('currentRoute') || '/';
 
   useEffect(() => {
     const sanitizedAuthType = type?.replace(/^['"]|['"]$/g, '');
+    const routeToRedirect = localStorage.getItem('currentRoute') || '/';
 
     if (sanitizedAuthType === AuthModalType.UPDATE_PASSWORD && email && code) {
       setAuthModalState({ email, code });
