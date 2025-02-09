@@ -12,10 +12,10 @@ interface IProps {
 export const HandleSocialLoginAuth = ({ accessToken, idToken }: IProps) => {
   const { login } = useContext(AuthenticationContext);
   const router = useRouter();
-  const routeToRedirect = localStorage.getItem('currentRoute') || '/';
 
   useEffect(() => {
     login(accessToken, idToken);
+    const routeToRedirect = localStorage.getItem('currentRoute') || '/';
     router.replace(routeToRedirect);
   }, []);
 
