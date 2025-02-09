@@ -26,7 +26,7 @@ export type AuthModalState = {
 
 interface AuthenticationContextType {
   isUserLoggedIn: boolean;
-  user?: User;
+  user: User | null;
   authModalState: AuthModalState;
   backButtonRoute: AuthModalType;
   authModalOpen: AuthModalType;
@@ -43,6 +43,7 @@ const defaultContextValue: AuthenticationContextType = {
   backButtonRoute: AuthModalType.NONE,
   authModalOpen: AuthModalType.NONE,
   authModalState: {},
+  user: null,
   setIsUserLoggedIn: () => {},
   setBackButtonRoute: () => {},
   login: () => {},
@@ -58,16 +59,16 @@ export const AuthenticationProvider = ({ children }: { children: ReactElement })
   const [backButtonRoute, setBackButtonRoute] = useState<AuthModalType>(AuthModalType.NONE);
   const [authModalOpen, setAuthModalOpen] = useState<AuthModalType>(AuthModalType.NONE);
   const [authModalState, setAuthModalState] = useState<AuthModalState>({});
-  const [user, setUser] = useState<User>();
+  const [user, setUser] = useState<User | null>(null);
 
   useEffect(() => {
-    const accessToken = !!localStorage.getItem('accessToken');
+    const accessToken = localStorage.getItem('accessToken');
     const idToken = localStorage.getItem('idToken');
 
-    if(idToken) {
-      setUserFromIdToken(idToken)
+    if (!accessToken || !idToken) {
+      return;
     }
-    setIsUserLoggedIn(accessToken);
+    login(accessToken, idToken);
   }, []);
 
   const setUserFromIdToken = (idToken: string) => {
@@ -77,7 +78,7 @@ export const AuthenticationProvider = ({ children }: { children: ReactElement })
       lastName: decoded.family_name
     };
     setUser(user);
-  }
+  };
 
   const login = (accessToken: string, idToken: string) => {
     setIsUserLoggedIn(true);
@@ -90,6 +91,7 @@ export const AuthenticationProvider = ({ children }: { children: ReactElement })
     localStorage.removeItem('accessToken');
     localStorage.removeItem('idToken');
     setIsUserLoggedIn(false);
+    setUser(null);
   };
 
   const value: AuthenticationContextType = {

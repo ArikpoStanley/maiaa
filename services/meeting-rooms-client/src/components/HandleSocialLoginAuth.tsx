@@ -9,14 +9,14 @@ interface IProps {
   idToken: string;
 }
 
-export const HandleHomePageAuth = ({ accessToken, idToken }: IProps) => {
+export const HandleSocialLoginAuth = ({ accessToken, idToken }: IProps) => {
   const { login } = useContext(AuthenticationContext);
   const router = useRouter();
 
   useEffect(() => {
     login(accessToken, idToken);
     router.replace('/');
-  }, [accessToken, router, idToken, login]);
+  }, []);
 
   return <></>;
 };

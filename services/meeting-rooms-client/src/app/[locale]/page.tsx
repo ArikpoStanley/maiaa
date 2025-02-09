@@ -1,4 +1,4 @@
-import { HandleHomePageAuth } from '@/components/HandleHomePageAuth';
+import { HandleSocialLoginAuth } from '@/components/HandleSocialLoginAuth';
 import { LandingPage } from '@/app/[locale]/_components/LandingPage';
 import { ReadAuthQueryParams } from '@/app/[locale]/_components/ReadAuthQueryParams';
 
@@ -17,7 +17,7 @@ export default async function Home(props: IProps) {
   return (
     <>
       {searchParams.idToken && searchParams.accessToken && (
-        <HandleHomePageAuth accessToken={searchParams.accessToken} idToken={searchParams.idToken} />
+        <HandleSocialLoginAuth accessToken={searchParams.accessToken} idToken={searchParams.idToken} />
       )}
       <LandingPage />
       <ReadAuthQueryParams
