@@ -12,6 +12,10 @@ import { City } from './city/city.model';
 import { CityNeighborhood } from './city-neighborhoods/city-neighborhoods.model';
 import { Location } from './location/location.model';
 import { TyepORMCityNeighborhoodRepository } from './city-neighborhoods/city-neighborhoods.repository';
+import { LocationSearchService } from './location-search/location-search.service';
+import { LocationSearchController } from './location-search/http/location-search.controller';
+import { TypeORMLocationSearchRepository } from './location-search/location-search.repository';
+import { LOCATION_SEARCH_REPOSITORY } from './location-search/location-search.constants';
 
 @Module({
   imports: [
@@ -29,7 +33,13 @@ import { TyepORMCityNeighborhoodRepository } from './city-neighborhoods/city-nei
     CityNeighborhoodService,
     { provide: LOCATION_REPOSITORY, useClass: TypeORMLocationRepository },
     LocationService,
+    {
+      provide: LOCATION_SEARCH_REPOSITORY,
+      useClass: TypeORMLocationSearchRepository,
+    },
+    LocationSearchService,
   ],
+  controllers: [LocationSearchController],
   exports: [LocationService, CityService, CityNeighborhoodService],
 })
 export class GeoModule {}
