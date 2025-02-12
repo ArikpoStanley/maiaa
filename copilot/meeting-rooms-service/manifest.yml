@@ -33,8 +33,7 @@ network:
 
 # Optional fields for more advanced use-cases.
 #
-#variables:                    # Pass environment variables as key value pairs.
-#  LOG_LEVEL: info
+variables:                    # Pass environment variables as key value pairs.
   PORT: 3001
   NODE_ENV: staging                     # Pass environment variables as key value pairs.
   LOG_LEVEL: info
