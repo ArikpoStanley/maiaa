@@ -90,7 +90,7 @@ Take a quick look at Conventional Commits specification at https://www.conventio
 
 
 
-## Happy coding 😊
+## Happy coding😊
 
 
 
