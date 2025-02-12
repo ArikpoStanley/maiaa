@@ -1,16 +1,22 @@
 # The manifest for the "meeting-rooms-service" service.
-# Read the full specification for the "Backend Service" type at:
-#  https://aws.github.io/copilot-cli/docs/manifest/backend-service/
+# Read the full specification for the "Load Balanced Web Service" type at:
+#  https://aws.github.io/copilot-cli/docs/manifest/lb-web-service/
 
 # Your service name will be used in naming your resources like log groups, ECS services, etc.
 name: meeting-rooms-service
-type: Backend Service
+type: Load Balanced Web Service
 
-# Your service is reachable at "http://meeting-rooms-service.${COPILOT_SERVICE_DISCOVERY_ENDPOINT}:3001" but is not public.
+# Distribute traffic to your service.
+http:
+  # Requests to this path will be forwarded to your service.
+  # To match all requests you can use the "/" path.
+  path: '/'
+  # You can specify a custom health check path. The default is "/".
+  healthcheck: '/health'
 
 # Configuration for your containers and service.
 image:
-  # Docker build arguments. For additional overrides: https://aws.github.io/copilot-cli/docs/manifest/backend-service/#image-build
+  # Docker build arguments. For additional overrides: https://aws.github.io/copilot-cli/docs/manifest/lb-web-service/#image-build
   build: services/meeting-rooms-service/Dockerfile
   # Port exposed through your container to route traffic to it.
   port: 3001
@@ -27,24 +33,27 @@ network:
 
 # Optional fields for more advanced use-cases.
 #
-variables:
- NODE_ENV: staging                     # Pass environment variables as key value pairs.
- LOG_LEVEL: info
- SEED_DATABASE: 1
- DATABASE_PORT: 5432
- EXCHANGE_RATES_API_KEY: ac1c5fe08dae426bb51a14d3e6c48bd6  # TODO: set in parameter store when we reach production
- SHOULD_FETCH_EXCHANGE_RATES: false
- IDMS_BASE_URL: https://idms.maiaa.app  # TODO: should be configured for each env
+#variables:                    # Pass environment variables as key value pairs.
+#  LOG_LEVEL: info
+  NODE_ENV: staging                     # Pass environment variables as key value pairs.
+  LOG_LEVEL: info
+  SEED_DATABASE: 1
+  DATABASE_PORT: 5432
+  EXCHANGE_RATES_API_KEY: ac1c5fe08dae426bb51a14d3e6c48bd6  # TODO: set in parameter store when we reach production
+  SHOULD_FETCH_EXCHANGE_RATES: false
+  IDMS_BASE_URL: https://idms.maiaa.app  # TODO: should be configured for each env
 
 #secrets:                      # Pass secrets from AWS Systems Manager (SSM) Parameter Store.
 #  GITHUB_TOKEN: GITHUB_TOKEN  # The key is the name of the environment variable, the value is the name of the SSM parameter.
+
 
 secrets:
     DATABASE_HOST: /copilot/${COPILOT_APPLICATION_NAME}/${COPILOT_ENVIRONMENT_NAME}/secrets/DATABASE_HOST
     DATABASE_NAME: /copilot/${COPILOT_APPLICATION_NAME}/${COPILOT_ENVIRONMENT_NAME}/secrets/DATABASE_NAME
     DATABASE_USERNAME: /copilot/${COPILOT_APPLICATION_NAME}/${COPILOT_ENVIRONMENT_NAME}/secrets/DATABASE_USERNAME
     DATABASE_PASSWORD: /copilot/${COPILOT_APPLICATION_NAME}/${COPILOT_ENVIRONMENT_NAME}/secrets/DATABASE_PASSWORD
-    
+
+
 # You can override any of the values defined above by environment.
 #environments:
 #  test:

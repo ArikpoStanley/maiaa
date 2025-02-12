@@ -14,13 +14,18 @@ import { AccessibiltyAndCertification } from '../accessibilty-and-certification/
 
 @Injectable()
 export class TypeOrmConfigService implements TypeOrmOptionsFactory {
-  constructor(private configService: ConfigService) {}
+  constructor(private configService: ConfigService) { }
 
   createTypeOrmOptions(): TypeOrmModuleOptions {
+    const environment = this.configService.get<Environment>('NODE_ENV');
+    const isProductionEnv =
+      environment === Environment.prod ||
+      environment === Environment.staging;
+
     return {
       type: 'postgres',
       host: this.configService.get('DATABASE_HOST'),
-      port: this.configService.get('DATABASE_PORT'),
+      port: Number(this.configService.get('DATABASE_PORT')) || 5432,
       username: this.configService.get('DATABASE_USERNAME'),
       password: this.configService.get('DATABASE_PASSWORD'),
       database: this.configService.get('DATABASE_NAME'),
@@ -35,8 +40,15 @@ export class TypeOrmConfigService implements TypeOrmOptionsFactory {
         VenueOffer,
         AccessibiltyAndCertification,
       ],
-      synchronize:
-        this.configService.get('NODE_ENV') != Environment.prod ? true : false,
+      synchronize: environment !== Environment.prod,
+
+      ...(isProductionEnv && {
+        extra: {
+          ssl: {
+            rejectUnauthorized: false,
+          },
+        },
+      }),
     };
   }
 }
