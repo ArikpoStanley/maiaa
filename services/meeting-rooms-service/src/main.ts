@@ -14,7 +14,7 @@ async function bootstrap() {
     const dataSource = app.get(DataSource);
     await seedDatabase(dataSource, exchangeRateApiService);
   }
-  await app.listen(app.get(ConfigService).get('PORT') ?? 3000);
+  await app.listen(app.get(ConfigService).get('PORT') ?? 3001);
 }
 bootstrap().catch((err: Error) => {
   console.log(`application failed to start with error ${err.message}`);
