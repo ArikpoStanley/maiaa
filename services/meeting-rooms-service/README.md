@@ -86,7 +86,7 @@ curl -X GET http://localhost:3001/api/v1/meeting-rooms
 
 ## To commit code changes with best practice
 
-Take a quick look at Conventional Commits specification at https://www.conventionalcommits.org/en/v1.0.0/#summary
+Take a quick look at Conventional Commits specification at https://www.conventionalcommits.org/en/v1.0.0/#summary 
 
 
 
