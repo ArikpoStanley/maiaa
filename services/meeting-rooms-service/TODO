@@ -16,4 +16,4 @@
 ## next sprint
 
 - we have nestjs built-in logger and it is okay for now, also idms-service has our logger so we can reuse it later
-- implement role and resource based access controls(this will be done when we integrate with vendor and admin app)
+- implement role and resource based access controls(this will be done when we integrate with vendor and admin app) 
