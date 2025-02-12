@@ -6,14 +6,7 @@
 name: meeting-rooms-service
 type: Backend Service
 
-# Distribute traffic to your service.
-http:
-  # Requests to this path will be forwarded to your service.
-  # To match all requests you can use the "/" path.
-  path: '/'
-  public: true
-  # You can specify a custom health check path. The default is "/".
-  # healthcheck: '/'
+# Your service is reachable at "http://meeting-rooms-service.${COPILOT_SERVICE_DISCOVERY_ENDPOINT}:3001" but is not public.
 
 # Configuration for your containers and service.
 image:
