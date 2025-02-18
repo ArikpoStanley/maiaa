@@ -23,7 +23,7 @@ export const HeaderLight = () => {
 
   return (
     <>
-      <header className={`p-6 ${isUserLoggedIn ? '': 'pr-4'} tablet:py-5 tablet:px-8 desktop:px-10`}>
+      <header className={`p-6 ${isUserLoggedIn ? '' : 'pr-4'} tablet:py-5 tablet:px-8 desktop:px-10`}>
         <div className="flex justify-between items-center">
           <Link href="/" className="mb-1.5">
             <Image src={`images/logo_light.svg`} width={98} height={18} alt={'maiaa logo'} />
@@ -33,20 +33,16 @@ export const HeaderLight = () => {
             <div className="hidden tablet:flex gap-2">
               <Button
                 onClick={() => router.push('/browse')}
-                className="hover:!bg-nebula active:!bg-nebula text-white"
-                buttonType="link"
+                className="bg-transparent"
+                buttonType="tertiary"
                 label={t('common:nav.browseAllSpaces')}
               />
-              <Button
-                className="hover:!bg-nebula active:!bg-nebulat text-white"
-                buttonType="link"
-                label={t('common:nav.listYourSpace')}
-              />
+              <Button buttonType="tertiary" className="bg-transparent" label={t('common:nav.listYourSpace')} />
             </div>
 
             <IconButton
-              className={`tablet:hover:!bg-nebula !bg-transparent active:!bg-nebula ${!isUserLoggedIn ? 'tablet:mr-6' : ''}`}
-              buttonType="link"
+              className={` ${!isUserLoggedIn ? 'tablet:mr-6' : ''}`}
+              buttonType="homepage"
               fill="white"
               size="regular"
               onClick={() => setIsLanguageModalOpen(true)}
@@ -55,13 +51,7 @@ export const HeaderLight = () => {
 
             {isUserLoggedIn ? (
               <>
-                <IconButton
-                  className="tablet:hover:!bg-nebula !bg-transparent active:!bg-nebula"
-                  icon={<MessagesIcon />}
-                  fill="white"
-                  size="regular"
-                  buttonType="link"
-                />
+                <IconButton icon={<MessagesIcon />} fill="white" size="regular" buttonType="homepage" />
                 <Avatar
                   onClick={() => setIsDropdownOpen(prev => !prev)}
                   src="icons/avatar.svg"
@@ -75,22 +65,20 @@ export const HeaderLight = () => {
                   onClick={() => {
                     setIsDropdownOpen(prev => !prev);
                   }}
-                  className="tablet:hidden !bg-transparent active:!bg-nebula"
+                  className="tablet:hidden"
                   icon={<MenuIcon />}
                   fill="white"
                   size="regular"
-                  buttonType="link"
+                  buttonType="homepage"
                 />
                 <div className="hidden tablet:flex gap-4">
                   <Button
-                    className="shadow-button"
-                    withOpacity
+                    buttonType="tertiary"
                     label={t('authentication:login')}
                     onClick={() => setAuthModalOpen(AuthModalType.SIGN_IN)}
                   />
                   <Button
-                    className="shadow-button"
-                    withOpacity
+                    buttonType="tertiary"
                     label={t('authentication:signUp')}
                     onClick={() => setAuthModalOpen(AuthModalType.SIGN_UP)}
                   />

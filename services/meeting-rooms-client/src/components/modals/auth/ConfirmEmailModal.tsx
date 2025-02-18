@@ -20,7 +20,7 @@ const INITIAL_CODE = Array(6).fill('');
 export const ConfirmEmailModal = () => {
   const { t } = useTranslation();
   const [otp, setOtp] = useState<string[]>(INITIAL_CODE);
-  const [seconds, setSeconds] = useState(SECONDS_BEFORE_RETRY);
+  const [seconds, setSeconds] = useState(0);
   const [isOtpValid, setIsOtpValid] = useState(false);
   const [isFormSubmitted, setIsFormSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');

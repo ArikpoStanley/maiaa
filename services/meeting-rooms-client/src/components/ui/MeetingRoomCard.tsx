@@ -20,9 +20,9 @@ export const MeetingRoomCard = ({ meetingRoom }: Props) => {
       <div className="relative group">
         <img className="group aspect-[4/5] cursor-pointer" src={meetingRoom.image} alt="meeting-room-image" />
         <Button
-          className="absolute right-6 bottom-6 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 ease-out backdrop-blur-[2.5px]"
+          className="absolute hover:!bg-nebula-950 right-6 bottom-6 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 ease-out backdrop-blur-[2.5px]"
           size="lg"
-          withOpacity
+          buttonType="tertiary"
           label={t('browse:meetingRoomCard.viewLocation')}
         />
         <div className="w-full flex justify-between absolute px-3 bottom-[calc(50%-20px)]">

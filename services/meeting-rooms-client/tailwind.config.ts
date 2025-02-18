@@ -5,6 +5,9 @@ import { elevations } from './src/design-system/_elevations';
 import { screens } from './src/design-system/_screens';
 
 const config: Config = {
+  future: {
+    hoverOnlyWhenSupported: true
+  },
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',

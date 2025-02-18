@@ -9,7 +9,6 @@ import { IconButton } from '@ui/IconButton';
 import { AuthenticationContext, AuthModalType } from '@/providers/AuthenticationProvider';
 import { Avatar } from '@ui/Avatar';
 import { LanguageContext } from '@/providers/LanguageProvider';
-import classNames from 'classnames';
 import { LoggedInDropdown } from '@/app/[locale]/(shared)/_components/LoggedInDropdown';
 import { NotLoggedInDropdown } from '@/app/[locale]/(shared)/_components/NotLoggedInDropdown';
 import { SearchContext } from '@/providers/SearchProvider';
@@ -30,7 +29,7 @@ export const HeaderDark = () => {
 
   return (
     <>
-      <header className={`p-6 ${isUserLoggedIn ? '': 'pr-4'} tablet:py-4 tablet:px-8 desktop:pl-10 desktop:pr-6`}>
+      <header className={`p-6 ${isUserLoggedIn ? '' : 'pr-4'} tablet:py-4 tablet:px-8 desktop:pl-10 desktop:pr-6`}>
         <div className="flex justify-between items-center">
           <div className="flex items-center">
             <Link href="/" className="mr-10 mb-1.5">
@@ -44,7 +43,7 @@ export const HeaderDark = () => {
             <div className="hidden desktop:flex gap-2">
               <Button
                 buttonType="link"
-                className="text-strong border border-transparent hover:border-nebula-100"
+                className="text-strong border border-transparent hover:border-nebula-100 active:border-nebula-100"
                 label={t('common:nav.listYourSpace')}
               />
             </div>
@@ -59,7 +58,7 @@ export const HeaderDark = () => {
 
             <IconButton
               onClick={() => setIsLanguageModalOpen(true)}
-              className={`${!isUserLoggedIn ? 'desktop:mr-6' : ''} tablet:border tablet:border-transparent tablet:hover:border-nebula-100`}
+              className={`${!isUserLoggedIn ? 'desktop:mr-6' : ''} tablet:border tablet:border-transparent tablet:hover:border-nebula-100 tablet:active:border-nebula-100`}
               buttonType="link"
               size="regular"
               icon={<LanguageIcon />}
@@ -93,17 +92,13 @@ export const HeaderDark = () => {
                 />
                 <div className="hidden desktop:flex gap-4 items-center">
                   <Button
-                    className={classNames('shadow-button', {
-                      '!bg-transparent !border-transparent': isModalOpen
-                    })}
+                    className={`${isModalOpen ? '!bg-transparent !border-transparent' : ''}`}
                     buttonType="secondary"
                     label={t('authentication:login')}
                     onClick={() => setAuthModalOpen(AuthModalType.SIGN_IN)}
                   />
                   <Button
-                    className={classNames('shadow-button', {
-                      '!bg-transparent !border-transparent': isModalOpen
-                    })}
+                    className={`${isModalOpen ? '!bg-transparent !border-transparent' : ''}`}
                     buttonType="secondary"
                     label={t('authentication:signUp')}
                     onClick={() => setAuthModalOpen(AuthModalType.SIGN_UP)}
