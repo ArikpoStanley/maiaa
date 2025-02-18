@@ -41,7 +41,7 @@ export const PasswordInput = ({ id, label, errorMessage, ...rest }: IProps) => {
         <label
           htmlFor={id}
           className={classNames(
-            'absolute text-label-md text-placeholder duration-300 transform -translate-y-6 scale-75 top-6 -z-10 origin-[0] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 peer-focus:text-default peer-focus:font-medium rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto',
+            'absolute text-label-md text-placeholder duration-300 transform -translate-y-6 scale-75 top-6 z-10 origin-[0] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 peer-focus:text-default peer-focus:font-medium rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto',
             {
               '!text-error': errorMessage
             }
