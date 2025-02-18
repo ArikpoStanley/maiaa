@@ -22,9 +22,9 @@ export const MeetingRoomCard = ({ meetingRoom }: Props) => {
       <div className="relative" onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
         <img className="cursor-pointer aspect-[4/5]" src={meetingRoom.image} alt="meeting-room-image" />
         <Button
-          className={`absolute hover:!bg-nebula-950 active:!bg-nebula-950 right-6 bottom-6 transition-all duration-300 ease-out backdrop-blur-[2.5px] ${
-            isHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
+          className={`absolute hover:!bg-nebula-950 hover:!bg-opacity-60 active:bg-[rgba(46,46,61,0.6)] active:!bg-opacity-60 right-6 bottom-6 transition-all duration-300 ease-out backdrop-blur-[2.5px] ${
+   isHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+ }`}
           size="lg"
           buttonType="tertiary"
           label={t('browse:meetingRoomCard.viewLocation')}
