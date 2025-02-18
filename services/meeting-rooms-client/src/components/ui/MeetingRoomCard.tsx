@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { MeetingRoomType } from '@/data/schemas/meeting-room';
 import { useTranslation } from 'react-i18next';
 import { IconButton } from '@ui/IconButton';
@@ -14,13 +15,16 @@ interface Props {
 
 export const MeetingRoomCard = ({ meetingRoom }: Props) => {
   const { t } = useTranslation();
+  const [isHovered, setIsHovered] = useState(false);
 
   return (
     <div key={meetingRoom.id}>
-      <div className="relative group">
-        <img className="group aspect-[4/5] cursor-pointer" src={meetingRoom.image} alt="meeting-room-image" />
+      <div className="relative" onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
+        <img className="cursor-pointer aspect-[4/5]" src={meetingRoom.image} alt="meeting-room-image" />
         <Button
-          className="absolute hover:!bg-nebula-950 right-6 bottom-6 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 ease-out backdrop-blur-[2.5px]"
+          className={`absolute hover:!bg-nebula-950 active:!bg-nebula-950 right-6 bottom-6 transition-all duration-300 ease-out backdrop-blur-[2.5px] ${
+            isHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+          }`}
           size="lg"
           buttonType="tertiary"
           label={t('browse:meetingRoomCard.viewLocation')}
@@ -31,14 +35,18 @@ export const MeetingRoomCard = ({ meetingRoom }: Props) => {
             onClick={() => {}}
             fill="default"
             icon={<ChevronLeftIcon />}
-            className="opacity-0 translate-x-[-20px] group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 ease-out hover:bg-gray-200"
+            className={`transition-all duration-300 ease-out hover:bg-gray-200 ${
+              isHovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-[-20px]'
+            }`}
           />
           <IconButton
             buttonType="secondary"
             onClick={() => {}}
             fill="default"
             icon={<ChevronRightIcon />}
-            className="opacity-0 translate-x-[20px] group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 ease-out hover:bg-gray-200"
+            className={`transition-all duration-300 ease-out hover:bg-gray-200 ${
+              isHovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-[20px]'
+            }`}
           />
         </div>
       </div>
