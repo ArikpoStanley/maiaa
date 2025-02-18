@@ -36,7 +36,7 @@ export const Button = forwardRef<HTMLButtonElement, IButtonProps>(
           lg: 'py-3 px-5 text-label-sm leading-6 h-12'
         },
         buttonType: {
-          primary: `bg-nebula-950 text-white hover:bg-nebula active:bg-nebula disabled:bg-nebula-200`,
+          primary: `bg-nebula-950 text-white hover:bg-nebula active:bg-nebula-950 disabled:bg-nebula-200`,
           secondary:
             'bg-white border border-nebula-100 text-default hover:bg-zinc-50 active:bg-zinc-100 disabled:bg-white disabled:text-nebula-200',
           tertiary:
