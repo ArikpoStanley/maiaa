@@ -15,7 +15,12 @@ import {
 } from '@/app/[locale]/browse/constants/price-ranges';
 
 export const PriceRange = () => {
-  const { minimumPrice, maximumPrice, setMinimumPrice, setMaximumPrice } = useContext(FiltersContext);
+  const {
+    tempMinimumPrice: minimumPrice,
+    tempMaximumPrice: maximumPrice,
+    setTempMinimumPrice: setMinimumPrice,
+    setTempMaximumPrice: setMaximumPrice
+  } = useContext(FiltersContext);
   const [tempMinValue, setTempMinValue] = useState(minimumPrice);
   const [tempMaxValue, setTempMaxValue] = useState(maximumPrice);
   const { selectedCurrency } = useContext(LanguageContext);

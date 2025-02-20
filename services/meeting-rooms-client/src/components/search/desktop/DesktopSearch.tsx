@@ -3,7 +3,7 @@
 import { DesktopHowMany } from '@/components/search/desktop/DesktopHowMany';
 import { DesktopWhen } from '@/components/search/desktop/DesktopWhen';
 import { IconButton } from '@ui/IconButton';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { DesktopWhere } from '@/components/search/desktop/DesktopWhere';
 import { useContext, useRef } from 'react';
 import { SearchContext } from '@/providers/SearchProvider';
@@ -12,6 +12,8 @@ import { useClickOutside } from '@/app/[locale]/(shared)/hooks/useClickOutside';
 import classNames from 'classnames';
 import { useIsTablet } from '@/app/[locale]/(shared)/hooks/useIsTablet';
 import { SearchIcon } from '@/app/[locale]/(shared)/icons/SearchIcon';
+import { makeSearchQueryWithFilters } from '@/utils/make-search-query-with-filters';
+import { getSearchParamsFromQuery } from '@/utils/get-search-params-from-query';
 
 export const DesktopSearch = () => {
   const router = useRouter();
@@ -32,9 +34,20 @@ export const DesktopSearch = () => {
     setIsSearchbarActive(false);
   });
 
+  const searchParams = useSearchParams();
+
   const onSearch = (): void => {
     setActiveColumn(SearchColumnsEnum.None);
-    router.push('/browse');
+    const currentSearchParams = getSearchParamsFromQuery(searchParams);
+    const query = makeSearchQueryWithFilters({
+      ...currentSearchParams,
+      city: location?.city,
+      neighbourhood: location?.neighbourhood,
+      date: date?.toLocaleDateString(),
+      numberOfGuests: numberOfGuests.toString()
+    });
+
+    router.push(`browse/?${query}`);
   };
 
   const noLocation = !location?.city.length && !searchLocationInput.length;
@@ -67,7 +80,13 @@ export const DesktopSearch = () => {
           </>
         )}
         <div className="ml-2">
-          <IconButton className={`${isBrowsePage ? 'w-8 h-8': ''}`} onClick={onSearch} size="regular" fill="white" icon={<SearchIcon />} />
+          <IconButton
+            className={`${isBrowsePage ? 'w-8 h-8' : ''}`}
+            onClick={onSearch}
+            size="regular"
+            fill="white"
+            icon={<SearchIcon />}
+          />
         </div>
       </div>
     </div>

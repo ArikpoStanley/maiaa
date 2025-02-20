@@ -1,4 +1,5 @@
 export type FilterTabType = {
-  label: string;
+  name: string;
+  translation: string;
   isSelected: boolean;
 };

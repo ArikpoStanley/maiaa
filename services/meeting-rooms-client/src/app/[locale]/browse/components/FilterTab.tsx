@@ -13,10 +13,10 @@ export const FilterTab = ({ tab, onSelectTab }: IProps) => {
     <div
       onClick={() => onSelectTab(tab)}
       className={`px-6 w-full flex text-center items-center hover:bg-white hover:rounded-[6px] justify-center cursor-pointer ${tab.isSelected ? 'bg-white border rounded-[6px] border-strong' : ''}`}
-      key={tab.label}
+      key={tab.name}
     >
       <p className={`${tab.isSelected ? 'text-strong' : 'text-default'} font-medium text-label-sm`}>
-        {t(tab.label)}
+        {t(tab.translation)}
       </p>
     </div>
   );

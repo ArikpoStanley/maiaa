@@ -15,18 +15,18 @@ export const Filters = () => {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
   const {
-    venuePricingTabs,
-    lengthTabs,
-    filterSections,
-    setVenuePricingTabs,
-    setFilterSections,
-    setFilterKeyword,
-    setLengthTabs
+    tempVenuePricingTabs,
+    tempLengthTabs,
+    tempFilterSections,
+    setTempFilterSections,
+    setTempLengthTabs,
+    setTempVenuePricingTabs,
+    setFilterKeyword
   } = useContext(FiltersContext);
 
   const updateFilterElementSelection = (name: string, isSelected: boolean) => {
-    setFilterSections(
-      filterSections.map(section => ({
+    setTempFilterSections(prev =>
+      prev.map(section => ({
         ...section,
         elements: section.elements.map(element => ({
           ...element,
@@ -36,27 +36,27 @@ export const Filters = () => {
     );
   };
 
-  const selectedFilters = filterSections
-    .flatMap(section => section.elements.filter(element => element.isSelected))
-    .map(element => element.name);
+  const selectedFilters = tempFilterSections.flatMap(section => section.elements.filter(element => element.isSelected));
 
   return (
     <div>
       <div className="px-6 tablet:px-8 pt-6 tablet:pt-8">
         <FilterTabs
           title={t('browse:filters.venuePricing.title')}
-          tabs={venuePricingTabs}
+          tabs={tempVenuePricingTabs}
           onSelectTab={tab => {
-            setVenuePricingTabs(venuePricingTabs.map(t => ({ ...t, isSelected: t.label === tab.label })));
+            setTempVenuePricingTabs(
+              tempVenuePricingTabs.map(t => ({ ...t, isSelected: t.translation === tab.translation }))
+            );
           }}
         />
       </div>
       <div className="px-6 tablet:px-8 py-6">
         <FilterTabs
           title={t('browse:filters.length.title')}
-          tabs={lengthTabs}
+          tabs={tempLengthTabs}
           onSelectTab={tab => {
-            setLengthTabs(lengthTabs.map(t => ({ ...t, isSelected: t.label === tab.label })));
+            setTempLengthTabs(tempLengthTabs.map(t => ({ ...t, isSelected: t.translation === tab.translation })));
           }}
         />
       </div>
@@ -81,7 +81,7 @@ export const Filters = () => {
 
       {!isMobile && <Separator type="horizontal" />}
 
-      {filterSections.map(section => (
+      {tempFilterSections.map(section => (
         <FilterSection key={section.name} section={section} updateSelection={updateFilterElementSelection} />
       ))}
     </div>

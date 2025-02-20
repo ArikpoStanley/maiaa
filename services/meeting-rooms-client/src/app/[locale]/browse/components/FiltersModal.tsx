@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { CancellationPolicyModal } from '@/app/[locale]/browse/components/CancellationPolicyModal';
 
 export const FiltersModal = () => {
-  const { isFiltersModalOpen, setIsFiltersModalOpen, resetFilters } = useContext(FiltersContext);
+  const { isFiltersModalOpen, setIsFiltersModalOpen, confirmFilters, resetFilters } = useContext(FiltersContext);
   const { t } = useTranslation();
 
   const clearAllHandler = () => {
@@ -18,6 +18,7 @@ export const FiltersModal = () => {
 
   const showSpacesHandler = () => {
     setIsFiltersModalOpen(false);
+    confirmFilters();
   };
 
   const filterFooter = (

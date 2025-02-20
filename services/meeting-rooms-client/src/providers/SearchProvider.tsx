@@ -1,6 +1,7 @@
 import { createContext, Dispatch, ReactElement, SetStateAction, useEffect, useState } from 'react';
 import { SearchColumnsEnum } from '@/enums/search-columns.enum';
 import { LocationType } from '@/types/location.type';
+import { useSearchParams } from 'next/navigation';
 
 interface SearchContextType {
   activeColumn: SearchColumnsEnum;
@@ -50,6 +51,31 @@ export const SearchProvider = ({ children }: { children: ReactElement }) => {
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
   const [isSearchCalendarModalOpen, setIsSearchCalendarModalOpen] = useState(false);
   const [isSearchbarActive, setIsSearchbarActive] = useState(false);
+
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    const city = searchParams.get('city') ?? undefined;
+    const neighbourhood = searchParams.get('neighbourhood') ?? undefined;
+    const dateString = searchParams.get('date') ?? undefined;
+    const numberOfGuests = searchParams.get('numberOfGuests') ?? undefined;
+
+    if (!isNaN(Number(numberOfGuests)) && numberOfGuests) {
+      setNumberOfGuests(parseInt(numberOfGuests));
+    }
+
+    if (dateString) {
+      const date = new Date(dateString);
+      const valid = !isNaN(date.valueOf());
+      if (valid) {
+        setDate(date);
+      }
+    }
+
+    if (city) {
+      setLocation({ city, neighbourhood });
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     if (activeColumn !== SearchColumnsEnum.None) {

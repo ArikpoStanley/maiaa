@@ -13,7 +13,7 @@ export const FilterTabs = ({ title, tabs, onSelectTab }: IProps) => {
       <p className="mb-4 text-label-md font-medium text-strong">{title}</p>
       <div className="bg-slate-50 p-1 rounded-sm flex h-[56px]">
         {tabs.map(tab => (
-          <FilterTab key={tab.label} tab={tab} onSelectTab={onSelectTab} />
+          <FilterTab key={tab.name} tab={tab} onSelectTab={onSelectTab} />
         ))}
       </div>
     </>

@@ -5,12 +5,20 @@ import { MeetingRoomCard } from '@ui/MeetingRoomCard';
 import { Button } from '@ui/Button';
 import { useTranslation } from 'react-i18next';
 
-export const MeetingCardsList = () => {
+interface IProps {
+  meetingRooms: any;
+}
+
+export const MeetingCardsList = ({ meetingRooms }: IProps) => {
   const { t } = useTranslation();
 
+  console.log(meetingRooms);
   return (
     <>
-      <div id={'meeting-rooms-list'} className="z-10 pt-[80px] tablet:pt-[112px] grid grid-cols-1 gap-y-12 tablet:grid-cols-2 tablet:gap-x-12 tablet:gap-y-20 desktop:grid-cols-3">
+      <div
+        id={'meeting-rooms-list'}
+        className="z-10 pt-[80px] tablet:pt-[112px] grid grid-cols-1 gap-y-12 tablet:grid-cols-2 tablet:gap-x-12 tablet:gap-y-20 desktop:grid-cols-3"
+      >
         {MEETING_ROOMS.map(meetingRoom => (
           <MeetingRoomCard meetingRoom={meetingRoom} key={meetingRoom.id} />
         ))}

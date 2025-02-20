@@ -4,7 +4,7 @@ import { SearchContext } from '@/providers/SearchProvider';
 import React, { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@ui/Button';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Dialog, DialogBackdrop, DialogPanel } from '@headlessui/react';
 import { IconButton } from '@ui/IconButton';
 import { DialogContent } from 'next/dist/client/components/react-dev-overlay/internal/components/Dialog';
@@ -12,13 +12,16 @@ import { MobileWhere } from '@/components/search/mobile/MobileWhere';
 import { MobileWhen } from '@/components/search/mobile/MobileWhen';
 import { MobileHowMany } from '@/components/search/mobile/MobileHowMany';
 import { CloseIcon } from '@/app/[locale]/(shared)/icons/CloseIcon';
+import { getSearchParamsFromQuery } from '@/utils/get-search-params-from-query';
+import { makeSearchQueryWithFilters } from '@/utils/make-search-query-with-filters';
 
 export const SearchModal = () => {
-  const { isSearchModalOpen, setIsSearchModalOpen } = useContext(SearchContext);
+  const { isSearchModalOpen, location, date, numberOfGuests, setIsSearchModalOpen } = useContext(SearchContext);
   const ref = React.useRef<HTMLButtonElement>(null);
 
   const { t } = useTranslation();
   const router = useRouter();
+  const searchParams = useSearchParams();
 
   const closeModal = () => {
     setIsSearchModalOpen(false);
@@ -26,7 +29,16 @@ export const SearchModal = () => {
 
   const onSearch = () => {
     setIsSearchModalOpen(false);
-    router.push('/browse');
+    const currentSearchParams = getSearchParamsFromQuery(searchParams);
+    const query = makeSearchQueryWithFilters({
+      ...currentSearchParams,
+      city: location?.city,
+      neighbourhood: location?.neighbourhood,
+      date: date?.toLocaleDateString(),
+      numberOfGuests: numberOfGuests.toString()
+    });
+
+    router.push(`browse/?${query}`);
   };
 
   return (

@@ -10,14 +10,13 @@ interface IProps {
 }
 
 export const SpecificKeywordsBox = ({ onSelectOption }: IProps) => {
-  const { filterSections, setFilterKeyword, filterKeyword } = useContext(FiltersContext);
+  const { tempFilterSections: filterSections, setFilterKeyword, filterKeyword } = useContext(FiltersContext);
   const { t } = useTranslation();
   const divRef = React.useRef<HTMLDivElement>(null);
 
   const filterOptionsThatMatchCriteria = filterSections
     .flatMap(section => section.elements.filter(element => !element.isSelected))
-    .filter(element => t(element.name).toLowerCase().includes(filterKeyword.toLowerCase()))
-    .map(element => element.name);
+    .filter(element => t(element.translation).toLowerCase().includes(filterKeyword.toLowerCase()));
 
   const haveResults = filterOptionsThatMatchCriteria.length > 0;
 
@@ -42,11 +41,11 @@ export const SpecificKeywordsBox = ({ onSelectOption }: IProps) => {
             {haveResults ? (
               filterOptionsThatMatchCriteria.map(option => (
                 <p
-                  onClick={() => onSelectOption(option)}
-                  key={option}
+                  onClick={() => onSelectOption(option.name)}
+                  key={option.name}
                   className="cursor-pointer text-strong px-4 text-body-md tablet:text-body-sm py-2 hover:bg-slate-100"
                 >
-                  {matchHighlihter(filterKeyword, t(option))}
+                  {matchHighlihter(filterKeyword, t(option.translation))}
                 </p>
               ))
             ) : (

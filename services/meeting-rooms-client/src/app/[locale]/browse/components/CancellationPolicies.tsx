@@ -1,4 +1,7 @@
-import { CANCELLATION_POLICIES } from '@/app/[locale]/browse/constants/cancellation-policies';
+import {
+  CANCELLATION_POLICIES,
+  CANCELLATION_POLICIES_MODAL_DESCRIPTIONS
+} from '@/app/[locale]/browse/constants/cancellation-policies';
 import { useTranslation } from 'react-i18next';
 
 export const CancellationPolicies = () => {
@@ -6,7 +9,7 @@ export const CancellationPolicies = () => {
 
   return (
     <div className="p-6">
-      {CANCELLATION_POLICIES.map((policy, policyIndex) => (
+      {CANCELLATION_POLICIES_MODAL_DESCRIPTIONS.map((policy, policyIndex) => (
         <div key={policy.title}>
           <p className="text-label-md font-semibold text-strong">{t(policy.title)}</p>
           {policy.descriptions.map((description, descriptionIndex) => {

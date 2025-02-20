@@ -8,6 +8,7 @@ import { useIsMobile } from '@/app/[locale]/(shared)/hooks/useIsMobile';
 import { FilterElementType } from '@/app/[locale]/browse/types/filter-element.type';
 import { IconButton } from '@ui/IconButton';
 import { InfoIcon } from '@/app/[locale]/(shared)/icons/InfoIcon';
+import { FilterSectionEnum } from '@/app/[locale]/browse/enums/filter-section.enum';
 
 interface IProps {
   section: FilterSectionType;
@@ -21,10 +22,18 @@ export const FilterSection = ({ section, updateSelection }: IProps) => {
   const { setIsCancellationPolicyModalOpen } = useContext(FiltersContext);
   const isMobile = useIsMobile();
   const [isExpanded, setIsExpanded] = useState(false);
+  const isCancellationPolicy = section.name === FilterSectionEnum.CancellationPolicies;
 
   const renderTooltip = () => {
-    if (section.tooltip) {
-      return <IconButton buttonType="link" onClick={() => setIsCancellationPolicyModalOpen(true)} icon={<InfoIcon />} size="xs" />;
+    if (isCancellationPolicy) {
+      return (
+        <IconButton
+          buttonType="link"
+          onClick={() => setIsCancellationPolicyModalOpen(true)}
+          icon={<InfoIcon />}
+          size="xs"
+        />
+      );
     }
   };
 
@@ -39,7 +48,7 @@ export const FilterSection = ({ section, updateSelection }: IProps) => {
     return elements.map(element => (
       <div className="tablet:mb-2" key={element.name}>
         <Checkbox
-          label={t(element.name)}
+          label={t(element.translation)}
           id={element.name}
           checked={element.isSelected}
           onChange={e => updateSelection(element.name, e.target.checked)}
@@ -55,7 +64,7 @@ export const FilterSection = ({ section, updateSelection }: IProps) => {
     <>
       <div className="px-6 tablet:px-8 pb-6">
         <p className="tablet:mt-6 mb-4 text-label-md font-medium text-strong flex items-center gap-2">
-          {t(section.name)} {renderTooltip()}
+          {t(section.translation)} {renderTooltip()}
         </p>
         <div className="hidden tablet:grid tablet:grid-cols-2">
           <div>{renderElements(firstColumnOfElements)}</div>
@@ -79,7 +88,7 @@ export const FilterSection = ({ section, updateSelection }: IProps) => {
           </p>
         )}
       </div>
-      {!section.tooltip && !isMobile && <Separator type="horizontal" />}
+      {!isCancellationPolicy && !isMobile && <Separator type="horizontal" />}
     </>
   );
 };

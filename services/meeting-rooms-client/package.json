@@ -21,6 +21,7 @@
     "next": "15.1.4",
     "next-i18n-router": "^5.5.1",
     "npm": "^10.8.1",
+    "query-string": "^9.1.1",
     "rc-slider": "^11.1.8",
     "react": "19.0.0",
     "react-day-picker": "^9.5.0",
