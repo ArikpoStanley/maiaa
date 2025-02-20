@@ -2,11 +2,11 @@
 
 import { ReactElement, useContext } from 'react';
 import { SearchContext } from '@/app/[locale]/(shared)/providers/SearchProvider';
-import { INeighbourhood } from '@/data/interfaces/neighbourhood';
+import { INeighbourhood } from '@/app/[locale]/(shared)/types/neighbourhood.type';
 import { SearchColumnsEnum } from '@/app/[locale]/(shared)/enums/search-columns.enum';
 import { useTranslation } from 'react-i18next';
-import { LocationType } from '@/app/[locale]/(shared)/types/location.type';
 import { matchHighlihter } from '@/app/[locale]/(shared)/components/search/utils/match-higlihter';
+import { LocationType } from '@/data/schemas/location';
 
 interface IProps {
   cities: string[];
@@ -37,7 +37,7 @@ export const LocationInput = ({ cities = [], neighbourhoods = [] }: IProps) => {
       <>
         {cities.map(city => (
           <div key={city} className="hover:bg-slate-100">
-            <p className={resultsStyles} onClick={() => onChooseLocation({ city })}>
+            <p className={resultsStyles} onClick={() => onChooseLocation({ city, country: 'Denmark' })}>
               {highlightMatches(city)}
             </p>
           </div>
@@ -49,13 +49,15 @@ export const LocationInput = ({ cities = [], neighbourhoods = [] }: IProps) => {
   const renderNeighbourhoods = (): ReactElement => {
     return (
       <>
-        {neighbourhoods.map(neighbourhood => (
-          <div key={neighbourhood.name} className="hover:bg-slate-100">
+        {neighbourhoods.map(neighborhood => (
+          <div key={neighborhood.name} className="hover:bg-slate-100">
             <p
               className={resultsStyles}
-              onClick={() => onChooseLocation({ city: neighbourhood.city, neighbourhood: neighbourhood.name })}
+              onClick={() =>
+                onChooseLocation({ city: neighborhood.city, neighborhood: neighborhood.name, country: 'Denmark' })
+              }
             >
-              {highlightMatches(`${neighbourhood.name}, ${neighbourhood.city}`)}
+              {highlightMatches(`${neighborhood.name}, ${neighborhood.city}`)}
             </p>
           </div>
         ))}

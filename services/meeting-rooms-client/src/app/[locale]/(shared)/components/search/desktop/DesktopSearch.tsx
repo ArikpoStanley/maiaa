@@ -14,6 +14,7 @@ import { useIsTablet } from '@/app/[locale]/(shared)/hooks/useIsTablet';
 import { SearchIcon } from '@/app/[locale]/(shared)/icons/SearchIcon';
 import { makeSearchQueryWithFilters } from '@/app/[locale]/(shared)/utils/make-search-query-with-filters';
 import { getSearchParamsFromQuery } from '@/app/[locale]/(shared)/utils/get-search-params-from-query';
+import { LanguageContext } from '@/app/[locale]/(shared)/providers/LanguageProvider';
 
 export const DesktopSearch = () => {
   const router = useRouter();
@@ -28,6 +29,7 @@ export const DesktopSearch = () => {
     setIsSearchbarActive,
     searchLocationInput
   } = useContext(SearchContext);
+  const { selectedCurrency } = useContext(LanguageContext);
 
   useClickOutside(searchBarRef, () => {
     setActiveColumn(SearchColumnsEnum.None);
@@ -37,12 +39,17 @@ export const DesktopSearch = () => {
   const searchParams = useSearchParams();
 
   const onSearch = (): void => {
+    if (!location?.city || !location.country) {
+      return;
+    }
     setActiveColumn(SearchColumnsEnum.None);
-    const currentSearchParams = getSearchParamsFromQuery(searchParams);
+    const currentSearchParams = getSearchParamsFromQuery(searchParams, selectedCurrency);
+    if (!currentSearchParams) return;
     const query = makeSearchQueryWithFilters({
       ...currentSearchParams,
-      city: location?.city,
-      neighbourhood: location?.neighbourhood,
+      city: location.city,
+      neighbourhood: location.neighborhood,
+      country: location.country,
       date: date?.toLocaleDateString(),
       numberOfGuests: numberOfGuests.toString()
     });

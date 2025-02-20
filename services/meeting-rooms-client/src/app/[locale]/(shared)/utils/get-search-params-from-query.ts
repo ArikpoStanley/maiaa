@@ -1,6 +1,9 @@
 import { SearchParams } from '@/app/[locale]/browse/types/search-params';
 
-export const getSearchParamsFromQuery = (searchParams: URLSearchParams): SearchParams => {
+export const getSearchParamsFromQuery = (
+  searchParams: URLSearchParams,
+  currency: string = 'DKK'
+): SearchParams | undefined => {
   const getParamAsArray = (key: string): string[] | undefined => {
     const value = searchParams.get(key);
     return value ? value.split(',') : undefined;
@@ -12,6 +15,7 @@ export const getSearchParamsFromQuery = (searchParams: URLSearchParams): SearchP
 
   return {
     city: getParamsAsConstant('city'),
+    country: getParamsAsConstant('country'),
     neighbourhood: getParamsAsConstant('neighbourhood'),
     date: getParamsAsConstant('date'),
     numberOfGuests: getParamsAsConstant('numberOfGuests'),

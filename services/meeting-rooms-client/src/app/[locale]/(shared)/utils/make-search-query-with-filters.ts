@@ -10,6 +10,7 @@ export const makeSearchQueryWithFilters = (options: SearchParams) => {
   const searchParamsPrimitives: (keyof SearchParams)[] = [
     'city',
     'neighbourhood',
+    'country',
     'date',
     'numberOfGuests',
     'minimumPrice',

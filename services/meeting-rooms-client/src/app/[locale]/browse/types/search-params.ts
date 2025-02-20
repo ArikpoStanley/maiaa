@@ -1,6 +1,7 @@
 export type SearchParams = {
   city?: string;
   neighbourhood?: string;
+  country?: string;
   date?: string;
   numberOfGuests?: string;
   minimumPrice?: string;

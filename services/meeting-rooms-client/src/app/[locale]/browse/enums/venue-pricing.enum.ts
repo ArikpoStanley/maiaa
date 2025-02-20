@@ -1,5 +1,5 @@
 export enum VenuePricingEnum {
   Any = 'any',
-  PerSpace = 'per_space',
-  PerPerson = 'per_person'
+  PerSpace = 'per-meeting-room',
+  PerPerson = 'per-person'
 }

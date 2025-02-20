@@ -14,6 +14,7 @@ import { MobileHowMany } from '@/app/[locale]/(shared)/components/search/mobile/
 import { CloseIcon } from '@/app/[locale]/(shared)/icons/CloseIcon';
 import { getSearchParamsFromQuery } from '@/app/[locale]/(shared)/utils/get-search-params-from-query';
 import { makeSearchQueryWithFilters } from '@/app/[locale]/(shared)/utils/make-search-query-with-filters';
+import { LanguageContext } from '@/app/[locale]/(shared)/providers/LanguageProvider';
 
 export const SearchModal = () => {
   const { isSearchModalOpen, location, date, numberOfGuests, setIsSearchModalOpen } = useContext(SearchContext);
@@ -22,18 +23,26 @@ export const SearchModal = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { selectedCurrency } = useContext(LanguageContext);
 
   const closeModal = () => {
     setIsSearchModalOpen(false);
   };
 
   const onSearch = () => {
+    if (!location?.city || !location.country) {
+      return;
+    }
     setIsSearchModalOpen(false);
-    const currentSearchParams = getSearchParamsFromQuery(searchParams);
+    const currentSearchParams = getSearchParamsFromQuery(searchParams, selectedCurrency);
+    if (!currentSearchParams) return;
     const query = makeSearchQueryWithFilters({
       ...currentSearchParams,
-      city: location?.city,
-      neighbourhood: location?.neighbourhood,
+      location: {
+        city: location?.city,
+        country: location?.country,
+        neighbourhood: location?.neighborhood
+      },
       date: date?.toLocaleDateString(),
       numberOfGuests: numberOfGuests.toString()
     });

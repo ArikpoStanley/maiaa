@@ -1,7 +1,7 @@
 import { createContext, Dispatch, ReactElement, SetStateAction, useEffect, useState } from 'react';
 import { SearchColumnsEnum } from '@/app/[locale]/(shared)/enums/search-columns.enum';
-import { LocationType } from '@/app/[locale]/(shared)/types/location.type';
 import { useSearchParams } from 'next/navigation';
+import { LocationType } from '@/data/schemas/location';
 
 interface SearchContextType {
   activeColumn: SearchColumnsEnum;
@@ -56,7 +56,7 @@ export const SearchProvider = ({ children }: { children: ReactElement }) => {
 
   useEffect(() => {
     const city = searchParams.get('city') ?? undefined;
-    const neighbourhood = searchParams.get('neighbourhood') ?? undefined;
+    const neighborhood = searchParams.get('neighbourhood') ?? undefined;
     const dateString = searchParams.get('date') ?? undefined;
     const numberOfGuests = searchParams.get('numberOfGuests') ?? undefined;
 
@@ -73,7 +73,7 @@ export const SearchProvider = ({ children }: { children: ReactElement }) => {
     }
 
     if (city) {
-      setLocation({ city, neighbourhood });
+      setLocation({ city, neighborhood, country: 'Denmark' });
     }
   }, [searchParams]);
 

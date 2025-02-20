@@ -1,4 +1,4 @@
-import { LocationType } from '@/app/[locale]/(shared)/types/location.type';
+import { LocationType } from '@/data/schemas/location';
 
 export const getWhereValue = (searchLocationInput: string, location?: LocationType) => {
   if (searchLocationInput.length) {
@@ -6,7 +6,7 @@ export const getWhereValue = (searchLocationInput: string, location?: LocationTy
   }
 
   if (location) {
-    return location.neighbourhood ? `${location.neighbourhood}, ${location.city}` : location.city;
+    return location.neighborhood ? `${location.neighborhood}, ${location.city}` : location.city;
   }
 
   return '';

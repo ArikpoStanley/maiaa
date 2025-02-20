@@ -1,4 +1,4 @@
-export interface INeighbourhood {
+export type INeighbourhood = {
   name: string;
   city: string;
 }

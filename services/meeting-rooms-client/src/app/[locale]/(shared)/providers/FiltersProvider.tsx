@@ -1,4 +1,4 @@
-import { createContext, Dispatch, ReactElement, SetStateAction, useEffect, useState } from 'react';
+import { createContext, Dispatch, ReactElement, SetStateAction, useContext, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { LENGTHS, SECTIONS, VENUE_PRICING } from '@/app/[locale]/browse/constants/filters';
 import { FilterSectionType } from '@/app/[locale]/browse/types/filter-section.type';
@@ -10,6 +10,7 @@ import { updateSections } from '@/app/[locale]/browse/utils/update-sections';
 import { SearchParams } from '@/app/[locale]/browse/types/search-params';
 import { FilterSectionEnum } from '@/app/[locale]/browse/enums/filter-section.enum';
 import { getSelectedFilterNames } from '@/app/[locale]/browse/utils/get-selected-filter-names';
+import { LanguageContext } from '@/app/[locale]/(shared)/providers/LanguageProvider';
 
 interface IFiltersProvider {
   // Confirmed filter values
@@ -75,6 +76,7 @@ export const FiltersContext = createContext<IFiltersProvider>(defaultContextValu
 export const FiltersProvider = ({ children }: { children: ReactElement }) => {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { selectedCurrency } = useContext(LanguageContext);
 
   // Confirmed filter state (driving URL and app state)
   const [venuePricingTabs, setVenuePricingTabs] = useState<FilterTabType[]>(VENUE_PRICING);
@@ -105,54 +107,63 @@ export const FiltersProvider = ({ children }: { children: ReactElement }) => {
 
   useEffect(() => {
     if (searchParams) {
-      const parsed = getSearchParamsFromQuery(searchParams);
+      const parsedSearchParams = getSearchParamsFromQuery(searchParams, selectedCurrency);
 
-      if (parsed.minimumPrice !== undefined) {
-        setMinimumPrice(Number(parsed.minimumPrice));
-      }
-      if (parsed.maximumPrice !== undefined) {
-        setMaximumPrice(Number(parsed.maximumPrice));
+      if (!parsedSearchParams) {
+        return;
       }
 
-      if (parsed.venuePricing) {
-        setVenuePricingTabs(prev =>
-          prev.map(tab => ({
-            ...tab,
-            isSelected: parsed.venuePricing!.includes(tab.name)
-          }))
-        );
-      }
-      if (parsed.length) {
-        setLengthTabs(prev =>
-          prev.map(tab => ({
-            ...tab,
-            isSelected: parsed.length!.includes(tab.name)
-          }))
-        );
-      }
+      if (parsedSearchParams.minimumPrice !== undefined) {
+        setMinimumPrice(Number(parsedSearchParams.minimumPrice));
 
-      setFilterSections(prev => {
-        let updated = [...prev];
-        if (parsed.amenities) {
-          updated = updateSections(updated, 'amenities', parsed.amenities);
+        if (parsedSearchParams.maximumPrice !== undefined) {
+          setMaximumPrice(Number(parsedSearchParams.maximumPrice));
         }
-        if (parsed.eventTypes) {
-          updated = updateSections(updated, 'eventTypes', parsed.eventTypes);
+
+        if (parsedSearchParams.venuePricing) {
+          setVenuePricingTabs(prev =>
+            prev.map(tab => ({
+              ...tab,
+              isSelected: parsedSearchParams.venuePricing!.includes(tab.name)
+            }))
+          );
         }
-        if (parsed.venueOfferings) {
-          updated = updateSections(updated, 'venueOfferings', parsed.venueOfferings);
+        if (parsedSearchParams.length) {
+          setLengthTabs(prev =>
+            prev.map(tab => ({
+              ...tab,
+              isSelected: parsedSearchParams.length!.includes(tab.name)
+            }))
+          );
         }
-        if (parsed.styles) {
-          updated = updateSections(updated, 'styles', parsed.styles);
-        }
-        if (parsed.accessibilityAndCertifications) {
-          updated = updateSections(updated, 'accessibilityAndCertifications', parsed.accessibilityAndCertifications);
-        }
-        if (parsed.cancellationPolicies) {
-          updated = updateSections(updated, 'cancellationPolicies', parsed.cancellationPolicies);
-        }
-        return updated;
-      });
+
+        setFilterSections(prev => {
+          let updated = [...prev];
+          if (parsedSearchParams.amenities) {
+            updated = updateSections(updated, 'amenities', parsedSearchParams.amenities);
+          }
+          if (parsedSearchParams.eventTypes) {
+            updated = updateSections(updated, 'eventTypes', parsedSearchParams.eventTypes);
+          }
+          if (parsedSearchParams.venueOfferings) {
+            updated = updateSections(updated, 'venueOfferings', parsedSearchParams.venueOfferings);
+          }
+          if (parsedSearchParams.styles) {
+            updated = updateSections(updated, 'styles', parsedSearchParams.styles);
+          }
+          if (parsedSearchParams.accessibilityAndCertifications) {
+            updated = updateSections(
+              updated,
+              'accessibilityAndCertifications',
+              parsedSearchParams.accessibilityAndCertifications
+            );
+          }
+          if (parsedSearchParams.cancellationPolicies) {
+            updated = updateSections(updated, 'cancellationPolicies', parsedSearchParams.cancellationPolicies);
+          }
+          return updated;
+        });
+      }
     }
   }, [searchParams]);
 
@@ -175,7 +186,9 @@ export const FiltersProvider = ({ children }: { children: ReactElement }) => {
     setFilterSections(tempFilterSections);
     setIsFiltersModalOpen(false);
 
-    const { city, neighbourhood, date, numberOfGuests } = getSearchParamsFromQuery(searchParams);
+    const searchParamsFromQuery = getSearchParamsFromQuery(searchParams);
+    if (!searchParamsFromQuery) return;
+    const { city, country, neighbourhood, date, numberOfGuests } = searchParamsFromQuery;
     const venuePricing = tempVenuePricingTabs.find(tab => tab.isSelected)?.name;
     const length = tempLengthTabs.find(tab => tab.isSelected)?.name;
     const minimumPrice = tempMinimumPrice.toString();
@@ -196,6 +209,7 @@ export const FiltersProvider = ({ children }: { children: ReactElement }) => {
       venuePricing,
       length,
       city,
+      country,
       neighbourhood,
       date,
       numberOfGuests,

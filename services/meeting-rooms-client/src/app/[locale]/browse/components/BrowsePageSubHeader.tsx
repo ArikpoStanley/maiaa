@@ -10,7 +10,11 @@ import { useScreenWidth } from '@/app/[locale]/(shared)/hooks/useScreenWidth';
 import { MapIcon } from '@/app/[locale]/(shared)/icons/MapIcon';
 import { FilterIcon } from '@/app/[locale]/(shared)/icons/FilterIcon';
 
-export const BrowsePageSubHeader = () => {
+interface IProps {
+  numberOfResults: number;
+}
+
+export const BrowsePageSubHeader = ({ numberOfResults }: IProps) => {
   const { t } = useTranslation();
   const { setIsFiltersModalOpen } = useContext(FiltersContext);
 
@@ -34,7 +38,7 @@ export const BrowsePageSubHeader = () => {
     >
       <div className="flex pt-4 tablet:pt-10 items-center justify-between">
         <p className="text-default text-label-lg">
-          {t('browse:weFound')} 10 {t('browse:locations')}
+          {t('browse:weFound')} {numberOfResults} {t('browse:locations')}
         </p>
 
         <div className="flex gap-4">
