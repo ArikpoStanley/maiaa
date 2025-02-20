@@ -2,15 +2,14 @@
 
 import { ReactElement, useContext } from 'react';
 import { SearchContext } from '@/app/[locale]/(shared)/providers/SearchProvider';
-import { INeighbourhood } from '@/app/[locale]/(shared)/types/neighbourhood.type';
 import { SearchColumnsEnum } from '@/app/[locale]/(shared)/enums/search-columns.enum';
 import { useTranslation } from 'react-i18next';
 import { matchHighlihter } from '@/app/[locale]/(shared)/components/search/utils/match-higlihter';
 import { LocationType } from '@/data/schemas/location';
 
 interface IProps {
-  cities: string[];
-  neighbourhoods: INeighbourhood[];
+  cities: LocationType[];
+  neighbourhoods: LocationType[];
 }
 
 export const LocationInput = ({ cities = [], neighbourhoods = [] }: IProps) => {
@@ -36,9 +35,9 @@ export const LocationInput = ({ cities = [], neighbourhoods = [] }: IProps) => {
     return (
       <>
         {cities.map(city => (
-          <div key={city} className="hover:bg-slate-100">
-            <p className={resultsStyles} onClick={() => onChooseLocation({ city, country: 'Denmark' })}>
-              {highlightMatches(city)}
+          <div key={city.city} className="hover:bg-slate-100">
+            <p className={resultsStyles} onClick={() => onChooseLocation({ city: city.city, country: city.country })}>
+              {highlightMatches(city.city)}
             </p>
           </div>
         ))}
@@ -50,14 +49,18 @@ export const LocationInput = ({ cities = [], neighbourhoods = [] }: IProps) => {
     return (
       <>
         {neighbourhoods.map(neighborhood => (
-          <div key={neighborhood.name} className="hover:bg-slate-100">
+          <div key={neighborhood.neighborhood} className="hover:bg-slate-100">
             <p
               className={resultsStyles}
               onClick={() =>
-                onChooseLocation({ city: neighborhood.city, neighborhood: neighborhood.name, country: 'Denmark' })
+                onChooseLocation({
+                  city: neighborhood.city,
+                  neighborhood: neighborhood.neighborhood,
+                  country: neighborhood.country
+                })
               }
             >
-              {highlightMatches(`${neighborhood.name}, ${neighborhood.city}`)}
+              {highlightMatches(`${neighborhood.neighborhood}, ${neighborhood.city}`)}
             </p>
           </div>
         ))}
@@ -66,11 +69,15 @@ export const LocationInput = ({ cities = [], neighbourhoods = [] }: IProps) => {
   };
 
   const renderNoCitiesResults = (): ReactElement => {
-    return <p>{t('common:search.noCitiesFound')}</p>;
+    return <p className="px-4 text-strong text-body-md tablet:text-body-sm py-2">{t('common:search.noCitiesFound')}</p>;
   };
 
   const renderNoNeighbourhoodsResults = (): ReactElement => {
-    return <p>{t('common:search.noNeighborhoodsFound')}</p>;
+    return (
+      <p className="px-4 text-strong text-body-md tablet:text-body-sm py-2">
+        {t('common:search.noNeighborhoodsFound')}
+      </p>
+    );
   };
 
   return (

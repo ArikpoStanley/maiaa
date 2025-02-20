@@ -38,11 +38,9 @@ export const SearchModal = () => {
     if (!currentSearchParams) return;
     const query = makeSearchQueryWithFilters({
       ...currentSearchParams,
-      location: {
-        city: location?.city,
-        country: location?.country,
-        neighbourhood: location?.neighborhood
-      },
+      city: location.city,
+      country: location.country,
+      neighbourhood: location?.neighborhood,
       date: date?.toLocaleDateString(),
       numberOfGuests: numberOfGuests.toString()
     });

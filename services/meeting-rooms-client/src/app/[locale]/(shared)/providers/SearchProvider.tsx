@@ -13,6 +13,9 @@ interface SearchContextType {
   isSearchCalendarModalOpen: boolean;
   isSearchbarActive: boolean;
 
+  availableCities: LocationType[];
+  availableNeighborhoods: LocationType[];
+
   setActiveColumn: (column: SearchColumnsEnum) => void;
   setNumberOfGuests: Dispatch<SetStateAction<number>>;
   setSearchLocationInput: (value: string) => void;
@@ -21,6 +24,8 @@ interface SearchContextType {
   setIsSearchModalOpen: (value: boolean) => void;
   setIsSearchCalendarModalOpen: (value: boolean) => void;
   setIsSearchbarActive: (value: boolean) => void;
+  setAvailableCities: (value: LocationType[]) => void;
+  setAvailableNeighborhoods: (value: LocationType[]) => void;
 }
 
 const defaultContextValue: SearchContextType = {
@@ -30,6 +35,12 @@ const defaultContextValue: SearchContextType = {
   isSearchModalOpen: false,
   isSearchCalendarModalOpen: false,
   isSearchbarActive: false,
+
+  availableCities: [],
+  availableNeighborhoods: [],
+
+  setAvailableCities: () => {},
+  setAvailableNeighborhoods: () => {},
   setSearchLocationInput: () => {},
   setNumberOfGuests: () => {},
   setDate: () => {},
@@ -51,6 +62,8 @@ export const SearchProvider = ({ children }: { children: ReactElement }) => {
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
   const [isSearchCalendarModalOpen, setIsSearchCalendarModalOpen] = useState(false);
   const [isSearchbarActive, setIsSearchbarActive] = useState(false);
+  const [availableCities, setAvailableCities] = useState<LocationType[]>([]);
+  const [availableNeighborhoods, setAvailableNeighborhoods] = useState<LocationType[]>([]);
 
   const searchParams = useSearchParams();
 
@@ -92,6 +105,10 @@ export const SearchProvider = ({ children }: { children: ReactElement }) => {
     isSearchModalOpen,
     searchLocationInput,
     isSearchCalendarModalOpen,
+    availableCities,
+    availableNeighborhoods,
+    setAvailableCities,
+    setAvailableNeighborhoods,
     setIsSearchCalendarModalOpen,
     setSearchLocationInput,
     setIsSearchModalOpen,

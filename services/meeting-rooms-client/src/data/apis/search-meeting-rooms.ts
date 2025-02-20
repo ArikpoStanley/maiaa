@@ -7,8 +7,6 @@ export const searchMeetingRooms = async (searchParams: SearchParams): Promise<Me
 
   const body = mapSearchParamsToRequestBody(searchParams);
 
-  console.log(body)
-
   const response = await fetch(`${URL}/meeting-rooms-search`, {
     headers: {
       'Content-Type': 'application/json'

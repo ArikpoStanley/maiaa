@@ -1,7 +1,7 @@
 import { MeetingCardsList } from '@/app/[locale]/browse/components/MeetingCardsList';
 import { FiltersModal } from '@/app/[locale]/browse/components/FiltersModal';
 import { SearchParams } from '@/app/[locale]/browse/types/search-params';
-import { searchMeetingRooms } from '@/data/apis/search';
+import { searchMeetingRooms } from '@/data/apis/search-meeting-rooms';
 import { BrowsePageHeaders } from '@/app/[locale]/browse/components/BrowsePageHeaders';
 import { BrowsePageSubHeader } from '@/app/[locale]/browse/components/BrowsePageSubHeader';
 import React from 'react';
@@ -28,8 +28,6 @@ async function BrowsePage(props: IProps) {
     meetingRoom.gallery.images[1].image = `/images/meeting-rooms/meeting-room-${uniqueNumbers[1]}.webp`;
     meetingRoom.gallery.images[2].image = `/images/meeting-rooms/meeting-room-${uniqueNumbers[2]}.webp`;
   });
-
-  console.log(data);
 
   return (
     <>
