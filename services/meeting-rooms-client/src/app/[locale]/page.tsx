@@ -1,6 +1,6 @@
-import { HandleSocialLoginAuth } from '@/components/HandleSocialLoginAuth';
-import { LandingPage } from '@/app/[locale]/_components/LandingPage';
-import { ReadAuthQueryParams } from '@/app/[locale]/_components/ReadAuthQueryParams';
+import { HandleSocialLoginAuth } from '@/app/[locale]/(homepage)/_components/HandleSocialLoginAuth';
+import { LandingPage } from '@/app/[locale]/(homepage)/_components/LandingPage';
+import { ReadAuthQueryParams } from '@/app/[locale]/(homepage)/_components/ReadAuthQueryParams';
 
 interface IProps {
   searchParams: Promise<{

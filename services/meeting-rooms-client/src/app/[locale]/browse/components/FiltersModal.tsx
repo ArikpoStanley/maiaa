@@ -1,10 +1,10 @@
 'use client';
 
-import { Modal } from '@ui/Modal';
-import { FiltersContext } from '@/providers/FiltersProvider';
+import { Modal } from '@/app/[locale]/(shared)/components/Modal';
+import { FiltersContext } from '@/app/[locale]/(shared)/providers/FiltersProvider';
 import React, { useContext } from 'react';
 import { Filters } from '@/app/[locale]/browse/components/Filters';
-import { Button } from '@ui/Button';
+import { Button } from '@/app/[locale]/(shared)/components/Button';
 import { useTranslation } from 'react-i18next';
 import { CancellationPolicyModal } from '@/app/[locale]/browse/components/CancellationPolicyModal';
 

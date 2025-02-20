@@ -1,10 +1,10 @@
 'use client';
 
-import { HeaderDark } from '@/app/[locale]/(shared)/_components/DarkHeader';
+import { HeaderDark } from '@/app/[locale]/(shared)/components/DarkHeader';
 import React, { useContext } from 'react';
 import { useIsMobile } from '@/app/[locale]/(shared)/hooks/useIsMobile';
-import { SearchContext } from '@/providers/SearchProvider';
-import { AuthenticationContext, AuthModalType } from '@/providers/AuthenticationProvider';
+import { SearchContext } from '@/app/[locale]/(shared)/providers/SearchProvider';
+import { AuthenticationContext, AuthModalType } from '@/app/[locale]/(shared)/providers/AuthenticationProvider';
 import { useScreenWidth } from '@/app/[locale]/(shared)/hooks/useScreenWidth';
 
 const SCROLL_WIDTH = 15;

@@ -1,4 +1,4 @@
-import { IconButton } from '@ui/IconButton';
+import { IconButton } from '@/app/[locale]/(shared)/components/IconButton';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { CloseIcon } from '@/app/[locale]/(shared)/icons/CloseIcon';

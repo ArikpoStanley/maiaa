@@ -1,8 +1,8 @@
 import React, { useContext } from 'react';
-import { FiltersContext } from '@/providers/FiltersProvider';
+import { FiltersContext } from '@/app/[locale]/(shared)/providers/FiltersProvider';
 import { useTranslation } from 'react-i18next';
-import { matchHighlihter } from '@/components/search/utils/match-higlihter';
-import { RegularInput } from '@ui/RegularInput';
+import { matchHighlihter } from '@/app/[locale]/(shared)/components/search/utils/match-higlihter';
+import { RegularInput } from '@/app/[locale]/(shared)/components/RegularInput';
 import { useClickOutside } from '@/app/[locale]/(shared)/hooks/useClickOutside';
 
 interface IProps {

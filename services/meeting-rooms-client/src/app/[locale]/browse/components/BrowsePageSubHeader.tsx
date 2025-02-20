@@ -1,11 +1,11 @@
 'use client';
-import { Button } from '@ui/Button';
+import { Button } from '@/app/[locale]/(shared)/components/Button';
 import { useTranslation } from 'react-i18next';
-import { IconButton } from '@ui/IconButton';
-import { FiltersContext } from '@/providers/FiltersProvider';
+import { IconButton } from '@/app/[locale]/(shared)/components/IconButton';
+import { FiltersContext } from '@/app/[locale]/(shared)/providers/FiltersProvider';
 import React, { useContext, useEffect, useState } from 'react';
-import { SearchContext } from '@/providers/SearchProvider';
-import { AuthenticationContext, AuthModalType } from '@/providers/AuthenticationProvider';
+import { SearchContext } from '@/app/[locale]/(shared)/providers/SearchProvider';
+import { AuthenticationContext, AuthModalType } from '@/app/[locale]/(shared)/providers/AuthenticationProvider';
 import { useScreenWidth } from '@/app/[locale]/(shared)/hooks/useScreenWidth';
 import { MapIcon } from '@/app/[locale]/(shared)/icons/MapIcon';
 import { FilterIcon } from '@/app/[locale]/(shared)/icons/FilterIcon';

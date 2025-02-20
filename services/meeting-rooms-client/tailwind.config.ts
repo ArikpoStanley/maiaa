@@ -1,8 +1,8 @@
 import type { Config } from 'tailwindcss';
-import { colors } from './src/design-system/_colors';
-import { typography } from './src/design-system/_typography';
-import { elevations } from './src/design-system/_elevations';
-import { screens } from './src/design-system/_screens';
+import { colors } from './src/app/[locale]/(shared)/design-system/_colors';
+import { typography } from './src/app/[locale]/(shared)/design-system/_typography';
+import { elevations } from './src/app/[locale]/(shared)/design-system/_elevations';
+import { screens } from './src/app/[locale]/(shared)/design-system/_screens';
 
 const config: Config = {
   future: {

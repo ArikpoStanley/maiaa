@@ -1,14 +1,14 @@
 'use client';
 
 import React, { useContext } from 'react';
-import { Button } from '@/components/ui/Button';
+import { Button } from '@/app/[locale]/(shared)/components/Button';
 import { useTranslation } from 'react-i18next';
-import { FiltersContext } from '@/providers/FiltersProvider';
+import { FiltersContext } from '@/app/[locale]/(shared)/providers/FiltersProvider';
 import { CancellationPolicies } from '@/app/[locale]/browse/components/CancellationPolicies';
 import { Dialog, DialogBackdrop, DialogPanel } from '@headlessui/react';
-import { IconButton } from '@ui/IconButton';
+import { IconButton } from '@/app/[locale]/(shared)/components/IconButton';
 import { useIsMobile } from '@/app/[locale]/(shared)/hooks/useIsMobile';
-import { Modal } from '@ui/Modal';
+import { Modal } from '@/app/[locale]/(shared)/components/Modal';
 import { CloseIcon } from '@/app/[locale]/(shared)/icons/CloseIcon';
 
 export const CancellationPolicyModal = () => {

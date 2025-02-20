@@ -1,8 +1,8 @@
 'use client';
 
 import { MEETING_ROOMS } from '@/_mocks/meeting_rooms_mock';
-import { MeetingRoomCard } from '@ui/MeetingRoomCard';
-import { Button } from '@ui/Button';
+import { MeetingRoomCard } from '@/app/[locale]/browse/components/MeetingRoomCard';
+import { Button } from '@/app/[locale]/(shared)/components/Button';
 import { useTranslation } from 'react-i18next';
 
 interface IProps {

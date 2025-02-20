@@ -1,12 +1,12 @@
-import { Checkbox } from '@ui/Checkbox';
+import { Checkbox } from '@/app/[locale]/(shared)/components/Checkbox';
 import { useTranslation } from 'react-i18next';
 import { useContext, useState } from 'react';
 import { FilterSectionType } from '@/app/[locale]/browse/types/filter-section.type';
-import { FiltersContext } from '@/providers/FiltersProvider';
-import { Separator } from '@ui/Separator';
+import { FiltersContext } from '@/app/[locale]/(shared)/providers/FiltersProvider';
+import { Separator } from '@/app/[locale]/(shared)/components/Separator';
 import { useIsMobile } from '@/app/[locale]/(shared)/hooks/useIsMobile';
 import { FilterElementType } from '@/app/[locale]/browse/types/filter-element.type';
-import { IconButton } from '@ui/IconButton';
+import { IconButton } from '@/app/[locale]/(shared)/components/IconButton';
 import { InfoIcon } from '@/app/[locale]/(shared)/icons/InfoIcon';
 import { FilterSectionEnum } from '@/app/[locale]/browse/enums/filter-section.enum';
 

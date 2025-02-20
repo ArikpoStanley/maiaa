@@ -1,11 +1,11 @@
 import React, { useContext, useEffect, useState } from 'react';
-import { RegularInput } from '@ui/RegularInput';
-import { FiltersContext } from '@/providers/FiltersProvider';
-import { LanguageContext } from '@/providers/LanguageProvider';
+import { RegularInput } from '@/app/[locale]/(shared)/components/RegularInput';
+import { FiltersContext } from '@/app/[locale]/(shared)/providers/FiltersProvider';
+import { LanguageContext } from '@/app/[locale]/(shared)/providers/LanguageProvider';
 import { useTranslation } from 'react-i18next';
 import Slider from 'rc-slider';
 import 'rc-slider/assets/index.css';
-import '../../../../styles/slider.css';
+import '@/app/[locale]/(shared)/styles/slider.css';
 import { useIsMobile } from '@/app/[locale]/(shared)/hooks/useIsMobile';
 import {
   DISTRIBUTION_DATA_DESKTOP,
