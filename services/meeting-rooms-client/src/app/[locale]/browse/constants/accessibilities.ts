@@ -13,13 +13,13 @@ export const ACCESSIBILITY_AND_CERTIFICATIONS: FilterElementType[] = [
     isSelected: false
   },
   {
-    name: AccessibilityAndCertificationsEnum.Iso20121Certified,
-    translation: 'browse:filters.accessibilityAndCertifications.iso20121Certified',
+    name: AccessibilityAndCertificationsEnum.GreenKeyCertified,
+    translation: 'browse:filters.accessibilityAndCertifications.greenKeyCertified',
     isSelected: false
   },
   {
-    name: AccessibilityAndCertificationsEnum.GreenKeyCertified,
-    translation: 'browse:filters.accessibilityAndCertifications.greenKeyCertified',
+    name: AccessibilityAndCertificationsEnum.Iso20121Certified,
+    translation: 'browse:filters.accessibilityAndCertifications.iso20121Certified',
     isSelected: false
   }
 ];

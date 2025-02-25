@@ -1,8 +1,10 @@
 export enum VenueOfferingsEnum {
   Barista = 'barista',
-  CateringAvailable = 'cateringAvailable',
+  Catering = 'catering',
+  Excursions = 'excursions',
   OnsiteChef = 'onsiteChef',
   BeerTasting = 'beerTasting',
   WineTasting = 'wineTasting',
-  GuidedTour = 'guidedTour'
+  GuidedTours = 'guidedTours',
+  GroupActivities = 'groupActivities'
 }

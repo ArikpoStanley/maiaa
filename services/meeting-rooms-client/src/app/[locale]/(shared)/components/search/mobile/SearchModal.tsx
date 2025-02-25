@@ -42,7 +42,7 @@ export const SearchModal = () => {
       country: location.country,
       neighbourhood: location?.neighborhood,
       date: date?.toLocaleDateString(),
-      numberOfGuests: numberOfGuests.toString()
+      numberOfGuests: numberOfGuests > 0 ? numberOfGuests.toString() : undefined
     });
 
     router.push(`browse/?${query}`);
@@ -72,7 +72,14 @@ export const SearchModal = () => {
               <MobileWhere />
               <MobileWhen />
               <MobileHowMany />
-              <Button ref={ref} onClick={onSearch} className={'mt-4'} fluid label={t('common:search.search')} />
+              <Button
+                ref={ref}
+                onClick={onSearch}
+                disabled={!location?.country || !location.city}
+                className={'mt-4'}
+                fluid
+                label={t('common:search.search')}
+              />
             </DialogContent>
           </DialogPanel>
         </div>

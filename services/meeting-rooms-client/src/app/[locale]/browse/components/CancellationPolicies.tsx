@@ -8,16 +8,16 @@ export const CancellationPolicies = () => {
   const { t } = useTranslation();
 
   return (
-    <div className="p-6">
+    <div className="p-6 tablet:p-8">
       {CANCELLATION_POLICIES_MODAL_DESCRIPTIONS.map((policy, policyIndex) => (
         <div key={policy.title}>
-          <p className="text-label-md font-semibold text-strong">{t(policy.title)}</p>
+          <p className="text-label-md font-medium mb-2 text-strong">{t(policy.title)}</p>
           {policy.descriptions.map((description, descriptionIndex) => {
             const isLastDescription =
               policyIndex === CANCELLATION_POLICIES.length - 1 && descriptionIndex === policy.descriptions.length - 1;
 
             return (
-              <p key={descriptionIndex} className={`text-body-sm text-strong ${!isLastDescription ? 'mb-6' : ''}`}>
+              <p key={descriptionIndex} className={`text-body-sm text-strong ${!isLastDescription ? 'mb-6 tablet:mb-8' : ''}`}>
                 {t(description)}
               </p>
             );

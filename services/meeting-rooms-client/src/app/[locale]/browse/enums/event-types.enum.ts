@@ -1,5 +1,5 @@
 export enum EventTypesEnum {
-  BusinessMeeting = 'businessMeeting',
+  Meeting = 'meeting',
   Teamwork = 'teamwork',
   Workshop = 'workshop',
   Presentation = 'presentation',
@@ -9,5 +9,6 @@ export enum EventTypesEnum {
   PrivateWorkspace = 'privateWorkspace',
   Exhibition = 'exhibition',
   PhotoShoot = 'photoShoot',
-  FilmProduction = 'filmProduction'
+  FilmProduction = 'filmProduction',
+  Offsite = 'offsite'
 }

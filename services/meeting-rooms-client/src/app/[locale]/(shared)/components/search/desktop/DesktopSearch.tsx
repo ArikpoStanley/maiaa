@@ -51,7 +51,7 @@ export const DesktopSearch = () => {
       neighbourhood: location.neighborhood,
       country: location.country,
       date: date?.toLocaleDateString(),
-      numberOfGuests: numberOfGuests.toString()
+      numberOfGuests: numberOfGuests > 0 ? numberOfGuests.toString() : undefined
     });
 
     router.push(`browse/?${query}`);
@@ -91,6 +91,7 @@ export const DesktopSearch = () => {
             className={`${isBrowsePage ? 'w-8 h-8' : ''}`}
             onClick={onSearch}
             size="regular"
+            disabled={!location?.city || !location.country}
             fill="white"
             icon={<SearchIcon />}
           />

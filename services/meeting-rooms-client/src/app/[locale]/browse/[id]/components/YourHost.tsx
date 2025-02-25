@@ -1,0 +1,28 @@
+import { useTranslation } from 'react-i18next';
+
+export const YourHost = () => {
+  const { t } = useTranslation();
+
+  return (
+    <>
+      <div className="border border-black border-dashed h-[552px] mb-8">HOST IMAGE</div>
+      <div className="bg-slate-50">
+        <p className="text-display-sm font-medium mb-4">{t('browse:details.yourHost')}</p>
+        <p className="text-body-md text-default">
+          I’m Jane, and I’m here to ensure that our meeting space is as effective and comfortable as possible. I’ve
+          designed this environment to foster creativity, collaboration, and clear communication.
+        </p>
+        <p className="text-body-md text-default my-6">
+          The layout of this room has been thoughtfully arranged to encourage interaction, with all the tools you might
+          need at your fingertips—from state-of-the-art technology to simple, comfortable seating. I believe that the
+          right setting can make all the difference, and I’m here to help you make the most of it.
+        </p>
+        <p className="text-body-md text-default">
+          Whether you’re here for a brainstorming session, a strategic planning meeting, or anything in between, my goal
+          is to provide an environment where ideas can flow freely and everyone can contribute effectively. If there’s
+          anything you need to enhance your experience in this space, just let me know.
+        </p>
+      </div>
+    </>
+  );
+};

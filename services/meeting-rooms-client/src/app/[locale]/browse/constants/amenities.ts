@@ -13,11 +13,6 @@ export const AMENITIES: FilterElementType[] = [
     isSelected: false
   },
   {
-    name: AmenitiesEnum.Catering,
-    translation: 'browse:filters.amenities.catering',
-    isSelected: false
-  },
-  {
     name: AmenitiesEnum.CoffeeAndTea,
     translation: 'browse:filters.amenities.coffeeAndTea',
     isSelected: false
@@ -28,18 +23,18 @@ export const AMENITIES: FilterElementType[] = [
     isSelected: false
   },
   {
-    name: AmenitiesEnum.Television,
-    translation: 'browse:filters.amenities.television',
+    name: AmenitiesEnum.FreeParking,
+    translation: 'browse:filters.amenities.freeParking',
+    isSelected: false
+  },
+  {
+    name: AmenitiesEnum.LoungeArea,
+    translation: 'browse:filters.amenities.loungeArea',
     isSelected: false
   },
   {
     name: AmenitiesEnum.NoteTakingMaterial,
     translation: 'browse:filters.amenities.noteTakingMaterial',
-    isSelected: false
-  },
-  {
-    name: AmenitiesEnum.Parking,
-    translation: 'browse:filters.amenities.parking',
     isSelected: false
   },
   {
@@ -55,6 +50,11 @@ export const AMENITIES: FilterElementType[] = [
   {
     name: AmenitiesEnum.SmartBoard,
     translation: 'browse:filters.amenities.smartBoard',
+    isSelected: false
+  },
+  {
+    name: AmenitiesEnum.Television,
+    translation: 'browse:filters.amenities.television',
     isSelected: false
   },
   {

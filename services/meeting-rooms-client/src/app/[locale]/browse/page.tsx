@@ -4,7 +4,7 @@ import { SearchParams } from '@/app/[locale]/browse/types/search-params';
 import { searchMeetingRooms } from '@/data/apis/search-meeting-rooms';
 import { BrowsePageHeaders } from '@/app/[locale]/browse/components/BrowsePageHeaders';
 import { BrowsePageSubHeader } from '@/app/[locale]/browse/components/BrowsePageSubHeader';
-import React from 'react';
+import { NoResults } from '@/app/[locale]/browse/components/NoResults';
 
 interface IProps {
   searchParams: Promise<SearchParams>;
@@ -34,7 +34,7 @@ async function BrowsePage(props: IProps) {
       <BrowsePageHeaders />
       <div className={'max-w-screen-wide mx-auto px-5 pt-20'}>
         <BrowsePageSubHeader numberOfResults={10} />
-        <MeetingCardsList meetingRoomsSearchResult={data} />
+        {data.meetingRooms.length > 1 ? <MeetingCardsList meetingRoomsSearchResult={data} /> : <NoResults />}
         <FiltersModal />
       </div>
     </>
