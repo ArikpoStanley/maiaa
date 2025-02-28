@@ -7,24 +7,37 @@ import { VenueLengthEnum } from '@/app/[locale]/browse/enums/venue-length.enum';
 import { useTranslation } from 'react-i18next';
 import { DescriptionWithHeadline } from '@/app/[locale]/browse/[id]/components/DescriptionWithHeadline';
 import { YourHost } from '@/app/[locale]/browse/[id]/components/YourHost';
-import { DayAvailability } from '@/app/[locale]/browse/[id]/components/DayAvailability';
 import { PointsOfInterest } from '@/app/[locale]/browse/[id]/components/PointsOfInterest';
 import {
+  DESCRIPTIONS,
   MOCK_FOOD_AND_BARS,
   MOCK_PLACES_OF_INTEREST,
-  MOCK_TRANSPORTATION
-} from '@/app/[locale]/browse/[id]/components/mocks';
+  MOCK_TRANSPORTATION,
+  SUBTITLE
+} from '@/app/[locale]/browse/[id]/components/mocks/mocks';
+import { Button } from '@/app/[locale]/(shared)/components/Button';
+import { OtherSpaces } from '@/app/[locale]/browse/[id]/components/OtherSpaces';
+import { CancellationPolicy } from '@/app/[locale]/browse/[id]/components/CancellationPolicy';
+import { CancellationPoliciesEnum } from '@/app/[locale]/browse/enums/cancellation-policies.enum';
+import { HeaderDark } from '@/app/[locale]/(shared)/components/DarkHeader';
+import { Availability } from '@/app/[locale]/browse/[id]/components/Availability';
+import { AddOns } from '@/app/[locale]/browse/[id]/components/AddOns';
+import { Experiences } from '@/app/[locale]/browse/[id]/components/Experiences';
 
 export const MeetingRoomDetails = () => {
   const { t } = useTranslation();
 
   return (
-    <>
-      <div className="border border-black border-dashed h-[268px]">MAIN IMAGE</div>
-      <div className="p-6">
-        <p className="text-body-xl text-strong">Nice meeting room in Vesterbro</p>
+    <div>
+      <div className="sticky top-0 z-50">
+        <HeaderDark />
+      </div>
+
+      <img src="/images/background.webp" alt="map" />
+      <div className="px-5 pt-5 tablet:pt-6 tablet:px-6">
+        <p className="text-[24px] leading-[28px] text-strong">Nice meeting room in Vesterbro</p>
         <p className="text-body-sm text-default mt-2">Vesterbro, Copenhagen</p>
-        <p className="text-body-xl text-strong font-light mt-6">
+        <p className="text-[24px] text-strong font-light mt-6">
           This modern but classic space is one of the rare jewels in Vesterbro with stylish furniture and good ambient
           sound.
         </p>
@@ -62,38 +75,22 @@ export const MeetingRoomDetails = () => {
           hours={'8'}
           type={VenueLengthEnum.FullDay}
         />
-        <div className="border border-black border-dashed h-[240px] my-12">IMAGE 1</div>
-        <div className="mb-6">
-          <Separator type="horizontal" />
-        </div>
-        <div className="border border-black border-dashed h-[526px] my-12">IMAGE 2</div>
-        <DescriptionWithHeadline
-          headline={'Long description 1'}
-          description={'Lorem ipsum dolor sit amet consectetur. Scelerisque a nulla fringilla lectus quis enim quam'}
-        />
-        <p className="text-body-md text-default mb-6">
-          Lorem ipsum dolor sit amet consectetur. Mauris viverra fermentum diam fringilla nunc. Non sollicitudin libero
-          justo orci adipiscing urna augue sit aliquam. Lectus convallis lectus faucibus ipsum nisl odio tempus. Mattis
-          nibh ac mauris tortor. Gravida orci habitant hendrerit viverra vivamus aliquam.
-        </p>
-        <p className="text-body-md text-default">
-          Risus eu urna vel quam. Morbi turpis orci sed viverra dui tincidunt diam pellentesque eget. Enim purus aliquet
-          feugiat in est libero malesuada tincidunt tempus. Et diam scelerisque magna diam. In egestas vulputate aenean
-          nec hendrerit phasellus urna. Quis quis sed habitant elit pellentesque a ut bibendum neque.
-        </p>
+      </div>
+      <img className="mt-12" src="/images/mocks/details-page-img-1.png" alt="img1" />
+
+      <div className="my-12 px-5 tablet:px-6">
+        <Separator type="horizontal" />
+      </div>
+      <img className="my-12" src="/images/mocks/details-page-img-2.png" alt="img2" />
+      <div className="px-5 tablet:px-6">
+        <DescriptionWithHeadline headline={'Long description 1'} subtitle={SUBTITLE} descriptions={DESCRIPTIONS} />
         <div className="my-12">
           <Separator type="horizontal" />
         </div>
-        <DescriptionWithHeadline
-          headline={'Long description 2'}
-          description={'Lorem ipsum dolor sit amet consectetur. Scelerisque a nulla fringilla lectus quis enim quam'}
-        />
-        <p className="text-body-md text-default mt-6">
-          Risus eu urna vel quam. Morbi turpis orci sed viverra dui tincidunt diam pellentesque eget. Enim purus aliquet
-          feugiat in est libero malesuada tincidunt tempus. Et diam scelerisque magna diam. In egestas vulputate aenean
-          nec hendrerit phasellus urna. Quis quis sed habitant elit pellentesque a ut bibendum neque.
-        </p>
-        <div className="border border-black border-dashed h-[526px] my-12">IMAGE 3</div>
+        <DescriptionWithHeadline headline={'Long description 2'} subtitle={SUBTITLE} descriptions={DESCRIPTIONS} />
+      </div>
+      <img className="mt-12" src="/images/mocks/details-page-img-3.png" alt="img3" />
+      <div className="px-5 tablet:px-6">
         <div className="my-12">
           <Separator type="horizontal" />
         </div>
@@ -127,32 +124,28 @@ export const MeetingRoomDetails = () => {
             headline={t('browse:details.experiences')}
           />
         </div>
+      </div>
+      <div className="mt-12">
+        <YourHost />
+      </div>
+      <div className="px-5 tablet:px-6 mt-12">
+        <Experiences />
+
         <div className="mt-12">
-          <YourHost />
+          <AddOns />
         </div>
+
         <div className="my-12">
           <Separator type="horizontal" />
         </div>
-        <p className="text-display-sm font-medium mb-8 text-strong">{t('browse:details.availability')}</p>
-        <DayAvailability day={t('browse:details.monday')} openingHours={'6:30 AM'} closingHours={'10:30 PM'} />
-        <div className="my-2">
-          <DayAvailability day={t('browse:details.tuesday')} openingHours={'6:30 AM'} closingHours={'10:30 PM'} />
-        </div>
-        <DayAvailability day={t('browse:details.wednesday')} openingHours={'6:30 AM'} closingHours={'10:30 PM'} />
-        <div className="my-2">
-          <DayAvailability day={t('browse:details.thursday')} openingHours={'6:30 AM'} closingHours={'10:30 PM'} />
-        </div>
-        <DayAvailability day={t('browse:details.friday')} openingHours={'6:30 AM'} closingHours={'10:30 PM'} />
-        <div className="my-2">
-          <DayAvailability day={t('browse:details.saturday')} openingHours={'10:00 AM'} closingHours={'11:00 PM'} />
-        </div>
-        <DayAvailability day={t('browse:details.sunday')} openingHours={'10:00 AM'} closingHours={'9:00 PM'} />
+        <Availability />
         <div className="my-12">
           <Separator type="horizontal" />
         </div>
 
         <p className="text-display-sm font-medium text-strong">{t('browse:details.location')}</p>
-        <div className="border border-black border-dashed h-[397px] my-8">MAP</div>
+
+        <img src="/images/mocks/details-page-img-map.png" alt="map" className="my-8" />
 
         <p className="text-display-xs font-medium text-strong mb-8">{t('browse:details.placesOfInterest')}</p>
         <PointsOfInterest elements={MOCK_PLACES_OF_INTEREST} />
@@ -164,9 +157,18 @@ export const MeetingRoomDetails = () => {
           <Separator type="horizontal" />
         </div>
         <p className="text-display-sm font-medium text-strong mb-8">{t('browse:details.cancellationPolicy')}</p>
-        <p className="text-strong text-display-xs font-medium mb-2">{t('browse:details.strict')}</p>
-        <p className="text-display-sm font-medium text-strong mt-12">{t('browse:details.otherSpacesByThisHost')}</p>
+
+        <CancellationPolicy cancellationPolicy={CancellationPoliciesEnum.Strict} />
+
+        <p className="text-display-sm font-medium text-strong mt-12 mb-8">
+          {t('browse:details.otherSpacesByThisHost')}
+        </p>
+
+        <OtherSpaces />
       </div>
-    </>
+      <div className="border bg-dawn-200 h-[400px] mb-8 flex items-center justify-center">FOOTER (MILESTONE 5)</div>
+
+      <Button className="sticky bottom-4 mx-4 w-[calc(100%-2rem)]" label={t('browse:details.sendRequest')} />
+    </div>
   );
 };

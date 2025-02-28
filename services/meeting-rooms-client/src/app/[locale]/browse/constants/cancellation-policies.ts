@@ -1,4 +1,4 @@
-import { CancellationPolicy } from '../types/cancellation-policy';
+import { CancellationPolicyType } from '../types/cancellation-policy.type';
 import { CancellationPoliciesEnum } from '@/app/[locale]/browse/enums/cancellation-policies.enum';
 import { FilterElementType } from '@/app/[locale]/browse/types/filter-element.type';
 
@@ -25,8 +25,9 @@ export const CANCELLATION_POLICIES: FilterElementType[] = [
   }
 ];
 
-export const CANCELLATION_POLICIES_MODAL_DESCRIPTIONS: CancellationPolicy[] = [
+export const CANCELLATION_POLICIES_MODAL_DESCRIPTIONS: CancellationPolicyType[] = [
   {
+    name: CancellationPoliciesEnum.Flexible,
     title: 'browse:cancellationPolicies.flexible.title',
     descriptions: [
       'browse:cancellationPolicies.flexible.description1',
@@ -35,6 +36,7 @@ export const CANCELLATION_POLICIES_MODAL_DESCRIPTIONS: CancellationPolicy[] = [
     ]
   },
   {
+    name: CancellationPoliciesEnum.Moderate,
     title: 'browse:cancellationPolicies.moderate.title',
     descriptions: [
       'browse:cancellationPolicies.moderate.description1',
@@ -43,6 +45,7 @@ export const CANCELLATION_POLICIES_MODAL_DESCRIPTIONS: CancellationPolicy[] = [
     ]
   },
   {
+    name: CancellationPoliciesEnum.Firm,
     title: 'browse:cancellationPolicies.firm.title',
     descriptions: [
       'browse:cancellationPolicies.firm.description1',
@@ -52,6 +55,7 @@ export const CANCELLATION_POLICIES_MODAL_DESCRIPTIONS: CancellationPolicy[] = [
     ]
   },
   {
+    name: CancellationPoliciesEnum.Strict,
     title: 'browse:cancellationPolicies.strict.title',
     descriptions: [
       'browse:cancellationPolicies.strict.description1',

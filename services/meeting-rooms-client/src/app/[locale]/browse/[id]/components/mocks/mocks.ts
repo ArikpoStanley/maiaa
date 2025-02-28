@@ -1,0 +1,277 @@
+import { MeetingRoomType } from '@/data/schemas/meeting-room';
+import { PointOfInterest } from '@/app/[locale]/browse/types/point-of-interest';
+import { AddOnType } from '@/app/[locale]/browse/types/add-on.type';
+import { ExperienceType } from '@/app/[locale]/browse/types/experience.type';
+
+export const OTHER_SPACES_BY_THIS_HOST: MeetingRoomType[] = [
+  {
+    id: '1',
+    title: 'Nice meeting room in Vesterbro',
+    description:
+      'This modern but classic space is one of the rare jewels in Vesterbro with stylish furniture and good ambient sound.',
+    primaryLocation: {
+      city: 'Copenhagen',
+      neighborhood: 'Vesterbro'
+    },
+    secondaryLocation: {
+      city: 'Copenhagen',
+      neighborhood: 'Vesterbro'
+    },
+    isFavouirte: false,
+    numberOfGuests: 28,
+    gallery: {
+      images: [
+        {
+          image: '/images/meeting-rooms/meeting-room-1.webp',
+          category: 'primary'
+        },
+        {
+          image: '/images/meeting-rooms/meeting-room-2.webp',
+          category: 'secondary'
+        },
+        {
+          image: '/images/meeting-rooms/meeting-room-3.webp',
+          category: 'tertiary'
+        }
+      ]
+    },
+    pricingPlans: [
+      {
+        reservationType: 'half-day',
+        type: 'per-person',
+        currency: 'DKK',
+        amount: 2000,
+        estimatedAmount: 6000
+      }
+    ]
+  },
+  {
+    id: '2',
+    title: 'Nice meeting room in Vesterbro',
+    description:
+      'This modern but classic space is one of the rare jewels in Vesterbro with stylish furniture and good ambient sound.',
+    primaryLocation: {
+      city: 'Copenhagen',
+      neighborhood: 'Vesterbro'
+    },
+    secondaryLocation: {
+      city: 'Copenhagen',
+      neighborhood: 'Vesterbro'
+    },
+    isFavouirte: false,
+    numberOfGuests: 28,
+    gallery: {
+      images: [
+        {
+          image: '/images/meeting-rooms/meeting-room-1.webp',
+          category: 'primary'
+        },
+        {
+          image: '/images/meeting-rooms/meeting-room-2.webp',
+          category: 'secondary'
+        },
+        {
+          image: '/images/meeting-rooms/meeting-room-3.webp',
+          category: 'tertiary'
+        }
+      ]
+    },
+    pricingPlans: [
+      {
+        reservationType: 'half-day',
+        type: 'per-person',
+        currency: 'DKK',
+        amount: 2000,
+        estimatedAmount: 6000
+      }
+    ]
+  },
+  {
+    id: '3',
+    title: 'Nice meeting room in Vesterbro',
+    description:
+      'This modern but classic space is one of the rare jewels in Vesterbro with stylish furniture and good ambient sound.',
+    primaryLocation: {
+      city: 'Copenhagen',
+      neighborhood: 'Vesterbro'
+    },
+    secondaryLocation: {
+      city: 'Copenhagen',
+      neighborhood: 'Vesterbro'
+    },
+    isFavouirte: false,
+    numberOfGuests: 28,
+    gallery: {
+      images: [
+        {
+          image: '/images/meeting-rooms/meeting-room-1.webp',
+          category: 'primary'
+        },
+        {
+          image: '/images/meeting-rooms/meeting-room-2.webp',
+          category: 'secondary'
+        },
+        {
+          image: '/images/meeting-rooms/meeting-room-3.webp',
+          category: 'tertiary'
+        }
+      ]
+    },
+    pricingPlans: [
+      {
+        reservationType: 'half-day',
+        type: 'per-person',
+        currency: 'DKK',
+        amount: 2000,
+        estimatedAmount: 6000
+      }
+    ]
+  }
+];
+
+export const MOCK_PLACES_OF_INTEREST: PointOfInterest[] = [
+  {
+    name: 'Tivoli Gardens',
+    distance: 20,
+    unit: 'm'
+  },
+  {
+    name: 'Islands Brygge',
+    distance: 120,
+    unit: 'm'
+  },
+  {
+    name: 'Frederiks Brygge',
+    distance: 200,
+    unit: 'm'
+  }
+];
+
+export const MOCK_FOOD_AND_BARS: PointOfInterest[] = [
+  {
+    name: 'Fisketorvet shopping center',
+    distance: 20,
+    unit: 'm'
+  },
+  {
+    name: 'Kødbyen',
+    distance: 60,
+    unit: 'm'
+  },
+  {
+    name: 'Carlsberg byen',
+    distance: 120,
+    unit: 'm'
+  }
+];
+
+export const MOCK_TRANSPORTATION: PointOfInterest[] = [
+  {
+    name: 'Carlsberg St. (S-tog)',
+    distance: 20,
+    unit: 'm'
+  },
+  {
+    name: 'Enghavevej St. (S-tog)',
+    distance: 60,
+    unit: 'm'
+  },
+  {
+    name: 'Havneholmen St. (Metro)',
+    distance: 120,
+    unit: 'm'
+  }
+];
+
+export const DESCRIPTIONS = [
+  ' Lorem ipsum dolor sit amet consectetur. Mauris viverra fermentum diam fringilla nunc. Non sollicitudin libero\n' +
+    '          justo orci adipiscing urna augue sit aliquam. Lectus convallis lectus faucibus ipsum nisl odio tempus. Mattis\n' +
+    '          nibh ac mauris tortor. Gravida orci habitant hendrerit viverra vivamus aliquam.',
+  '  Risus eu urna vel quam. Morbi turpis orci sed viverra dui tincidunt diam pellentesque eget. Enim purus aliquet\n' +
+    '          feugiat in est libero malesuada tincidunt tempus. Et diam scelerisque magna diam. In egestas vulputate aenean\n' +
+    '          nec hendrerit phasellus urna. Quis quis sed habitant elit pellentesque a ut bibendum neque.'
+];
+
+export const SUBTITLE = 'Lorem ipsum dolor sit amet consectetur. Scelerisque a nulla fringilla lectus quis enim quam';
+
+export const ADD_ONS: AddOnType[] = [
+  {
+    name: 'Morning breakfast',
+    image: '/images/mocks/add-on-1.png',
+    description: 'Lorem ipsum dolor sit amet consectetur. Cursus elit proin cras integer dictum faucibus mattis risus.',
+    price: 25,
+    currency: 'DKK',
+    priceType: 'per-person',
+    availability: 'half-day'
+  },
+  {
+    name: 'Big breakfast',
+    image: '/images/mocks/add-on-2.png',
+    description: 'Lorem ipsum dolor sit amet consectetur. Massa a tincidunt morbi fames orci dui.',
+    price: 60,
+    currency: 'DKK',
+    priceType: 'per-person',
+    availability: 'full-day'
+  },
+  {
+    name: 'Fruit',
+    image: '/images/mocks/add-on-3.png',
+    description: 'Lorem ipsum dolor sit amet consectetur. Mattis in neque faucibus volutpat.',
+    price: 20,
+    currency: 'DKK',
+    priceType: 'per-person',
+    availability: 'both'
+  },
+  {
+    name: 'Afternoon coffee',
+    image: '/images/mocks/add-on-4.png',
+    description: 'Lorem ipsum dolor sit amet consectetur. Mattis in neque faucibus volutpat in aenean augue.',
+    price: 20,
+    currency: 'DKK',
+    priceType: 'per-person',
+    availability: 'both'
+  }
+];
+
+export const EXPERIENCES: ExperienceType[] = [
+  {
+    name: 'Tours of Carslberg Byen 1',
+    image: '/images/mocks/experience-1.png',
+    description:
+      'Lorem ipsum dolor sit amet consectetur. Ut velit tortor adipiscing ullamcorper condimentum convallis tristique. Laoreet massa urna dui leo curabitur pharetra sit mauris.',
+    price: 500,
+    currency: 'DKK',
+    priceType: 'per-day',
+    availability: 'full-day'
+  },
+  {
+    name: 'Tours of Carslberg Byen 2',
+    image: '/images/mocks/experience-1.png',
+    description:
+      'Lorem ipsum dolor sit amet consectetur. Ut velit tortor adipiscing ullamcorper condimentum convallis tristique. Laoreet massa urna dui leo curabitur pharetra sit mauris.',
+    price: 500,
+    currency: 'DKK',
+    priceType: 'per-day',
+    availability: 'full-day'
+  },
+  {
+    name: 'Tours of Carslberg Byen 3',
+    image: '/images/mocks/experience-1.png',
+    description:
+      'Lorem ipsum dolor sit amet consectetur. Ut velit tortor adipiscing ullamcorper condimentum convallis tristique. Laoreet massa urna dui leo curabitur pharetra sit mauris.',
+    price: 500,
+    currency: 'DKK',
+    priceType: 'per-day',
+    availability: 'full-day'
+  },
+  {
+    name: 'Tours of Carslberg Byen 4',
+    image: '/images/mocks/experience-1.png',
+    description:
+      'Lorem ipsum dolor sit amet consectetur. Ut velit tortor adipiscing ullamcorper condimentum convallis tristique. Laoreet massa urna dui leo curabitur pharetra sit mauris.',
+    price: 500,
+    currency: 'DKK',
+    priceType: 'per-day',
+    availability: 'full-day'
+  }
+];

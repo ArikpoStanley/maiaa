@@ -29,11 +29,11 @@ export const HeaderDark = () => {
 
   return (
     <>
-      <header className={`p-6 ${isUserLoggedIn ? '' : 'pr-4'} tablet:py-4 tablet:px-8 desktop:pl-10 desktop:pr-6`}>
+      <header className={`p-6 ${isUserLoggedIn ? '' : 'pr-4'} bg-white tablet:py-4 tablet:px-8 desktop:pl-10 desktop:pr-6`}>
         <div className="flex justify-between items-center">
           <div className="flex items-center">
             <Link href="/" className="mr-10 mb-1.5">
-              <Image src={`images/logo_dark.svg`} width={98} height={18} alt={'maiaa logo'} />
+              <Image src={`/images/logo_dark.svg`} width={98} height={18} alt={'maiaa logo'} />
             </Link>
 
             <DesktopSearch />

@@ -9,8 +9,8 @@ export const PointsOfInterest = ({ elements }: IProps) => {
   return (
     <>
       {elements.map((element, index) => (
-        <>
-          <div key={element.name} className="text-body-md flex items-center justify-between">
+        <div key={element.name}>
+          <div className="text-body-md flex items-center justify-between">
             <p className="text-strong">{element.name}</p>
             <p className="text-default">
               {element.distance} {element.unit}
@@ -21,7 +21,7 @@ export const PointsOfInterest = ({ elements }: IProps) => {
               <Separator type="horizontal" />
             </div>
           )}
-        </>
+        </div>
       ))}
     </>
   );

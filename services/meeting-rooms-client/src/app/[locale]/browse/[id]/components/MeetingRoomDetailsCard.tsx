@@ -1,0 +1,50 @@
+import { useTranslation } from 'react-i18next';
+
+interface IProps {
+  name: string;
+  image: string;
+  description: string;
+  price: number;
+  currency: string;
+  priceType: 'per-person' | 'per-space' | 'per-day';
+  availability: 'half-day' | 'full-day' | 'both';
+}
+
+export const MeetingRoomDetailsCard = ({
+  name,
+  image,
+  description,
+  priceType,
+  currency,
+  price,
+  availability
+}: IProps) => {
+  const { t } = useTranslation();
+
+  return (
+    <>
+      <img src={image} alt="add-on" />
+      <p className="text-display-xs font-medium text-strong my-4">{name}</p>
+      <p className="text-default text-body-md mb-4">{description}</p>
+      <div className="flex items-center justify-between">
+        <p className="text-default text-label-xs">
+          <span className="text-strong text-label-sm font-medium mr-1">
+            {price} {currency}
+          </span>
+          {priceType === 'per-person'
+            ? t('browse:details.perPerson')
+            : priceType === 'per-day'
+              ? t('browse:details.perDay')
+              : t('browse:details.perSpace')}
+        </p>
+        <p className="text-default text-label-xs">
+          {availability === 'half-day'
+            ? t('browse:details.halfDayAvailability')
+            : availability === 'full-day'
+              ? t('browse:details.fullDayAvailability')
+              : t('browse:details.halfAndFullDayAvailability')}
+        </p>
+      </div>
+    </>
+  );
+};

@@ -135,6 +135,7 @@
     "fullDay": "Full day",
     "perPerson": "per person",
     "perSpace": "per space",
+    "perDay": "per day",
     "hours": "hours",
     "minimumCharge": "Minimum charge",
     "amenities": "Amenities",
@@ -147,8 +148,12 @@
     "experiencesDescription": "Immerse, explore, enjoy",
     "addOns": "Add-ons",
     "addOnsDescription": "and packages",
+    "availableFor": "Available for",
     "yourHost": "Your host",
     "availability": "Availability",
+    "halfDayAvailability": "Available for half day",
+    "fullDayAvailability": "Available for full day",
+    "halfAndFullDayAvailability": "Available for half & full day",
     "location": "Location",
     "monday": "Monday",
     "tuesday": "Tuesday",
@@ -163,6 +168,7 @@
     "cancellationPolicy": "Cancellation policy",
     "strict": "Strict",
     "otherSpacesByThisHost": "Other spaces by this host",
-    "recommendedSpaces": "Recommended spaces"
+    "recommendedSpaces": "Recommended spaces",
+    "sendRequest": "Send Request"
   }
 }

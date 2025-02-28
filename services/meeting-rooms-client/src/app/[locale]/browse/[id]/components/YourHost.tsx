@@ -5,8 +5,8 @@ export const YourHost = () => {
 
   return (
     <>
-      <div className="border border-black border-dashed h-[552px] mb-8">HOST IMAGE</div>
-      <div className="bg-slate-50">
+      <img src="/images/mocks/details-page-img-host.png" alt="map" />
+      <div className="bg-slate-50 px-5 pt-12 pb-8 tablet:px-6">
         <p className="text-display-sm font-medium mb-4">{t('browse:details.yourHost')}</p>
         <p className="text-body-md text-default">
           I’m Jane, and I’m here to ensure that our meeting space is as effective and comfortable as possible. I’ve
