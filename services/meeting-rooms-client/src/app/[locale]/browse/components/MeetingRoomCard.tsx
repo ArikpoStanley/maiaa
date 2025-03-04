@@ -27,11 +27,11 @@ export const MeetingRoomCard = ({ meetingRoom }: Props) => {
         <p className="text-strong text-display-xs font-medium">{meetingRoom.title}</p>
         <IconButton icon={<HeartIcon />} onClick={() => {}} buttonType="secondary" />
       </div>
-      <p className="text-strong text-label-xs font-medium">
+      <p className="text-strong text-label-xs font-medium mt-1">
         {meetingRoom.primaryLocation.neighborhood}, {meetingRoom.primaryLocation.city}
       </p>
-      <p className="mt-3 text-body-sm text-default font-light">{meetingRoom.description}</p>
-      <div className="flex mt-4 justify-between text-label-sm text-default">
+      <p className="my-3 text-body-sm text-default font-light">{meetingRoom.description}</p>
+      <div className="flex justify-between text-label-sm text-default">
         <p>
           {1} - {meetingRoom.numberOfGuests} {t('browse:meetingRoomCard.guests')}
         </p>

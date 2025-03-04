@@ -6,7 +6,9 @@ export const Availability = () => {
 
   return (
     <>
-      <p className="text-display-sm font-medium mb-8 text-strong">{t('browse:details.availability')}</p>
+      <p className="text-display-sm desktop:text-body-lg font-medium desktop:font-semibold mb-8 desktop:mb-2 text-strong">
+        {t('browse:details.availability')}
+      </p>
       <DayAvailability day={t('browse:details.monday')} openingHours={'6:30 AM'} closingHours={'10:30 PM'} />
       <div className="my-2">
         <DayAvailability day={t('browse:details.tuesday')} openingHours={'6:30 AM'} closingHours={'10:30 PM'} />

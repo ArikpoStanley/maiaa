@@ -17,10 +17,10 @@ export const CancellationPolicy = ({ cancellationPolicy }: IProps) => {
 
   return (
     <>
-      <p className="text-strong text-display-xs font-medium mb-2">{t(policy.title)}</p>
+      <p className="text-strong desktop:text-default text-display-xs font-medium mb-2">{t(policy.title)}</p>
 
       {policy.descriptions.map((description, index) => (
-        <p key={index} className="text-body-md text-default mb-6 tablet:mb-8">
+        <p key={index} className="text-body-md desktop:text-body-sm text-default mb-6 tablet:mb-8">
           {t(description)}
         </p>
       ))}

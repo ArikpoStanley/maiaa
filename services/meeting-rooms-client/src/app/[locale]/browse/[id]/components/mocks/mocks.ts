@@ -194,7 +194,7 @@ export const DESCRIPTIONS = [
 
 export const SUBTITLE = 'Lorem ipsum dolor sit amet consectetur. Scelerisque a nulla fringilla lectus quis enim quam';
 
-export const ADD_ONS: AddOnType[] = [
+export const ADD_ONS_MOBILE: AddOnType[] = [
   {
     name: 'Morning breakfast',
     image: '/images/mocks/add-on-1.png',
@@ -225,6 +225,44 @@ export const ADD_ONS: AddOnType[] = [
   {
     name: 'Afternoon coffee',
     image: '/images/mocks/add-on-4.png',
+    description: 'Lorem ipsum dolor sit amet consectetur. Mattis in neque faucibus volutpat in aenean augue.',
+    price: 20,
+    currency: 'DKK',
+    priceType: 'per-person',
+    availability: 'both'
+  }
+];
+export const ADD_ONS_DESKTOP: AddOnType[] = [
+  {
+    name: 'Morning breakfast',
+    image: '/images/mocks/add-on-1-desktop.png',
+    description: 'Lorem ipsum dolor sit amet consectetur. Cursus elit proin cras integer dictum faucibus mattis risus.',
+    price: 25,
+    currency: 'DKK',
+    priceType: 'per-person',
+    availability: 'half-day'
+  },
+  {
+    name: 'Big breakfast',
+    image: '/images/mocks/add-on-2-desktop.png',
+    description: 'Lorem ipsum dolor sit amet consectetur. Massa a tincidunt morbi fames orci dui.',
+    price: 60,
+    currency: 'DKK',
+    priceType: 'per-person',
+    availability: 'full-day'
+  },
+  {
+    name: 'Fruit',
+    image: '/images/mocks/add-on-3-desktop.png',
+    description: 'Lorem ipsum dolor sit amet consectetur. Mattis in neque faucibus volutpat.',
+    price: 20,
+    currency: 'DKK',
+    priceType: 'per-person',
+    availability: 'both'
+  },
+  {
+    name: 'Afternoon coffee',
+    image: '/images/mocks/add-on-4-desktop.png',
     description: 'Lorem ipsum dolor sit amet consectetur. Mattis in neque faucibus volutpat in aenean augue.',
     price: 20,
     currency: 'DKK',
