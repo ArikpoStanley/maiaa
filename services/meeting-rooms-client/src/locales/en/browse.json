@@ -131,6 +131,7 @@
     "capacity": "Capacity",
     "style": "Style",
     "pricing": "Pricing",
+    "description": "Description",
     "halfDay": "Half day",
     "fullDay": "Full day",
     "perPerson": "per person",
@@ -150,6 +151,7 @@
     "addOnsDescription": "and packages",
     "availableFor": "Available for",
     "yourHost": "Your host",
+    "locationAndHours": "Location & Hours",
     "availability": "Availability",
     "halfDayAvailability": "Available for half day",
     "fullDayAvailability": "Available for full day",
@@ -169,6 +171,6 @@
     "strict": "Strict",
     "otherSpacesByThisHost": "Other spaces by this host",
     "recommendedSpaces": "Recommended spaces",
-    "sendRequest": "Send Request"
+    "sendRequest": "Send request"
   }
 }

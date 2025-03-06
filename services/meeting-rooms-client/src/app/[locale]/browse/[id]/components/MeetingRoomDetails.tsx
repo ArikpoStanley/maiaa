@@ -2,6 +2,7 @@
 
 import { MeetingRoomDetailsMobile } from '@/app/[locale]/browse/[id]/components/MeetingRoomDetailsMobile';
 import { MeetingRoomDetailsDesktop } from '@/app/[locale]/browse/[id]/components/MeetingRoomDetailsDesktop';
+import { Drawer } from '@/app/[locale]/(shared)/components/Drawer';
 
 export const MeetingRoomDetails = () => {
   return (
@@ -12,6 +13,7 @@ export const MeetingRoomDetails = () => {
       <div className="hidden desktop:block">
         <MeetingRoomDetailsDesktop />
       </div>
+      <Drawer />
     </>
   );
 };

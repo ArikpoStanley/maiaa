@@ -1,0 +1,37 @@
+import { useTranslation } from 'react-i18next';
+import { Button } from '@/app/[locale]/(shared)/components/Button';
+import { MeetingRoomDetailsSectionEnum } from '@/app/[locale]/browse/[id]/enums/meeting-room-details-section.enum';
+import { MEETING_ROOM_DETAILS_SECTIONS } from '@/app/[locale]/browse/[id]/constants/meeting-room-details-sections';
+import { useContext } from 'react';
+import { BookingContext } from '@/app/[locale]/(shared)/providers/BookingProvider';
+
+interface IProps {
+  title: string;
+  activeSection: MeetingRoomDetailsSectionEnum;
+  onChangeSection: (section: MeetingRoomDetailsSectionEnum) => void;
+}
+
+export const MeetingRoomDetailsHeader = ({ title, activeSection, onChangeSection }: IProps) => {
+  const { t } = useTranslation();
+  const { setIsBookingModalOpen } = useContext(BookingContext);
+
+  return (
+    <header className="px-10 py-4 flex justify-between text-strong bg-white items-center">
+      <p className="text-display-xs font-medium mr-5">{title}</p>
+
+      <div className="flex gap-2">
+        {MEETING_ROOM_DETAILS_SECTIONS.map(section => (
+          <Button
+            key={section.id}
+            className={activeSection === section.id ? 'bg-zinc-100' : ''}
+            buttonType="link"
+            label={t(section.label)}
+            onClick={() => onChangeSection(section.id)}
+          />
+        ))}
+      </div>
+
+      <Button label={t('browse:details.sendRequest')} onClick={() => setIsBookingModalOpen(true)} />
+    </header>
+  );
+};

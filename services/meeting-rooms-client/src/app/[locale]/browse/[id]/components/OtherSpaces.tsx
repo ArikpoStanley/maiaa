@@ -28,12 +28,14 @@ const OtherSpacesMobile = () => {
 
 const OtherSpacesDesktop = () => {
   return (
-    <div className="flex">
-      {OTHER_SPACES_BY_THIS_HOST.map(space => (
-        <div key={space.id} className="mb-8">
-          <MeetingRoomCard meetingRoom={space} />
-        </div>
-      ))}
+    <div>
+      <div className="flex gap-12 overflow-x-auto">
+        {OTHER_SPACES_BY_THIS_HOST.map(space => (
+          <div className="w-[400px]" key={space.id}>
+            <MeetingRoomCard meetingRoom={space} />
+          </div>
+        ))}
+      </div>
     </div>
   );
 };

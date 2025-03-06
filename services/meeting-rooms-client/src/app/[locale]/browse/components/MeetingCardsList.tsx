@@ -16,7 +16,7 @@ export const MeetingCardsList = ({ meetingRoomsSearchResult }: IProps) => {
     <>
       <div
         id={'meeting-rooms-list'}
-        className="z-10 pt-[80px] tablet:pt-[112px] grid grid-cols-1 gap-y-12 tablet:grid-cols-2 tablet:gap-x-12 tablet:gap-y-20 desktop:grid-cols-3"
+        className="z-10 pt-[80px] tablet:pt-28 grid grid-cols-1 gap-y-12 tablet:grid-cols-2 tablet:gap-x-12 tablet:gap-y-20 desktop:grid-cols-3"
       >
         {meetingRoomsSearchResult.meetingRooms.map(meetingRoom => (
           <MeetingRoomCard meetingRoom={meetingRoom} key={meetingRoom.id} />

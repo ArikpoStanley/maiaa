@@ -33,7 +33,7 @@ export const BrowsePageSubHeader = ({ numberOfResults }: IProps) => {
 
   return (
     <div
-      className={`fixed h-[80px] tablet:h-[112px] bg-white ${isModalOpen ? 'z-10' : 'z-30'} `}
+      className={`fixed h-[80px] tablet:h-28 bg-white ${isModalOpen ? 'z-10' : 'z-30'} `}
       style={{ width: headerWidth }}
     >
       <div className="flex pt-4 tablet:pt-10 items-center justify-between">
