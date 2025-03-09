@@ -9,7 +9,7 @@ import { useScreenWidth } from '@/app/[locale]/(shared)/hooks/useScreenWidth';
 
 const SCROLL_WIDTH = 15;
 
-export const BrowsePageHeaders = () => {
+export const BrowsePageHeader = () => {
   const isMobile = useIsMobile();
   const { isSearchModalOpen } = useContext(SearchContext);
   const { authModalOpen } = useContext(AuthenticationContext);
@@ -20,7 +20,7 @@ export const BrowsePageHeaders = () => {
   const headerWidth = isMobile ? screenWidth : screenWidth - SCROLL_WIDTH;
 
   return (
-    <div className={`${isModalOpen ? 'z-10' : 'z-50'} fixed top-0 bg-white`} style={{ width: headerWidth }}>
+    <div className={`${isModalOpen ? 'z-10' : 'z-50'} sticky top-0 bg-white`}>
       <HeaderDark />
     </div>
   );

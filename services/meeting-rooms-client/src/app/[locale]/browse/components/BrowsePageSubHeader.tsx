@@ -6,7 +6,6 @@ import { FiltersContext } from '@/app/[locale]/(shared)/providers/FiltersProvide
 import React, { useContext, useEffect, useState } from 'react';
 import { SearchContext } from '@/app/[locale]/(shared)/providers/SearchProvider';
 import { AuthenticationContext, AuthModalType } from '@/app/[locale]/(shared)/providers/AuthenticationProvider';
-import { useScreenWidth } from '@/app/[locale]/(shared)/hooks/useScreenWidth';
 import { MapIcon } from '@/app/[locale]/(shared)/icons/MapIcon';
 import { FilterIcon } from '@/app/[locale]/(shared)/icons/FilterIcon';
 
@@ -20,21 +19,12 @@ export const BrowsePageSubHeader = ({ numberOfResults }: IProps) => {
 
   const { isSearchModalOpen } = useContext(SearchContext);
   const { authModalOpen } = useContext(AuthenticationContext);
-  const [headerWidth, setHeaderWidth] = useState(0);
 
   const isModalOpen = authModalOpen !== AuthModalType.NONE || isSearchModalOpen;
 
-  const screenWidth = useScreenWidth();
-
-  useEffect(() => {
-    const updatedHeaderWidth = document.getElementById('meeting-rooms-list')?.offsetWidth;
-    setHeaderWidth(updatedHeaderWidth || 0);
-  }, [screenWidth]);
-
   return (
     <div
-      className={`fixed h-[80px] tablet:h-28 bg-white ${isModalOpen ? 'z-10' : 'z-30'} `}
-      style={{ width: headerWidth }}
+      className={`fixed h-[80px] tablet:h-28 bg-white ${isModalOpen ? 'z-10' : 'z-30'} max-w-screen-wide w-full px-5 left-1/2 -translate-x-1/2`}
     >
       <div className="flex pt-4 tablet:pt-10 items-center justify-between">
         <p className="text-default text-label-lg">

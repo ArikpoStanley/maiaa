@@ -9,7 +9,8 @@ import {
   MOCK_FOOD_AND_BARS,
   MOCK_PLACES_OF_INTEREST,
   MOCK_TRANSPORTATION,
-  SUBTITLE
+  SUBTITLE,
+  WEEKLY_SCHEDULE
 } from '@/app/[locale]/browse/[id]/components/mocks/mocks';
 import { DesktopSection } from '@/app/[locale]/browse/[id]/components/DesktopSection';
 import { YourHost } from '@/app/[locale]/browse/[id]/components/YourHost';
@@ -28,11 +29,14 @@ import { MeetingRoomDetailsHeader } from '@/app/[locale]/browse/[id]/components/
 import { MeetingRoomDetailsSectionEnum } from '@/app/[locale]/browse/[id]/enums/meeting-room-details-section.enum';
 import { HeaderDark } from '@/app/[locale]/(shared)/components/DarkHeader';
 import { motion, AnimatePresence } from 'framer-motion';
+import { HeartIcon } from '@/app/[locale]/(shared)/icons/HeartIcon';
+import { IconButton } from '@/app/[locale]/(shared)/components/IconButton';
 
 export const MeetingRoomDetailsDesktop = () => {
   const { t } = useTranslation();
   const { setIsBookingModalOpen } = useContext(BookingContext);
   const [isGalleryOpen, setIsGalleryOpen] = useState<boolean>(false);
+  const [isMainImageHovered, setIsMainImageHovered] = useState<boolean>(false);
   const [isSendRequestButtonVisible, setIsSendRequestButtonVisible] = useState<boolean>(true);
 
   const [activeSection, setActiveSection] = useState<MeetingRoomDetailsSectionEnum>(
@@ -165,12 +169,33 @@ export const MeetingRoomDetailsDesktop = () => {
         </AnimatePresence>
       </div>
 
-      <img
-        onClick={() => setIsGalleryOpen(true)}
-        src="/images/background.webp"
-        alt="map"
-        className="w-full h-[720px]"
-      />
+      <div
+        className="relative"
+        onMouseEnter={() => setIsMainImageHovered(true)}
+        onMouseLeave={() => setIsMainImageHovered(false)}
+      >
+        <img src="/images/background.webp" alt="map" className="w-full h-[720px]" />
+        <IconButton
+          className={`absolute hover:!bg-nebula-950 bg-opacity-40 hover:!bg-opacity-60 active:bg-[rgba(46,46,61,0.6)] active:!bg-opacity-60 right-[203px] bottom-12 transition-all duration-300 ease-out backdrop-blur-[2.5px] ${
+            isMainImageHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+          }`}
+          icon={<HeartIcon />}
+          fill="white"
+          size="lg"
+          onClick={() => {}}
+          buttonType="primary"
+        />
+        <Button
+          className={`absolute hover:!bg-nebula-950 hover:!bg-opacity-60 active:bg-[rgba(46,46,61,0.6)] active:!bg-opacity-60 right-16 bottom-12 transition-all duration-300 ease-out backdrop-blur-[2.5px] ${
+            isMainImageHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+          }`}
+          size="lg"
+          onClick={() => setIsGalleryOpen(true)}
+          buttonType="tertiary"
+          label={t('browse:details.viewImages')}
+        />
+      </div>
+
       <section id={MeetingRoomDetailsSectionEnum.Pricing} ref={pricingSectionRef}>
         <div className="pt-12 px-16 max-w-screen-desktop mx-auto">
           <div className="flex justify-between">
@@ -348,7 +373,7 @@ export const MeetingRoomDetailsDesktop = () => {
           <div className="relative">
             <img src="/images/mocks/map-desktop.png" alt="map" className="h-[680px] w-full" />
             <div className="absolute right-8 top-8 p-6 bg-white w-[317px]">
-              <Availability />
+              <Availability weeklySchedule={WEEKLY_SCHEDULE} />
             </div>
           </div>
 

@@ -11,7 +11,8 @@ import {
   MOCK_FOOD_AND_BARS,
   MOCK_PLACES_OF_INTEREST,
   MOCK_TRANSPORTATION,
-  SUBTITLE
+  SUBTITLE,
+  WEEKLY_SCHEDULE
 } from '@/app/[locale]/browse/[id]/components/mocks/mocks';
 import { YourHost } from '@/app/[locale]/browse/[id]/components/YourHost';
 import { Experiences } from '@/app/[locale]/browse/[id]/components/Experiences';
@@ -22,16 +23,46 @@ import { CancellationPolicy } from '@/app/[locale]/browse/[id]/components/Cancel
 import { CancellationPoliciesEnum } from '@/app/[locale]/browse/enums/cancellation-policies.enum';
 import { OtherSpaces } from '@/app/[locale]/browse/[id]/components/OtherSpaces';
 import { Button } from '@/app/[locale]/(shared)/components/Button';
+import { HeartIcon } from '@/app/[locale]/(shared)/icons/HeartIcon';
+import { IconButton } from '@/app/[locale]/(shared)/components/IconButton';
+import { useState } from 'react';
 
 export const MeetingRoomDetailsMobile = () => {
   const { t } = useTranslation();
+  const [isMainImageHovered, setIsMainImageHovered] = useState<boolean>(false);
+  const [isGalleryOpen, setIsGalleryOpen] = useState<boolean>(false);
 
   return (
     <div>
       <div className="sticky top-0 z-50">
         <HeaderDark />
       </div>
-      <img src="/images/background.webp" alt="map" className="w-full h-[268px]" />
+      <div
+        className="relative"
+        onMouseEnter={() => setIsMainImageHovered(true)}
+        onMouseLeave={() => setIsMainImageHovered(false)}
+      >
+        <img src="/images/background.webp" alt="map" className="w-full h-[268px]" />
+        <IconButton
+          className={`absolute hover:!bg-nebula-950 bg-opacity-40 hover:!bg-opacity-60 active:bg-[rgba(46,46,61,0.6)] active:!bg-opacity-60 right-[159px] bottom-4 transition-all duration-300 ease-out backdrop-blur-[2.5px] ${
+            isMainImageHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+          }`}
+          icon={<HeartIcon />}
+          fill="white"
+          size="lg"
+          onClick={() => {}}
+          buttonType="primary"
+        />
+        <Button
+          className={`absolute hover:!bg-nebula-950 hover:!bg-opacity-60 active:bg-[rgba(46,46,61,0.6)] active:!bg-opacity-60 right-5 bottom-4 transition-all duration-300 ease-out backdrop-blur-[2.5px] ${
+            isMainImageHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+          }`}
+          size="lg"
+          onClick={() => setIsGalleryOpen(true)}
+          buttonType="tertiary"
+          label={t('browse:details.viewImages')}
+        />
+      </div>
       <div className="px-5 pt-5">
         <p className="text-[24px] leading-[28px] text-strong">Nice meeting room in Vesterbro</p>
         <p className="text-body-sm text-default mt-2">Vesterbro, Copenhagen</p>
@@ -141,7 +172,7 @@ export const MeetingRoomDetailsMobile = () => {
         <div className="my-12">
           <Separator type="horizontal" />
         </div>
-        <Availability />
+        <Availability weeklySchedule={WEEKLY_SCHEDULE} />
         <div className="my-12">
           <Separator type="horizontal" />
         </div>

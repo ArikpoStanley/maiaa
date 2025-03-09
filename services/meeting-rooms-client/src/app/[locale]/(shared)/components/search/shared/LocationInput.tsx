@@ -1,6 +1,6 @@
 'use client';
 
-import { ReactElement, useContext } from 'react';
+import { ReactElement, useContext, useEffect, useState } from 'react';
 import { SearchContext } from '@/app/[locale]/(shared)/providers/SearchProvider';
 import { SearchColumnsEnum } from '@/app/[locale]/(shared)/enums/search-columns.enum';
 import { useTranslation } from 'react-i18next';
@@ -15,6 +15,7 @@ interface IProps {
 export const LocationInput = ({ cities = [], neighbourhoods = [] }: IProps) => {
   const { setLocation, setActiveColumn, setSearchLocationInput, location, searchLocationInput } =
     useContext(SearchContext);
+  const [activeIndex, setActiveIndex] = useState(-1);
   const { t } = useTranslation();
 
   const headlineStyles = 'py-2 px-4 text-placeholder font-semibold text-label-sm';
@@ -31,11 +32,47 @@ export const LocationInput = ({ cities = [], neighbourhoods = [] }: IProps) => {
     return matchHighlihter(matcher, text);
   };
 
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const totalLength = cities.length + neighbourhoods.length;
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        setActiveIndex(prev => {
+          if (prev === totalLength - 1) {
+            return -1;
+          }
+          return prev + 1;
+        });
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        setActiveIndex(prev => {
+          if (prev === -1) {
+            return totalLength - 1;
+          }
+          return prev - 1;
+        });
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        const location =
+          activeIndex < cities.length ? cities[activeIndex] : neighbourhoods[activeIndex - cities.length];
+
+        if (location) {
+          onChooseLocation(location);
+        }
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [activeIndex, cities, neighbourhoods]);
+
   const renderCities = (): ReactElement => {
     return (
       <>
-        {cities.map(city => (
-          <div key={city.city} className="hover:bg-slate-100">
+        {cities.map((city, index) => (
+          <div key={city.city} className={`hover:bg-slate-100 ${activeIndex === index ? 'bg-slate-100' : ''}`}>
             <p className={resultsStyles} onClick={() => onChooseLocation({ city: city.city, country: city.country })}>
               {highlightMatches(city.city)}
             </p>
@@ -48,8 +85,11 @@ export const LocationInput = ({ cities = [], neighbourhoods = [] }: IProps) => {
   const renderNeighbourhoods = (): ReactElement => {
     return (
       <>
-        {neighbourhoods.map(neighborhood => (
-          <div key={neighborhood.neighborhood} className="hover:bg-slate-100">
+        {neighbourhoods.map((neighborhood, index) => (
+          <div
+            key={neighborhood.neighborhood}
+            className={`hover:bg-slate-100 ${activeIndex === index + cities.length ? 'bg-slate-100' : ''}`}
+          >
             <p
               className={resultsStyles}
               onClick={() =>

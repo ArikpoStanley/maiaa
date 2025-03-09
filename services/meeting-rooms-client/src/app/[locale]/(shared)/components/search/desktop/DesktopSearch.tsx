@@ -91,7 +91,6 @@ export const DesktopSearch = () => {
             className={`${isBrowsePage ? 'w-8 h-8' : ''}`}
             onClick={onSearch}
             size="regular"
-            disabled={!location?.city || !location.country}
             fill="white"
             icon={<SearchIcon />}
           />

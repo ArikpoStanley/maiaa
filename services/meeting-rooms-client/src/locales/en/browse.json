@@ -171,6 +171,7 @@
     "strict": "Strict",
     "otherSpacesByThisHost": "Other spaces by this host",
     "recommendedSpaces": "Recommended spaces",
-    "sendRequest": "Send request"
+    "sendRequest": "Send request",
+    "viewImages": "View images"
   }
 }

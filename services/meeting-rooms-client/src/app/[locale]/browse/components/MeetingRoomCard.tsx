@@ -7,7 +7,7 @@ import { HeartIcon } from '@/app/[locale]/(shared)/icons/HeartIcon';
 import { VenuePricingEnum } from '@/app/[locale]/browse/enums/venue-pricing.enum';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
-import { MeetingRoomGallery } from '@/app/[locale]/browse/components/MeetingRoomGallery';
+import { MeetingRoomCardCarousel } from '@/app/[locale]/browse/components/MeetingRoomCardCarousel';
 
 interface Props {
   meetingRoom: MeetingRoomType;
@@ -18,7 +18,7 @@ export const MeetingRoomCard = ({ meetingRoom }: Props) => {
 
   return (
     <div key={meetingRoom.id}>
-      <MeetingRoomGallery
+      <MeetingRoomCardCarousel
         meetingRoomId={meetingRoom.id}
         images={meetingRoom.gallery.images.map(image => image.image)}
       />

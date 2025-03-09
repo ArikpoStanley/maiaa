@@ -12,7 +12,7 @@ interface IProps {
   meetingRoomId: string;
 }
 
-export const MeetingRoomGallery = ({ meetingRoomId, images }: IProps) => {
+export const MeetingRoomCardCarousel = ({ meetingRoomId, images }: IProps) => {
   const [isHovered, setIsHovered] = useState(false);
   const { t } = useTranslation();
   const sliderRef = useRef<Slider>(null);

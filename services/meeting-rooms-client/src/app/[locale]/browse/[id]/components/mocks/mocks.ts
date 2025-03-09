@@ -3,6 +3,16 @@ import { PointOfInterest } from '@/app/[locale]/browse/types/point-of-interest';
 import { AddOnType } from '@/app/[locale]/browse/types/add-on.type';
 import { ExperienceType } from '@/app/[locale]/browse/types/experience.type';
 
+export const WEEKLY_SCHEDULE = [
+  { day: 'monday', hours: { open: '6:30 AM', close: '10:30 PM' } },
+  { day: 'tuesday', hours: { open: '6:30 AM', close: '10:30 PM' } },
+  { day: 'wednesday', hours: { open: '6:30 AM', close: '10:30 PM' } },
+  { day: 'thursday', hours: { open: '6:30 AM', close: '10:30 PM' } },
+  { day: 'friday', hours: { open: '6:30 AM', close: '10:30 PM' } },
+  { day: 'saturday', hours: { open: '10:00 AM', close: '11:00 PM' } },
+  { day: 'sunday', hours: { open: '10:00 AM', close: '9:00 PM' } }
+];
+
 export const OTHER_SPACES_BY_THIS_HOST: MeetingRoomType[] = [
   {
     id: '1',
@@ -131,7 +141,7 @@ export const OTHER_SPACES_BY_THIS_HOST: MeetingRoomType[] = [
     id: '4',
     title: 'Nice meeting room in Vesterbro',
     description:
-        'This modern but classic space is one of the rare jewels in Vesterbro with stylish furniture and good ambient sound.',
+      'This modern but classic space is one of the rare jewels in Vesterbro with stylish furniture and good ambient sound.',
     primaryLocation: {
       city: 'Copenhagen',
       neighborhood: 'Vesterbro'

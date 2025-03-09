@@ -2,7 +2,7 @@ import { MeetingCardsList } from '@/app/[locale]/browse/components/MeetingCardsL
 import { FiltersModal } from '@/app/[locale]/browse/components/FiltersModal';
 import { SearchParams } from '@/app/[locale]/browse/types/search-params';
 import { searchMeetingRooms } from '@/data/apis/search-meeting-rooms';
-import { BrowsePageHeaders } from '@/app/[locale]/browse/components/BrowsePageHeaders';
+import { BrowsePageHeader } from '@/app/[locale]/browse/components/BrowsePageHeader';
 import { BrowsePageSubHeader } from '@/app/[locale]/browse/components/BrowsePageSubHeader';
 import { NoResults } from '@/app/[locale]/browse/components/NoResults';
 
@@ -31,8 +31,8 @@ async function BrowsePage(props: IProps) {
 
   return (
     <>
-      <BrowsePageHeaders />
-      <div className={'max-w-screen-wide mx-auto px-5 pt-20'}>
+      <BrowsePageHeader />
+      <div className={'max-w-screen-wide mx-auto px-5'}>
         <BrowsePageSubHeader numberOfResults={10} />
         {data.meetingRooms.length > 1 ? <MeetingCardsList meetingRoomsSearchResult={data} /> : <NoResults />}
         <FiltersModal />
