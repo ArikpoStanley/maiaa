@@ -99,16 +99,25 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           envs: AWS_ACCOUNT_ID,AWS_REGION,ECR_REPO_NAME,COMMIT_SHA # Pass COMMIT_SHA for tagging
           script: |
-            set -e # Exit immediately if a command exits with a non-zero status
+            set -e  # Exit immediately on error
             echo "Starting deployment process..."
+
             echo "Logging into AWS ECR..."
             aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com
+            
             echo "Changing directory to deployment path..."
             cd /home/ec2-user/maiaa-staging/frontend
-            echo "Pulling latest Docker image with commit SHA tag..."
-            docker-compose pull $ECR_REPO_NAME:${{ env.COMMIT_SHA }} # Use commit SHA tag
-            echo "Restarting Docker Compose services..."
+
+            echo "Exporting COMMIT_SHA as IMAGE_TAG..."
+            export IMAGE_TAG=${COMMIT_SHA}
+            echo "IMAGE_TAG is now set to '${IMAGE_TAG}'."
+
+            echo "Pulling the Docker image with IMAGE_TAG=${IMAGE_TAG}..."
+            docker-compose pull
+
+            echo "Updating the Docker Compose services..."
             docker-compose up -d
+
             echo "Deployment completed successfully!"
 
 # The following section is commented out for future use
