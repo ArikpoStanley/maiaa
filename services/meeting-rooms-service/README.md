@@ -1,6 +1,6 @@
 # Meeting Rooms Microservice
 
-Meeting rooms microservice Testing...
+Meeting rooms microservice
 
 ## Getting Started
 
