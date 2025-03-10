@@ -7,8 +7,15 @@ on:
     paths:
       - "services/communication-service/**"
 
+
+env:
+  AWS_REGION: eu-central-1
+  AWS_ACCOUNT_ID: 533266977464
+  ECR_REPO_NAME: lightsail-communication-service
+  COMMIT_SHA: ${{ github.sha }}
+
 jobs:
-  build-deploy:
+  install-build-test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository (with all folders)
@@ -27,19 +34,109 @@ jobs:
         working-directory: services/communication-service
         run: npm run build
 
+
+  build-and-push:
+    runs-on: ubuntu-latest
+    needs: install-build-test
+    steps:
+      - uses: actions/checkout@v4
+
       - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@v3
+        uses: aws-actions/configure-aws-credentials@v4
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: eu-central-1
+          aws-region: ${{ env.AWS_REGION }}
 
-      - name: Install Copilot
-        run: |
-          curl -Lo copilot-cli "https://github.com/aws/copilot-cli/releases/latest/download/copilot-linux"
-          chmod +x copilot-cli
-          sudo mv copilot-cli /usr/local/bin/copilot
+      - name: Login to Amazon ECR
+        uses: aws-actions/amazon-ecr-login@v2
 
-      - name: Deploy to Staging with Copilot
+      - name: Build, tag, and push Docker image
+        working-directory: ./services/comunication-service
         run: |
-          copilot deploy --name communication-service --env staging
+          docker build -t $ECR_REPO_NAME .
+          docker tag $ECR_REPO_NAME:latest $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/$ECR_REPO_NAME:latest
+          docker tag $ECR_REPO_NAME:latest $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/$ECR_REPO_NAME:${{ env.COMMIT_SHA }} # Tag with commit SHA
+          docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/$ECR_REPO_NAME:latest
+          docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/$ECR_REPO_NAME:${{ env.COMMIT_SHA }}
+
+  deploy-to-ec2:
+    runs-on: ubuntu-latest
+    needs: build-and-push
+    steps:
+      - name: SSH Deploy to EC2
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ec2-user
+          key: ${{ secrets.EC2_SSH_KEY }}
+          envs: AWS_ACCOUNT_ID,AWS_REGION,ECR_REPO_NAME,COMMIT_SHA # Pass COMMIT_SHA for tagging
+          script: |
+            set -e  # Exit immediately on error
+            echo "Starting deployment process..."
+
+            echo "Logging into AWS ECR..."
+            aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com
+            
+            echo "Changing directory to deployment path..."
+            cd /home/ec2-user/maiaa-staging/comunication-service
+
+            echo "Exporting COMMIT_SHA as IMAGE_TAG..."
+            export IMAGE_TAG=${COMMIT_SHA}
+            echo "IMAGE_TAG is now set to '${IMAGE_TAG}'."
+
+            echo "Pulling the Docker image with IMAGE_TAG=${IMAGE_TAG}..."
+            docker-compose pull
+
+            echo "Updating the Docker Compose services..."
+            docker-compose up -d
+
+            echo "Deployment completed successfully!"
+
+
+
+# name: Deploy Communication Service
+
+# on:
+#   push:
+#     branches:
+#       - staging
+#     paths:
+#       - "services/communication-service/**"
+
+# jobs:
+#   build-deploy:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: Checkout Repository (with all folders)
+#         uses: actions/checkout@v4
+
+#       - name: Set up Node.js
+#         uses: actions/setup-node@v4
+#         with:
+#           node-version: "18"
+
+#       - name: Install Dependencies
+#         working-directory: services/communication-service
+#         run: npm ci
+
+#       - name: Build the Application
+#         working-directory: services/communication-service
+#         run: npm run build
+
+#       - name: Configure AWS Credentials
+#         uses: aws-actions/configure-aws-credentials@v3
+#         with:
+#           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+#           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+#           aws-region: eu-central-1
+
+#       - name: Install Copilot
+#         run: |
+#           curl -Lo copilot-cli "https://github.com/aws/copilot-cli/releases/latest/download/copilot-linux"
+#           chmod +x copilot-cli
+#           sudo mv copilot-cli /usr/local/bin/copilot
+
+#       - name: Deploy to Staging with Copilot
+#         run: |
+#           copilot deploy --name communication-service --env staging
