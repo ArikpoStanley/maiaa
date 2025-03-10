@@ -100,6 +100,7 @@ export class MeetingRoomsSearchService {
         priceRange,
         searchInput.filter?.pricing,
       ),
+      totalCount: totalCount,
       pagination: {
         pageNumber: pagination.pageNumber,
         pageSize: pagination.pageSize,
