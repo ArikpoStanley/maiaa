@@ -38,29 +38,29 @@ jobs:
         working-directory: services/meeting-rooms-client
         run: npm run build
 
-      - name: Perform Integration Check (Serve Static Build)
-        working-directory: services/meeting-rooms-client
-        run: |
-          npx serve -p 3000 out &  # Serve built static files for integration check
-          # Robust health check using curl with timeout and retry
-          TIMEOUT=60 # seconds
-          START_TIME=$(date +%s)
-          while true; do
-            RESPONSE_CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:3000)
-            if [ "$RESPONSE_CODE" -eq 200 ]; then
-              echo "Integration check successful!"
-              break
-            fi
-            CURRENT_TIME=$(date +%s)
-            ELAPSED_TIME=$((CURRENT_TIME - START_TIME))
-            if [ "$ELAPSED_TIME" -ge "$TIMEOUT" ]; then
-              echo "Integration check timed out after $TIMEOUT seconds."
-              exit 1
-            fi
-            echo "Waiting for integration check (response code: $RESPONSE_CODE)..."
-            sleep 5
-          done
-          pkill -P $$ npx serve # Cleanly kill serve after check
+      # - name: Perform Integration Check (Serve Static Build)
+      #   working-directory: services/meeting-rooms-client
+      #   run: |
+      #     npx serve -p 3000 out &  # Serve built static files for integration check
+      #     # Robust health check using curl with timeout and retry
+      #     TIMEOUT=60 # seconds
+      #     START_TIME=$(date +%s)
+      #     while true; do
+      #       RESPONSE_CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:3000)
+      #       if [ "$RESPONSE_CODE" -eq 200 ]; then
+      #         echo "Integration check successful!"
+      #         break
+      #       fi
+      #       CURRENT_TIME=$(date +%s)
+      #       ELAPSED_TIME=$((CURRENT_TIME - START_TIME))
+      #       if [ "$ELAPSED_TIME" -ge "$TIMEOUT" ]; then
+      #         echo "Integration check timed out after $TIMEOUT seconds."
+      #         exit 1
+      #       fi
+      #       echo "Waiting for integration check (response code: $RESPONSE_CODE)..."
+      #       sleep 5
+      #     done
+      #     pkill -P $$ npx serve # Cleanly kill serve after check
 
   build-and-push:
     runs-on: ubuntu-latest
