@@ -127,6 +127,9 @@ jobs:
             echo "Updating the Docker Compose services..."
             docker-compose up -d
 
+            echo "Running migrations explicitly via Docker..."
+            docker-compose exec -T meeting-rooms-service npm run typeorm migration:run
+
             echo "Deployment completed successfully!"
 
 # name: Deploy Meeting Rooms Service
