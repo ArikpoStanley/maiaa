@@ -15,11 +15,11 @@ RUN npm ci
 # Copy source code
 COPY ./src ./src
 
-# Expose the port (matching the NestJS listen port)
-EXPOSE 3000
+# Expose the new port (matching the NestJS listen port)
+EXPOSE 4002
 
 # Build the Nest application
 RUN npm run build
 
-# Start the application in production mode
-CMD ["npm", "run", "start:prod"]
+# Start the application in production mode with dynamic PORT
+CMD ["sh", "-c", "PORT=${PORT:-4002} npm run start:prod"]
