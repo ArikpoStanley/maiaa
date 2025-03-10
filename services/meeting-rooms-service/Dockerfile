@@ -26,4 +26,4 @@ EXPOSE 3001
 RUN npm run build
 
 # Command to run your application
-CMD [ "npm", "run", "start:prod" ]
+CMD [ "npm", "run", "start:staging" ]
