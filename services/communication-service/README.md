@@ -1,4 +1,4 @@
-# communication-service Testing CI
+# communication-service
 
 It is a service that handles:
     - `chat feature` (instant messaging feature)
