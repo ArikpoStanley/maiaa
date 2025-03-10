@@ -77,7 +77,7 @@ jobs:
             aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com
 
             echo "Changing directory to deployment path..."
-            cd /home/ec2-user/maiaa-staging/comunication-service
+            cd /home/ec2-user/maiaa-staging/communication-service
 
             echo "Exporting COMMIT_SHA as IMAGE_TAG..."
             export IMAGE_TAG=${COMMIT_SHA}
