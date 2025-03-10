@@ -104,7 +104,7 @@ jobs:
             echo "Logging into AWS ECR..."
             aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com
             echo "Changing directory to deployment path..."
-            cd /home/ec2-user/staging/frontend
+            cd /home/ec2-user/maiaa-staging/frontend
             echo "Pulling latest Docker image with commit SHA tag..."
             docker-compose pull $ECR_REPO_NAME:${{ env.COMMIT_SHA }} # Use commit SHA tag
             echo "Restarting Docker Compose services..."
