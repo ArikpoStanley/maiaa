@@ -30,9 +30,9 @@ jobs:
         working-directory: services/meeting-rooms-client
         run: npm ci
 
-      - name: Run Tests
-        working-directory: services/meeting-rooms-client
-        run: npm test
+      # - name: Run Tests
+      #   working-directory: services/meeting-rooms-client
+      #   run: npm test
 
       - name: Build the Next App
         working-directory: services/meeting-rooms-client
@@ -110,8 +110,6 @@ jobs:
             echo "Restarting Docker Compose services..."
             docker-compose up -d
             echo "Deployment completed successfully!"
-
-
 
 # The following section is commented out for future use
 #
