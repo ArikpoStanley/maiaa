@@ -1,4 +1,4 @@
-# Identity management service for Maiaa project Testing CI...
+# Identity management service for Maiaa project
 
 ```sh
 controllers:
