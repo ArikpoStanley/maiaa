@@ -409,6 +409,11 @@ export class TypeORMMeetingRoomsSearchRepository
     const [searchSubQuery, searchParameters] =
       searchSubQueryBuilder.getQueryAndParameters();
 
+
+    const pageSize = Number.isNaN(searchInput.pagination?.pageSize) ? 10 : searchInput.pagination!.pageSize
+    const pageNumber = Number.isNaN(searchInput.pagination?.pageNumber) ? 0 : searchInput.pagination!.pageNumber
+    const offsetValue = pageSize * pageNumber
+
     const rootQuery = `
       SELECT 
         subquery.*,
@@ -426,8 +431,8 @@ export class TypeORMMeetingRoomsSearchRepository
           FROM 
               json_array_elements(subquery."pricing_plans"::json) AS pricingPlan
         ) AS minPricingPlans ON true
-      LIMIT ${Number.isNaN(searchInput.pagination?.pageSize) ? 10 : searchInput.pagination!.pageSize}
-      OFFSET ${Number.isNaN(searchInput.pagination?.pageNumber) ? 0 : searchInput.pagination!.pageNumber}
+      LIMIT ${pageSize}
+      OFFSET ${offsetValue}
     `;
 
     let totalCount = 0;
