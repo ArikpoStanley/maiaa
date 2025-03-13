@@ -2,6 +2,7 @@ import { MeetingRoomType } from '@/data/schemas/meeting-room';
 import { PointOfInterest } from '@/app/[locale]/browse/types/point-of-interest';
 import { AddOnType } from '@/app/[locale]/browse/types/add-on.type';
 import { ExperienceType } from '@/app/[locale]/browse/types/experience.type';
+import { GalleryImage } from '../../types/gallery.type';
 
 export const WEEKLY_SCHEDULE = [
   { day: 'monday', hours: { open: '6:30 AM', close: '10:30 PM' } },
@@ -11,6 +12,24 @@ export const WEEKLY_SCHEDULE = [
   { day: 'friday', hours: { open: '6:30 AM', close: '10:30 PM' } },
   { day: 'saturday', hours: { open: '10:00 AM', close: '11:00 PM' } },
   { day: 'sunday', hours: { open: '10:00 AM', close: '9:00 PM' } }
+];
+
+export const GALLERY_IMAGES: GalleryImage[] = [
+  {
+    src: 'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/gallery/1.webp'
+  },
+  {
+    src: 'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/gallery/2.webp'
+  },
+  {
+    src: 'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/gallery/3.webp'
+  },
+  {
+    src: 'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/gallery/4.webp'
+  },
+  {
+    src: 'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/gallery/5.webp'
+  }
 ];
 
 export const OTHER_SPACES_BY_THIS_HOST: MeetingRoomType[] = [
@@ -32,15 +51,15 @@ export const OTHER_SPACES_BY_THIS_HOST: MeetingRoomType[] = [
     gallery: {
       images: [
         {
-          image: '/images/meeting-rooms/meeting-room-1.webp',
+          image: 'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-1.webp',
           category: 'primary'
         },
         {
-          image: '/images/meeting-rooms/meeting-room-2.webp',
+          image: 'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-2.webp',
           category: 'secondary'
         },
         {
-          image: '/images/meeting-rooms/meeting-room-3.webp',
+          image: 'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-3.webp',
           category: 'tertiary'
         }
       ]
@@ -73,15 +92,15 @@ export const OTHER_SPACES_BY_THIS_HOST: MeetingRoomType[] = [
     gallery: {
       images: [
         {
-          image: '/images/meeting-rooms/meeting-room-1.webp',
+          image: 'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-1.webp',
           category: 'primary'
         },
         {
-          image: '/images/meeting-rooms/meeting-room-2.webp',
+          image: 'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-2.webp',
           category: 'secondary'
         },
         {
-          image: '/images/meeting-rooms/meeting-room-3.webp',
+          image: 'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-3.webp',
           category: 'tertiary'
         }
       ]
@@ -114,15 +133,15 @@ export const OTHER_SPACES_BY_THIS_HOST: MeetingRoomType[] = [
     gallery: {
       images: [
         {
-          image: '/images/meeting-rooms/meeting-room-1.webp',
+          image: 'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-1.webp',
           category: 'primary'
         },
         {
-          image: '/images/meeting-rooms/meeting-room-2.webp',
+          image: 'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-2.webp',
           category: 'secondary'
         },
         {
-          image: '/images/meeting-rooms/meeting-room-3.webp',
+          image: 'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-3.webp',
           category: 'tertiary'
         }
       ]
@@ -155,15 +174,15 @@ export const OTHER_SPACES_BY_THIS_HOST: MeetingRoomType[] = [
     gallery: {
       images: [
         {
-          image: '/images/meeting-rooms/meeting-room-1.webp',
+          image: 'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-1.webp',
           category: 'primary'
         },
         {
-          image: '/images/meeting-rooms/meeting-room-2.webp',
+          image: 'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-2.webp',
           category: 'secondary'
         },
         {
-          image: '/images/meeting-rooms/meeting-room-3.webp',
+          image: 'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-3.webp',
           category: 'tertiary'
         }
       ]

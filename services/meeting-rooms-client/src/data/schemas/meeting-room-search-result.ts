@@ -11,7 +11,8 @@ export const MeetingRoomSearchResultSchema = z.object({
   priceRange: z.object({
     min: z.number(),
     max: z.number()
-  })
+  }),
+  totalCount: z.number()
 });
 
 export type MeetingRoomSearchResult = z.infer<typeof MeetingRoomSearchResultSchema>;

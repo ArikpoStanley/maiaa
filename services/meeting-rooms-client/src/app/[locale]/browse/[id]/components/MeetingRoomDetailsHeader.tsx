@@ -16,7 +16,7 @@ export const MeetingRoomDetailsHeader = ({ title, activeSection, onChangeSection
   const { setIsBookingModalOpen } = useContext(BookingContext);
 
   return (
-    <header className="px-10 py-4 flex justify-between text-strong bg-white items-center">
+    <header className="px-10 py-5 flex justify-between text-strong bg-white items-center">
       <p className="text-display-xs font-medium mr-5">{title}</p>
 
       <div className="flex gap-2">

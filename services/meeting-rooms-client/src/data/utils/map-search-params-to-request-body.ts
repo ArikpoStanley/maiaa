@@ -31,7 +31,7 @@ export const mapSearchParamsToRequestBody = (searchParams: SearchParams): Meetin
     },
     pagination: {
       pageNumber: searchParams.pageNumber ?? 1,
-      pageSize: 10
+      pageSize: 9
     }
   };
   return omitBy(request, isNil);

@@ -35,16 +35,13 @@ export const MeetingCardsList = ({ meetingRoomsSearchResult }: IProps) => {
 
   return (
     <>
-      <div
-        id={'meeting-rooms-list'}
-        className="z-10 pt-[80px] tablet:pt-28 grid grid-cols-1 gap-y-12 tablet:grid-cols-2 tablet:gap-x-12 tablet:gap-y-20 desktop:grid-cols-3"
-      >
+      <div className="z-10 py-[80px] tablet:pt-28 grid grid-cols-1 gap-y-12 tablet:grid-cols-2 tablet:gap-x-12 tablet:gap-y-20 desktop:grid-cols-3">
         {meetingRooms.map(meetingRoom => (
           <MeetingRoomCard meetingRoom={meetingRoom} key={meetingRoom.id} />
         ))}
       </div>
       {pagination.hasNext && (
-        <div className="flex justify-center mt-20 mb-10">
+        <div className="flex justify-center mb-28">
           <Button onClick={onLoadMore} label={t('browse:loadMore')} buttonType="secondary" />
         </div>
       )}

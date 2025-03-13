@@ -15,12 +15,12 @@ interface IProps {
 
 export const BrowsePageSubHeader = ({ numberOfResults }: IProps) => {
   const { t } = useTranslation();
-  const { setIsFiltersModalOpen } = useContext(FiltersContext);
+  const { setIsFiltersModalOpen, isFiltersModalOpen } = useContext(FiltersContext);
 
   const { isSearchModalOpen } = useContext(SearchContext);
   const { authModalOpen } = useContext(AuthenticationContext);
 
-  const isModalOpen = authModalOpen !== AuthModalType.NONE || isSearchModalOpen;
+  const isModalOpen = authModalOpen !== AuthModalType.NONE || isSearchModalOpen || isFiltersModalOpen;
 
   return (
     <div

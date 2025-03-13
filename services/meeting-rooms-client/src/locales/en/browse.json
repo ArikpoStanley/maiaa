@@ -18,29 +18,29 @@
     "titleSingular": "Cancellation policy",
     "flexible": {
       "title": "Flexible",
-      "description1": "A booking can be canceled without charge until 48 hours before the start date and time.",
-      "description2": "Cancellation and/or reduction of catering and other add-ons are also free of charge until 48 hours before the start date and time.",
-      "description3": "If the booking is canceled less than 48 hours before the start date and time, the full amount must be paid including catering and other add-ons."
+      "description1": "You can cancel your booking free of charge up to 48 hours before the start date and time, and the full amount will be refunded.",
+      "description2": "Canceling or reducing experiences, catering, and other add-ons is also free of charge up to 48 hours before the start date and time, with a refund for the canceled or reduced services.",
+      "description3": "If you cancel less than 48 hours before the start date and time, the full amount is non-refundable, including any experiences, catering, and add-ons."
     },
     "moderate": {
       "title": "Moderate",
-      "description1": "A booking can be canceled without charge until 7 days before the start date and time.",
-      "description2": "Cancellation and/or reduction of catering and other add-ons are also free of charge until 7 days before the start date and time.",
-      "description3": "If the booking is canceled less than 7 days before the start date and time, the full amount must be paid including catering and other add-ons."
+      "description1": "You can cancel your booking free of charge up to 7 days before the start date and time, and the full amount will be refunded.",
+      "description2": "Canceling or reducing experiences, catering, and other add-ons is also free of charge up to 7 days before the start date and time, with a refund for the canceled or reduced services.",
+      "description3": "If you cancel less than 7 days before the start date and time, the full amount is non-refundable, including any experiences, catering, and add-ons."
     },
     "firm": {
       "title": "Firm",
-      "description1": "A booking can be canceled without charge until 14 days before the start date and time.",
-      "description2": "Cancellation and/or reduction of catering and other add-ons are also free of charge until 14 days before the start date and time.",
-      "description3": "Meals and other add-ons can be reduced without charge by up to 50% until 7 days before start date and time.",
-      "description4": "If the booking is canceled less than 14 days before the start date and time, the full amount must be paid including catering and other add-ons."
+      "description1": "You can cancel your booking free of charge up to 14 days before the start date and time, and the full amount will be refunded.",
+      "description2": "Canceling or reducing experiences, catering, and other add-ons is also free of charge up to 14 days before the start date and time, with a refund for the canceled or reduced services.",
+      "description3": "Experiences, meals, and other add-ons can be reduced by up to 50% free of charge until 7 days before the start date and time.",
+      "description4": "If you cancel less than 14 days before the start date and time, the full amount is non-refundable, including experiences, catering, and add-ons."
     },
     "strict": {
       "title": "Strict",
-      "description1": "A booking can be canceled without charge until 30 days before the start date and time.",
-      "description2": "Cancellation and/or reduction of catering and other add-ons are also free of charge until 30 days before the start date and time.",
-      "description3": "Meals and other add-ons can be reduced without charge by up to 50% until 14 days before start date and time.",
-      "description4": "If the booking is canceled less than 30 days before the start date and time, the full amount must be paid including catering and other add-ons."
+      "description1": "You can cancel your booking free of charge up to 30 days before the start date and time, and the full amount will be refunded.",
+      "description2": "Canceling or reducing experiences, catering, and other add-ons is also free of charge up to 30 days before the start date and time, with a refund for the canceled or reduced services.",
+      "description3": "Experiences, meals, and other add-ons can be reduced by up to 50% free of charge until 14 days before the start date and time.",
+      "description4": "If you cancel less than 30 days before the start date and time, the full amount is non-refundable, including experiences, catering, and add-ons."
     }
   },
   "filters": {

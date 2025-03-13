@@ -18,7 +18,7 @@ async function BrowsePage(props: IProps) {
     <>
       <BrowsePageHeader />
       <div className={'max-w-screen-wide mx-auto px-5'}>
-        <BrowsePageSubHeader numberOfResults={10} />
+        <BrowsePageSubHeader numberOfResults={data.totalCount} />
         {data.meetingRooms.length > 1 ? <MeetingCardsList meetingRoomsSearchResult={data} /> : <NoResults />}
         <FiltersModal />
       </div>

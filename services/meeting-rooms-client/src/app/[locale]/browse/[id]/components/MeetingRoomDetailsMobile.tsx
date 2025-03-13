@@ -12,7 +12,8 @@ import {
   MOCK_PLACES_OF_INTEREST,
   MOCK_TRANSPORTATION,
   SUBTITLE,
-  WEEKLY_SCHEDULE
+  WEEKLY_SCHEDULE,
+  GALLERY_IMAGES
 } from '@/app/[locale]/browse/[id]/components/mocks/mocks';
 import { YourHost } from '@/app/[locale]/browse/[id]/components/YourHost';
 import { Experiences } from '@/app/[locale]/browse/[id]/components/Experiences';
@@ -26,6 +27,7 @@ import { Button } from '@/app/[locale]/(shared)/components/Button';
 import { HeartIcon } from '@/app/[locale]/(shared)/icons/HeartIcon';
 import { IconButton } from '@/app/[locale]/(shared)/components/IconButton';
 import { useState } from 'react';
+import { Gallery } from './gallery/Gallery';
 
 export const MeetingRoomDetailsMobile = () => {
   const { t } = useTranslation();
@@ -42,6 +44,7 @@ export const MeetingRoomDetailsMobile = () => {
         onMouseEnter={() => setIsMainImageHovered(true)}
         onMouseLeave={() => setIsMainImageHovered(false)}
       >
+        <Gallery isOpen={isGalleryOpen} close={() => setIsGalleryOpen(false)} images={GALLERY_IMAGES} />
         <img src="/images/background.webp" alt="map" className="w-full h-[268px]" />
         <IconButton
           className={`absolute hover:!bg-nebula-950 bg-opacity-40 hover:!bg-opacity-60 active:bg-[rgba(46,46,61,0.6)] active:!bg-opacity-60 right-[159px] bottom-4 transition-all duration-300 ease-out backdrop-blur-[2.5px] ${

@@ -6,6 +6,7 @@ import { DescriptionWithHeadline } from './DescriptionWithHeadline';
 import {
   ADD_ONS_DESKTOP,
   DESCRIPTIONS,
+  GALLERY_IMAGES,
   MOCK_FOOD_AND_BARS,
   MOCK_PLACES_OF_INTEREST,
   MOCK_TRANSPORTATION,
@@ -31,7 +32,7 @@ import { HeaderDark } from '@/app/[locale]/(shared)/components/DarkHeader';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HeartIcon } from '@/app/[locale]/(shared)/icons/HeartIcon';
 import { IconButton } from '@/app/[locale]/(shared)/components/IconButton';
-import { Gallery } from './Gallery';
+import { Gallery } from './gallery/Gallery';
 
 export const MeetingRoomDetailsDesktop = () => {
   const { t } = useTranslation();
@@ -175,7 +176,7 @@ export const MeetingRoomDetailsDesktop = () => {
         onMouseEnter={() => setIsMainImageHovered(true)}
         onMouseLeave={() => setIsMainImageHovered(false)}
       >
-        <Gallery isOpen={isGalleryOpen} close={() => setIsGalleryOpen(false)} />
+        <Gallery isOpen={isGalleryOpen} close={() => setIsGalleryOpen(false)} images={GALLERY_IMAGES} />
         <img src="/images/background.webp" alt="map" className="w-full h-[720px]" />
         <IconButton
           className={`absolute hover:!bg-nebula-950 bg-opacity-40 hover:!bg-opacity-60 active:bg-[rgba(46,46,61,0.6)] active:!bg-opacity-60 right-[203px] bottom-12 transition-all duration-300 ease-out backdrop-blur-[2.5px] ${
