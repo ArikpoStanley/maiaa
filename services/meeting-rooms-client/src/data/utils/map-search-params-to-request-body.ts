@@ -21,7 +21,7 @@ export const mapSearchParamsToRequestBody = (searchParams: SearchParams): Meetin
       styles: searchParams.styles,
       venueOfferings: searchParams.venueOfferings,
       eventTypes: searchParams.eventTypes,
-      amenities: searchParams.amenities,
+      amenities: searchParams.amenities
       // pricing: {
       //   isFullDay: searchParams.length === VenueLengthEnum.FullDay,
       //   min: searchParams.minimumPrice ? Number(searchParams.minimumPrice) : undefined,
@@ -30,8 +30,8 @@ export const mapSearchParamsToRequestBody = (searchParams: SearchParams): Meetin
       // }
     },
     pagination: {
-      pageNumber: 1, // TODO: set real page number
-      pageSize: 10 // TODO: set real page size
+      pageNumber: searchParams.pageNumber ?? 1,
+      pageSize: 10
     }
   };
   return omitBy(request, isNil);

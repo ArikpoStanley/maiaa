@@ -24,5 +24,20 @@ export const searchMeetingRooms = async (searchParams: SearchParams): Promise<Me
     throw new Error('Response validation failed');
   }
 
+  //TODO: Remove once API is fixed
+  parsed.data.meetingRooms.forEach(meetingRoom => {
+    const uniqueNumbers: number[] = [];
+    while (uniqueNumbers.length < 3) {
+      const num = Math.floor(Math.random() * 6) + 1;
+      if (!uniqueNumbers.includes(num)) {
+        uniqueNumbers.push(num);
+      }
+    }
+
+    meetingRoom.gallery.images[0].image = `/images/meeting-rooms/meeting-room-${uniqueNumbers[0]}.webp`;
+    meetingRoom.gallery.images[1].image = `/images/meeting-rooms/meeting-room-${uniqueNumbers[1]}.webp`;
+    meetingRoom.gallery.images[2].image = `/images/meeting-rooms/meeting-room-${uniqueNumbers[2]}.webp`;
+  });
+
   return parsed.data;
 };

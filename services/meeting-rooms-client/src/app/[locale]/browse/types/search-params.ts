@@ -14,4 +14,5 @@ export type SearchParams = {
   styles?: string[];
   accessibilityAndCertifications?: string[];
   cancellationPolicies?: string[];
+  pageNumber?: number;
 };

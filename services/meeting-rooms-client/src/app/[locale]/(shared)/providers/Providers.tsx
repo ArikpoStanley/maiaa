@@ -7,6 +7,7 @@ import { AuthenticationProvider } from '@/app/[locale]/(shared)/providers/Authen
 import { LanguageProvider } from '@/app/[locale]/(shared)/providers/LanguageProvider';
 import { FiltersProvider } from '@/app/[locale]/(shared)/providers/FiltersProvider';
 import { BookingProvider } from '@/app/[locale]/(shared)/providers/BookingProvider';
+import { BrowsePageProvider } from './BrowsePageProvider';
 
 interface IProps {
   children: ReactElement;
@@ -21,7 +22,9 @@ export const Providers = ({ children, locale, resources }: IProps) => {
         <LanguageProvider>
           <FiltersProvider>
             <BookingProvider>
-              <SearchProvider>{children}</SearchProvider>
+              <BrowsePageProvider>
+                <SearchProvider>{children}</SearchProvider>
+              </BrowsePageProvider>
             </BookingProvider>
           </FiltersProvider>
         </LanguageProvider>
