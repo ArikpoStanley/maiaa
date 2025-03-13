@@ -17,6 +17,16 @@ import { ExchangeRateApiInterface } from '../exchange-rates-api/exchange-rates.a
 import { VenueOffer } from '../venue-offer/venue-offer.model';
 import { AccessibiltyAndCertification } from '../accessibilty-and-certification/accessibilty-and-certification.model';
 
+
+const meetingRoomsImageUrls = [
+  'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-1.webp',
+  'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-2.webp',
+  'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-3.webp',
+  'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-4.webp',
+  'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-5.webp',
+  'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-6.webp',
+]
+
 const possibleVeneuOfferNames = [
   'Barista',
   'Catering available',
@@ -256,14 +266,19 @@ export const seedDatabase = async (
           });
           const savedLocation = await locationRepository.save(location);
 
+          // Randomly select 3 images
+          const selectedMeetingRoomImages = [...meetingRoomsImageUrls]
+            .sort(() => 0.5 - Math.random())
+            .slice(0, 3);
+
           const gallery: Gallery = {
             images: [
-              { image: 'image_1_url', category: GalleryImageCategory.PRIMARY },
+              { image: selectedMeetingRoomImages[0], category: GalleryImageCategory.PRIMARY },
               {
-                image: 'image_2_url',
+                image: selectedMeetingRoomImages[1],
                 category: GalleryImageCategory.SECONDARY,
               },
-              { image: 'image_3_url', category: GalleryImageCategory.TERTIARY },
+              { image: selectedMeetingRoomImages[2], category: GalleryImageCategory.TERTIARY },
             ],
           };
 

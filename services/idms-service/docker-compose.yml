@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   idms-service:
-    image: ${AWS_ACCOUNT_ID}.dkr.ecr.eu-central-1.amazonaws.com/idms-service:latest
+    image: "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/lightsail-meeting-room-client:${IMAGE_TAG}"
     ports:
       - "4000:4000"
     environment:

@@ -7,15 +7,20 @@ import { EXCHANGE_RATE_API } from './exchange-rates-api/exchange-rates.api.const
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  const configService = app.get(ConfigService);
+  const dataSource = app.get(DataSource);
+  const shouldSeedDatabase = configService.get('SEED_DATABASE') === 1;
 
-  const shouldSeedDatabase = app.get(ConfigService).get('SEED_DATABASE') === 1;
-  const exchangeRateApiService = app.get(EXCHANGE_RATE_API);
   if (shouldSeedDatabase) {
-    const dataSource = app.get(DataSource);
+    const exchangeRateApiService = app.get(EXCHANGE_RATE_API);
+    console.log('Starting database seeding...');
     await seedDatabase(dataSource, exchangeRateApiService);
+    console.log('Database seeding completed.');
   }
-  await app.listen(app.get(ConfigService).get('PORT') ?? 3001);
+
+  await app.listen(configService.get<number>('PORT') ?? 3001);
 }
+
 bootstrap().catch((err: Error) => {
-  console.log(`application failed to start with error ${err.message}`);
+  console.log(`Application failed to start with error: ${err.message}`);
 });

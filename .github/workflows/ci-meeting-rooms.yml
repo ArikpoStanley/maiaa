@@ -7,10 +7,16 @@ on:
     paths:
       - "services/meeting-rooms-service/**"
 
-jobs:
-  build-deploy:
-    runs-on: ubuntu-latest
+env:
+  AWS_REGION: eu-central-1
+  AWS_ACCOUNT_ID: 533266977464
+  ECR_REPO_NAME: lightsail-meeting-rooms-service
+  COMMIT_SHA: ${{ github.sha }}
 
+jobs:
+  install-build-test:
+    runs-on: ubuntu-latest
+    name: Install, Build, Test
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -65,19 +71,145 @@ jobs:
         working-directory: services/meeting-rooms-service
         run: npm run build
 
+  build-and-push:
+    runs-on: ubuntu-latest
+    needs: install-build-test
+    steps:
+      - uses: actions/checkout@v4
+
       - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@v3
+        uses: aws-actions/configure-aws-credentials@v4
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: eu-central-1
+          aws-region: ${{ env.AWS_REGION }}
 
-      - name: Install Copilot
-        run: |
-          curl -Lo copilot-cli "https://github.com/aws/copilot-cli/releases/latest/download/copilot-linux"
-          chmod +x copilot-cli
-          sudo mv copilot-cli /usr/local/bin/copilot
+      - name: Login to Amazon ECR
+        uses: aws-actions/amazon-ecr-login@v2
 
-      - name: Deploy Meeting Rooms Service
+      - name: Build, tag, and push Docker image
+        working-directory: ./services/meeting-rooms-service
         run: |
-          copilot deploy --name meeting-rooms-service --env staging
+          docker build -t $ECR_REPO_NAME .
+          docker tag $ECR_REPO_NAME:latest $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/$ECR_REPO_NAME:latest
+          docker tag $ECR_REPO_NAME:latest $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/$ECR_REPO_NAME:${{ env.COMMIT_SHA }} # Tag with commit SHA
+          docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/$ECR_REPO_NAME:latest
+          docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/$ECR_REPO_NAME:${{ env.COMMIT_SHA }}
+
+  deploy-to-ec2:
+    runs-on: ubuntu-latest
+    needs: build-and-push
+    steps:
+      - name: SSH Deploy to EC2
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ec2-user
+          key: ${{ secrets.EC2_SSH_KEY }}
+          envs: AWS_ACCOUNT_ID,AWS_REGION,ECR_REPO_NAME,COMMIT_SHA
+          script: |
+            set -e  # Exit immediately on error
+            echo "Starting deployment process..."
+
+            echo "Logging into AWS ECR..."
+            aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com
+
+            echo "Changing directory to deployment path..."
+            cd /home/ec2-user/maiaa-staging/meeting-rooms-service
+
+            echo "Exporting COMMIT_SHA as IMAGE_TAG..."
+            export IMAGE_TAG=${COMMIT_SHA}
+            echo "IMAGE_TAG is now set to '${IMAGE_TAG}'."
+
+            echo "Pulling the Docker image with IMAGE_TAG=${IMAGE_TAG}..."
+            docker-compose pull
+
+            echo "Updating the Docker Compose services..."
+            docker-compose up -d
+
+            echo "Deployment completed successfully!"
+
+# name: Deploy Meeting Rooms Service
+
+# on:
+#   push:
+#     branches:
+#       - staging
+#     paths:
+#       - "services/meeting-rooms-service/**"
+
+# jobs:
+#   build-deploy:
+#     runs-on: ubuntu-latest
+
+#     steps:
+#       - name: Checkout Repository
+#         uses: actions/checkout@v4
+
+#       - name: Set up Node.js
+#         uses: actions/setup-node@v4
+#         with:
+#           node-version: "20"
+
+#       - name: Install Dependencies
+#         working-directory: services/meeting-rooms-service
+#         run: npm ci
+
+#       # - name: Lint CI/TEST
+#       #   working-directory: services/meeting-rooms-service
+#       #   run: npm run lint
+
+#       - name: Start Postgres for Testing
+#         working-directory: services/meeting-rooms-service
+#         run: docker compose up -d postgres
+
+#       - name: Wait for Postgres to be Ready
+#         run: |
+#           for i in {1..30}; do
+#             if pg_isready -h localhost -p 5432 -U postgres; then
+#               echo "Postgres is ready"
+#               exit 0
+#             fi
+#             echo "Waiting for Postgres..."
+#             sleep 2
+#           done
+#           echo "Postgres did not become ready in time" >&2
+#           exit 1
+#         env:
+#           PGPASSWORD: password
+
+#       - name: Run Tests
+#         working-directory: services/meeting-rooms-service
+#         env:
+#           DATABASE_HOST: localhost
+#           DATABASE_PORT: 5432
+#           DATABASE_NAME: meeting-rooms
+#           DATABASE_USERNAME: postgres
+#           DATABASE_PASSWORD: password
+#         run: npm test
+
+#       - name: Stop Postgres Container
+#         working-directory: services/meeting-rooms-service
+#         run: docker compose down
+
+#       - name: Build the Application
+#         working-directory: services/meeting-rooms-service
+#         run: npm run build
+
+#       - name: Configure AWS Credentials
+#         uses: aws-actions/configure-aws-credentials@v3
+#         with:
+#           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+#           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+#           aws-region: eu-central-1
+
+#       - name: Install Copilot
+#         run: |
+#           curl -Lo copilot-cli "https://github.com/aws/copilot-cli/releases/latest/download/copilot-linux"
+#           chmod +x copilot-cli
+#           sudo mv copilot-cli /usr/local/bin/copilot
+
+#       - name: Deploy Meeting Rooms Service
+#         run: |
+#           copilot deploy --name meeting-rooms-service --env staging
+

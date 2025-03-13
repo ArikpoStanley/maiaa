@@ -5,11 +5,14 @@ import { Request, Response } from 'express';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  //Temporary health check
+  // Temporary health check
   app.use('/health', (req: Request, res: Response) => {
     res.status(200).json({ status: 'OK', service: 'communication-service' });
   });
 
-  await app.listen(process.env.PORT ?? 3000);
+
+  const port = process.env.PORT || 4002;
+  await app.listen(port);
+  console.log(`Communication Service running on port ${port}`);
 }
 bootstrap();

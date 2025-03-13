@@ -5,7 +5,7 @@
 
 ### Branch types
 
-CI/CD TEST
+CI/CD TESTING
 
 - we have two types of branches:
   - protected branches

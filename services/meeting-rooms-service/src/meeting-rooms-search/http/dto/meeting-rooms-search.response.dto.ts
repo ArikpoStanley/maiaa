@@ -25,5 +25,6 @@ export interface MeetingRoomsSearchResponseDTO {
     min: number;
     max: number;
   };
+  totalCount: number;
   pagination: Pagination;
 }

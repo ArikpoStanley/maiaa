@@ -25,7 +25,7 @@ export class TypeOrmConfigService implements TypeOrmOptionsFactory {
     return {
       type: 'postgres',
       host: this.configService.get('DATABASE_HOST'),
-      port: Number(this.configService.get('DATABASE_PORT')) || 5432,
+      port: Number(this.configService.get('DATABASE_PORT')) || 5432, //TODO: in config.valitor.ts we have default port specified
       username: this.configService.get('DATABASE_USERNAME'),
       password: this.configService.get('DATABASE_PASSWORD'),
       database: this.configService.get('DATABASE_NAME'),
