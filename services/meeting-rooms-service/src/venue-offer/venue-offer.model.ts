@@ -7,4 +7,6 @@ export class VenueOffer {
 
   @Column()
   name: string;
+
+  //todo: add category
 }

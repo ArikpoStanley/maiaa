@@ -5,7 +5,6 @@ import { MeetingRoom } from '../../meeting-rooms/meeting-rooms.model';
 
 export interface ReservationConstraints {
   minimumCharge: number;
-  minimumHours?: number; // this is used if ReservationType.HOURLY
   length?: number; // this is used if ReservationType.FULL_DAY or ReservationType.HALF_DAY
 }
 

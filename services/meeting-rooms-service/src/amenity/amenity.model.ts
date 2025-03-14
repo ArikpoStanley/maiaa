@@ -13,4 +13,6 @@ export class Amenity {
 
   @Column()
   description: string;
+
+  //todo: add category
 }

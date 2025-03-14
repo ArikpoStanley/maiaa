@@ -49,6 +49,7 @@ export const MeetingRoomsSearchRequestDTOSchema = z.object({
   numberOfGuests: z.number().optional(),
   date: z.string().optional(),
   filter: z.record(FilterCategorySchema, z.any()).optional(),
+  hostId: z.string().optional(),
   // z.record(FilterCategorySchema, FilterCategoryValuesSchema).optional(),
   pagination: PaginationSchema.optional(),
 });

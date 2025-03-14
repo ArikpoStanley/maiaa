@@ -7,4 +7,6 @@ export class AccessibiltyAndCertification {
 
   @Column()
   name: string;
+
+  //todo add type (accessibility or certification)
 }

@@ -18,6 +18,7 @@ import { CancellationPolicy } from '../cancellation-policy/cancellation-policy.m
 import { PricingPlan } from '../pricing/pricing-plan/pricing-plan.model';
 import { VenueOffer } from '../venue-offer/venue-offer.model';
 import { AccessibiltyAndCertification } from '../accessibilty-and-certification/accessibilty-and-certification.model';
+import { AddOn } from '../add-on/add-on.model';
 
 @Entity()
 export class MeetingRoom {
@@ -46,7 +47,7 @@ export class MeetingRoom {
 
   @Column('json')
   availability!: Record<
-    string,
+    string, // replace string with days of week enum
     { available: boolean; from: string; to: string }
   >;
 
@@ -66,14 +67,9 @@ export class MeetingRoom {
   @JoinTable({ name: 'meeting_room_amenity' })
   amenities: Amenity[];
 
-  @Column('json')
-  addOns!: {
-    id: string;
-    name: string;
-    descriptions: string;
-    icon: string;
-    price: { amount: number; currency: string };
-  }[];
+  @ManyToMany(() => AddOn)
+  @JoinTable({ name: 'meeting_room_add_on' })
+  addOns: AddOn[];
 
   @Column('text', { array: true })
   styles!: ('professional' | 'casual' | 'privacy' | 'creative' | 'lively')[];
@@ -94,7 +90,7 @@ export class MeetingRoom {
   )[];
 
   @Column('json')
-  transportation!: { name: string; distance: number }[];
+  nearbyLocations!: { name: string; distance: number, category: 'places' | 'foodAndBars' | 'transportation' }[];
 
   @Column('json')
   activities!: MeetingRoomActivity[];

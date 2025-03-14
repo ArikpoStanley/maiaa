@@ -11,7 +11,7 @@ export class CancellationPolicy {
   id?: string;
 
   @Column()
-  name: string;
+  name: string; //todo: add enum it can be flexible, moderate, strict or 4th type
 
   @Column('json')
   duration: CancellationPolicyDuration;
