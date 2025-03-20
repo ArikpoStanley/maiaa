@@ -9,8 +9,8 @@ interface IProps {
 export const Experiences = ({ experiences }: IProps) => {
   return (
     <ShowMore
-      elements={experiences.map(experience => (
-        <MeetingRoomDetailsCard {...experience} />
+      elements={experiences.map((experience, index) => (
+        <MeetingRoomDetailsCard {...experience} key={index} />
       ))}
       showAllText="browse:details.showAllExperiences"
       showLessText="browse:details.showLessExperiences"

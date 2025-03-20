@@ -9,8 +9,8 @@ interface IProps {
 export const AddOns = ({ addOns }: IProps) => {
   return (
     <ShowMore
-      elements={addOns.map(addOn => (
-        <MeetingRoomDetailsCard {...addOn} />
+      elements={addOns.map((addOn, index) => (
+        <MeetingRoomDetailsCard {...addOn} key={index} />
       ))}
       showAllText="browse:details.showAllAddOns"
       showLessText="browse:details.showLessAddOns"
