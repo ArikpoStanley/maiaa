@@ -1,4 +1,5 @@
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { AccessibiltyAndCertificationType } from './accessibility-and-ceritification.type.enum';
 
 @Entity()
 export class AccessibiltyAndCertification {
@@ -8,5 +9,6 @@ export class AccessibiltyAndCertification {
   @Column()
   name: string;
 
-  //todo add type (accessibility or certification)
+  @Column()
+  type: AccessibiltyAndCertificationType;
 }

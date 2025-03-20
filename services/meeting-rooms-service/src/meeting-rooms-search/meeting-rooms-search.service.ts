@@ -87,6 +87,7 @@ export class MeetingRoomsSearchService {
 
     let { meetingRooms, priceRange, totalCount } =
       await this.meetingRoomsSearchRepository.search({
+        hostId: searchInput.hostId,
         location: searchInput.location,
         numberOfGuests: searchInput.numberOfGuests,
         date: searchInput.date,

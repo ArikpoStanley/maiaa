@@ -1,0 +1,4 @@
+export enum VenueOfferCategory {
+  CULINARY_SERVICES = 'CULINARY_SERVICES',
+  EXPERIENCES = 'EXPERIENCES',
+}

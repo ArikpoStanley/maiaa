@@ -4,6 +4,7 @@ import { PricingPlan } from '../pricing/pricing-plan/pricing-plan.model';
 import { MeetingRoomsSearchRequestDTO } from './http/dto/meeting-room-search.request.dto';
 
 export interface MeetingRoomsSearchInput {
+  hostId?: string,
   location: MeetingRoomsSearchRequestDTO['location'];
   numberOfGuests?: number; //TODO: for this field we need index
   date?: string;

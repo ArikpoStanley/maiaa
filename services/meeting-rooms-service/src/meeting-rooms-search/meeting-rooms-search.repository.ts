@@ -337,6 +337,10 @@ export class TypeORMMeetingRoomsSearchRepository
       });
     }
 
+    if(searchInput.hostId){
+      searchSubQueryBuilder.andWhere(`meetingRoom.host->>'id' = :hostId`, { hostId: searchInput.hostId });
+    }
+
     ({ qb: searchSubQueryBuilder } = this.searchByLocation(
       searchSubQueryBuilder,
       searchInput.location,
@@ -409,10 +413,13 @@ export class TypeORMMeetingRoomsSearchRepository
     const [searchSubQuery, searchParameters] =
       searchSubQueryBuilder.getQueryAndParameters();
 
-
-    const pageSize = Number.isNaN(searchInput.pagination?.pageSize) ? 10 : searchInput.pagination!.pageSize
-    const pageNumber = Number.isNaN(searchInput.pagination?.pageNumber) ? 0 : searchInput.pagination!.pageNumber
-    const offsetValue = pageSize * pageNumber
+    const pageSize = Number.isNaN(searchInput.pagination?.pageSize)
+      ? 10
+      : searchInput.pagination!.pageSize;
+    const pageNumber = Number.isNaN(searchInput.pagination?.pageNumber)
+      ? 0
+      : searchInput.pagination!.pageNumber;
+    const offsetValue = pageSize * pageNumber;
 
     const rootQuery = `
       SELECT 

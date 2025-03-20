@@ -1,4 +1,5 @@
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { VenueOfferCategory } from './venue-offer-category.enum';
 
 @Entity()
 export class VenueOffer {
@@ -8,5 +9,6 @@ export class VenueOffer {
   @Column()
   name: string;
 
-  //todo: add category
+  @Column()
+  category: VenueOfferCategory;
 }

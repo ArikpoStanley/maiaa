@@ -14,13 +14,12 @@ import { AccessibiltyAndCertification } from '../accessibilty-and-certification/
 
 @Injectable()
 export class TypeOrmConfigService implements TypeOrmOptionsFactory {
-  constructor(private configService: ConfigService) { }
+  constructor(private configService: ConfigService) {}
 
   createTypeOrmOptions(): TypeOrmModuleOptions {
     const environment = this.configService.get<Environment>('NODE_ENV');
     const isProductionEnv =
-      environment === Environment.prod ||
-      environment === Environment.staging;
+      environment === Environment.prod || environment === Environment.staging;
 
     return {
       type: 'postgres',

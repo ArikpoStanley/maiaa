@@ -90,7 +90,11 @@ export class MeetingRoom {
   )[];
 
   @Column('json')
-  nearbyLocations!: { name: string; distance: number, category: 'places' | 'foodAndBars' | 'transportation' }[];
+  nearbyLocations!: {
+    name: string;
+    distance: string;
+    category: 'places' | 'foodAndBars' | 'transportation';
+  }[];
 
   @Column('json')
   activities!: MeetingRoomActivity[];

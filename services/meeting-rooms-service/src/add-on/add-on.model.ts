@@ -28,7 +28,7 @@ export class AddOn {
   @Column({
     type: 'enum',
     enum: ['experience', 'other'],
-    default: 'other'
+    default: 'other',
   })
   type: 'experience' | 'other';
 }
