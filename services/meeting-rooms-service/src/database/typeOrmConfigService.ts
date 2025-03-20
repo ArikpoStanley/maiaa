@@ -11,6 +11,7 @@ import { Environment } from '../config/config.validator';
 import { Amenity } from '../amenity/amenity.model';
 import { VenueOffer } from '../venue-offer/venue-offer.model';
 import { AccessibiltyAndCertification } from '../accessibilty-and-certification/accessibilty-and-certification.model';
+import { AddOn } from '../add-on/add-on.model';
 
 @Injectable()
 export class TypeOrmConfigService implements TypeOrmOptionsFactory {
@@ -38,6 +39,7 @@ export class TypeOrmConfigService implements TypeOrmOptionsFactory {
         Amenity,
         VenueOffer,
         AccessibiltyAndCertification,
+        AddOn,
       ],
       synchronize: environment !== Environment.prod,
 

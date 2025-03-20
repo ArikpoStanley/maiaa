@@ -13,11 +13,8 @@ async function bootstrap() {
 
   if (shouldSeedDatabase) {
     const exchangeRateApiService = app.get(EXCHANGE_RATE_API);
-    console.log('Starting database seeding...');
     await seedDatabase(dataSource, exchangeRateApiService);
-    console.log('Database seeding completed.');
   }
-
   await app.listen(configService.get<number>('PORT') ?? 3001);
 }
 

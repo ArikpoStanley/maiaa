@@ -1,7 +1,6 @@
 import { Entity, Column, PrimaryGeneratedColumn, ManyToOne } from 'typeorm';
 import { PricingPlanType } from './pricing-plan-type.enum';
 import { ReservationType } from '../reservation-type.enum';
-import { MeetingRoom } from '../../meeting-rooms/meeting-rooms.model';
 
 export interface ReservationConstraints {
   minimumCharge: number;
@@ -12,11 +11,6 @@ export interface ReservationConstraints {
 export class PricingPlan {
   @PrimaryGeneratedColumn('uuid')
   id?: string;
-
-  @ManyToOne(() => MeetingRoom, (meetingRoom) => meetingRoom.pricingPlans, {
-    onDelete: 'CASCADE',
-  })
-  meetingRoom?: MeetingRoom;
 
   @Column({
     type: 'enum',

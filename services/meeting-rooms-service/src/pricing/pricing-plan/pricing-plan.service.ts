@@ -17,7 +17,7 @@ export class PricingPlanService {
     private exchangeRateApi: ExchangeRateApiInterface,
   ) {}
 
-  async create(
+  async createForMeetingRoom(
     payload: CreateMeetingRoomDTO['pricing'],
   ): Promise<PricingPlan[]> {
     const pricingPlans: PricingPlan[] = [];

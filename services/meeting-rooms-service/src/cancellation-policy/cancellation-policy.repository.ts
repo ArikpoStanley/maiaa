@@ -3,6 +3,7 @@ import { CancellationPolicy } from './cancellation-policy.model';
 import { CancellationPolicyRepository } from './cancellation-policy.repository.interface';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { CancellationPolicyName } from './cancellation-policy.name.enum';
 
 @Injectable()
 export class TypeORMCancellationPolicyRepository
@@ -14,7 +15,9 @@ export class TypeORMCancellationPolicyRepository
   ) {}
 
   findOneByName(name: string): Promise<CancellationPolicy | null> {
-    return this.repository.findOne({ where: { name } });
+    return this.repository.findOne({
+      where: { name: name as CancellationPolicyName },
+    });
   }
 
   findAll(): Promise<CancellationPolicy[]> {

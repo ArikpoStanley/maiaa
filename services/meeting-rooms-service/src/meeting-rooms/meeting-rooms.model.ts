@@ -5,7 +5,6 @@ import {
   ManyToOne,
   OneToOne,
   JoinColumn,
-  OneToMany,
   ManyToMany,
   JoinTable,
 } from 'typeorm';
@@ -57,10 +56,10 @@ export class MeetingRoom {
   @Column('json')
   host!: Host;
 
-  @OneToMany(() => PricingPlan, (pricingPlan) => pricingPlan.meetingRoom, {
+  @ManyToMany(() => PricingPlan, {
     cascade: true,
   })
-  @JoinColumn()
+  @JoinTable({ name: 'meeting_room_pricing_plan' })
   pricingPlans: PricingPlan[];
 
   @ManyToMany(() => Amenity)

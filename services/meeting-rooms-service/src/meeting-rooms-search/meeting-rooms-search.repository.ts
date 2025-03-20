@@ -337,8 +337,10 @@ export class TypeORMMeetingRoomsSearchRepository
       });
     }
 
-    if(searchInput.hostId){
-      searchSubQueryBuilder.andWhere(`meetingRoom.host->>'id' = :hostId`, { hostId: searchInput.hostId });
+    if (searchInput.hostId) {
+      searchSubQueryBuilder.andWhere(`"meetingRoom"."host"->>'id' = :hostId`, {
+        hostId: searchInput.hostId,
+      });
     }
 
     ({ qb: searchSubQueryBuilder } = this.searchByLocation(

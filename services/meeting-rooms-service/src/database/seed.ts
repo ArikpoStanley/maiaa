@@ -126,20 +126,33 @@ function getRandomEventTypes(): MeetingRoom['eventTypes'] {
   return shuffledTypes.slice(0, 3);
 }
 
-//TODO: add 10 addons
 const possibleAddOns: AddOn[] = [
   {
     name: 'Coffee',
     descriptions: 'Fresh coffee for guests',
     image: 'coffee_icon.png',
-    pricingPlan: { amount: 10, currency: 'DKK' },
+    pricingPlans: [],
     type: 'other',
   },
   {
     name: 'Morning breakfast',
     descriptions: 'Fresh coffee for guests',
     image: 'coffee_icon.png',
-    pricingPlan: { amount: 10, currency: 'DKK' },
+    pricingPlans: [],
+    type: 'other',
+  },
+  {
+    name: 'Big breakfast',
+    descriptions: 'Perfect breakfast for the hungry person',
+    image: 'coffee_icon.png',
+    pricingPlans: [],
+    type: 'other',
+  },
+  {
+    name: 'Fruit',
+    descriptions: 'Fresh fruit',
+    image: 'coffee_icon.png',
+    pricingPlans: [],
     type: 'other',
   },
 ];
@@ -196,11 +209,108 @@ function getRandomNearbyLocations(): MeetingRoom['nearbyLocations'] {
   return possibleNearbyLocations;
 }
 
+function getRandomAddons(addonRecords: AddOn[]): AddOn[] {
+  const retVal: AddOn[] = [];
+  const selectedAddonsIds = Array.from({ length: 3 }, () =>
+    Math.floor(Math.random() * 4),
+  );
+  const uniqueIds = new Set(selectedAddonsIds);
+
+  for (let id of uniqueIds) {
+    retVal.push(addonRecords[id]);
+  }
+
+  return retVal;
+}
+
+async function createPricingPlans(
+  exchangeRateApiService: ExchangeRateApiInterface,
+  pricingPlanRepository,
+  isForMeetingRoom: boolean = true,
+): Promise<PricingPlan[]> {
+  const pricingPlans: PricingPlan[] = [];
+
+  const pricingPlanTypes = [
+    PricingPlanType.PER_PERSON,
+    PricingPlanType.PEER_MEETING_ROOM,
+  ];
+  const currencies = ['DKK', 'EUR', 'USD'];
+
+  // Create FULL_DAY and/or HALF_DAY pricing plans
+  const createFullDay = Math.random() > 0.5;
+  const createHalfDay = Math.random() > 0.5 || !createFullDay;
+
+  if (createFullDay) {
+    const amount = parseFloat(
+      (
+        Math.random() * (isForMeetingRoom ? 1000 : 10) +
+        (isForMeetingRoom ? 300 : 10)
+      ).toFixed(2),
+    ); // Random full-day rate between 300 and 1300
+    const currency = currencies[Math.floor(Math.random() * currencies.length)];
+    const estimatedAmount = await exchangeRateApiService.convert(
+      currency,
+      'EUR',
+      amount,
+    );
+
+    const fullDayPricingPlan = pricingPlanRepository.create({
+      type: pricingPlanTypes[
+        Math.floor(Math.random() * pricingPlanTypes.length)
+      ],
+      reservationType: ReservationType.FULL_DAY,
+      amount: amount,
+      estimatedAmount: estimatedAmount,
+      currency: currency,
+      reservationConstraints: {
+        minimumCharge: parseFloat((Math.random() * 200 + 100).toFixed(2)), // Minimum charge between 100 and 300
+        length: 8, // Full-day length in hours
+      },
+    });
+    const pricingPlan = await pricingPlanRepository.save(fullDayPricingPlan);
+    pricingPlans.push(pricingPlan);
+  }
+
+  if (createHalfDay) {
+    const amount = parseFloat(
+      (
+        Math.random() * (isForMeetingRoom ? 500 : 5) +
+        (isForMeetingRoom ? 150 : 3)
+      ).toFixed(2),
+    ); // Random half-day rate between 150 and 650
+    const currency = currencies[Math.floor(Math.random() * currencies.length)];
+    const estimatedAmount = await exchangeRateApiService.convert(
+      currency,
+      'EUR',
+      amount,
+    );
+
+    const halfDayPricingPlan = pricingPlanRepository.create({
+      type: pricingPlanTypes[
+        Math.floor(Math.random() * pricingPlanTypes.length)
+      ],
+      reservationType: ReservationType.HALF_DAY,
+      amount: amount,
+      estimatedAmount: estimatedAmount,
+      currency: currency,
+      reservationConstraints: {
+        minimumCharge: parseFloat((Math.random() * 150 + 75).toFixed(2)), // Minimum charge between 75 and 225
+        length: 4, // Half-day length in hours
+      },
+    });
+    const pricingPlan = await pricingPlanRepository.save(halfDayPricingPlan);
+    pricingPlans.push(pricingPlan);
+  }
+
+  return pricingPlans;
+}
+
 export const seedDatabase = async (
   dataSource: DataSource,
   exchangeRateApiService: ExchangeRateApiInterface,
 ) => {
   try {
+    console.log('Starting database seeding...');
     const cityRepository = dataSource.getRepository(City);
     const neighborhoodRepository = dataSource.getRepository(CityNeighborhood);
     const locationRepository = dataSource.getRepository(Location);
@@ -214,12 +324,15 @@ export const seedDatabase = async (
       AccessibiltyAndCertification,
     );
 
+    const addOnRepository = dataSource.getRepository(AddOn);
+
     // Clear repositories in dependency order
     await findAllAndDelete(accessibilityAndCertificationRepository);
     await findAllAndDelete(venueOfferRepository);
     await findAllAndDelete(amenityRepository);
     await findAllAndDelete(meetingRoomRepository);
     await findAllAndDelete(cancellationPolicyRepository);
+    await findAllAndDelete(addOnRepository);
     await findAllAndDelete(pricingPlanRepository);
     await findAllAndDelete(locationRepository);
     await findAllAndDelete(neighborhoodRepository);
@@ -378,10 +491,17 @@ export const seedDatabase = async (
     }
 
     // create AddOns with pricingPlans
-
-    // imam da pricing plan zna za meeting room, sada kad se koristi za addOns da li mora da zna za meeting room
-    // i kako ce ovo uticati na search....
-    // bolje je da samo meeting room zna koji su njegovi pricing planovi
+    let addonRecords: AddOn[] = [];
+    for (const addOn of possibleAddOns) {
+      const pricingPlans: PricingPlan[] = await createPricingPlans(
+        exchangeRateApiService,
+        pricingPlanRepository,
+        false,
+      );
+      addOn.pricingPlans = pricingPlans;
+      addonRecords.push(addOn);
+    }
+    addonRecords = await addOnRepository.save(addonRecords);
 
     // Array of Danish cities with neighborhoods
     const citiesWithNeighborhoods = [
@@ -518,77 +638,11 @@ export const seedDatabase = async (
           ];
 
           // Create pricing plan for meeting room
-          const pricingPlanTypes = [
-            PricingPlanType.PER_PERSON,
-            PricingPlanType.PEER_MEETING_ROOM,
-          ];
-          const currencies = ['DKK', 'EUR', 'USD'];
-
-          const pricingPlans: PricingPlan[] = [];
-
-          // Create FULL_DAY and/or HALF_DAY pricing plans
-          const createFullDay = Math.random() > 0.5;
-          const createHalfDay = Math.random() > 0.5 || !createFullDay;
-
-          if (createFullDay) {
-            const amount = parseFloat((Math.random() * 1000 + 300).toFixed(2)); // Random full-day rate between 300 and 1300
-            const currency =
-              currencies[Math.floor(Math.random() * currencies.length)];
-            const estimatedAmount = await exchangeRateApiService.convert(
-              currency,
-              'EUR',
-              amount,
-            );
-
-            const fullDayPricingPlan = pricingPlanRepository.create({
-              type: pricingPlanTypes[
-                Math.floor(Math.random() * pricingPlanTypes.length)
-              ],
-              reservationType: ReservationType.FULL_DAY,
-              amount: amount,
-              estimatedAmount: estimatedAmount,
-              currency: currency,
-              reservationConstraints: {
-                minimumCharge: parseFloat(
-                  (Math.random() * 200 + 100).toFixed(2),
-                ), // Minimum charge between 100 and 300
-                length: 8, // Full-day length in hours
-              },
-            });
-            const pricingPlan =
-              await pricingPlanRepository.save(fullDayPricingPlan);
-            pricingPlans.push(pricingPlan);
-          }
-
-          if (createHalfDay) {
-            const amount = parseFloat((Math.random() * 500 + 150).toFixed(2)); // Random half-day rate between 150 and 650
-            const currency =
-              currencies[Math.floor(Math.random() * currencies.length)];
-            const estimatedAmount = await exchangeRateApiService.convert(
-              currency,
-              'EUR',
-              amount,
-            );
-
-            const halfDayPricingPlan = pricingPlanRepository.create({
-              type: pricingPlanTypes[
-                Math.floor(Math.random() * pricingPlanTypes.length)
-              ],
-              reservationType: ReservationType.HALF_DAY,
-              amount: amount,
-              estimatedAmount: estimatedAmount,
-              currency: currency,
-              reservationConstraints: {
-                minimumCharge: parseFloat(
-                  (Math.random() * 150 + 75).toFixed(2),
-                ), // Minimum charge between 75 and 225
-                length: 4, // Half-day length in hours
-              },
-            });
-            const pricingPlan =
-              await pricingPlanRepository.save(halfDayPricingPlan);
-            pricingPlans.push(pricingPlan);
-          }
+          const pricingPlans: PricingPlan[] = await createPricingPlans(
+            exchangeRateApiService,
+            pricingPlanRepository,
+            true,
+          );
 
           // get random cancellation policy
           const savedCancelationPolicy =
@@ -621,17 +675,8 @@ export const seedDatabase = async (
             host,
             pricingPlans,
             amenities: savedAmenities,
-            addOns: [
-              {
-                id: '1',
-                name: 'Coffee',
-                descriptions: 'Fresh coffee for guests',
-                icon: 'coffee_icon.png',
-                price: { amount: 10, currency: 'DKK' },
-              },
-            ],
+            addOns: getRandomAddons(addonRecords),
             styles: selectedStyles as unknown as any,
-            transportation: [{ name: 'Metro', distance: Math.random() * 2 }],
             activities,
             transitionTime: Math.floor(Math.random() * 15 + 5), // Random transition time (5 to 20 minutes)
             cancellationPolicy: savedCancelationPolicy,
@@ -648,6 +693,7 @@ export const seedDatabase = async (
         }
       }
     }
+
     console.log('Database seeding completed!');
   } catch (error) {
     console.error('Error during database seeding:', error);
