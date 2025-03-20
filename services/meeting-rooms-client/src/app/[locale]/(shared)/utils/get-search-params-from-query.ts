@@ -4,10 +4,6 @@ export const getSearchParamsFromQuery = (
   searchParams: URLSearchParams,
   currency: string = 'DKK'
 ): SearchParams | undefined => {
-  const getParamAsArray = (key: string): string[] | undefined => {
-    const value = searchParams.get(key);
-    return value ? value.split(',') : undefined;
-  };
 
   const getParamsAsConstant = (key: string): string | undefined => {
     return searchParams.get(key) ?? undefined;
@@ -23,11 +19,11 @@ export const getSearchParamsFromQuery = (
     maximumPrice: getParamsAsConstant('maximumPrice'),
     venuePricing: getParamsAsConstant('venuePricing'),
     length: getParamsAsConstant('length'),
-    amenities: getParamAsArray('amenities'),
-    eventTypes: getParamAsArray('eventTypes'),
-    venueOfferings: getParamAsArray('venueOfferings'),
-    styles: getParamAsArray('styles'),
-    accessibilityAndCertifications: getParamAsArray('accessibilityAndCertifications'),
-    cancellationPolicies: getParamAsArray('cancellationPolicies')
+    amenities: getParamsAsConstant('amenities'),
+    eventTypes: getParamsAsConstant('eventTypes'),
+    venueOfferings: getParamsAsConstant('venueOfferings'),
+    styles: getParamsAsConstant('styles'),
+    accessibilityAndCertifications: getParamsAsConstant('accessibilityAndCertifications'),
+    cancellationPolicies: getParamsAsConstant('cancellationPolicies')
   };
 };

@@ -7,6 +7,8 @@ export const searchMeetingRooms = async (searchParams: SearchParams): Promise<Me
 
   const body = mapSearchParamsToRequestBody(searchParams);
 
+  console.log('body', body);
+
   const response = await fetch(`${URL}/meeting-rooms-search`, {
     headers: {
       'Content-Type': 'application/json'
@@ -21,7 +23,12 @@ export const searchMeetingRooms = async (searchParams: SearchParams): Promise<Me
 
   if (!parsed.success) {
     console.error('Response validation failed', parsed.error);
-    throw new Error('Response validation failed');
+    return {
+      meetingRooms: [],
+      pagination: { pageNumber: 1, pageSize: 10, hasNext: false },
+      priceRange: { min: 0, max: 0 },
+      totalCount: 0
+    };
   }
 
   return parsed.data;

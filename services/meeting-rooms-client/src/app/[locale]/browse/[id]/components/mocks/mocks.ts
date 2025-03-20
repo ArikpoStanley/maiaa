@@ -300,8 +300,27 @@ export const ADD_ONS_MOBILE: AddOnType[] = [
     currency: 'DKK',
     priceType: 'per-person',
     availability: 'both'
+  },
+  {
+    name: 'Fruit 2',
+    image: '/images/mocks/add-on-3.png',
+    description: 'Lorem ipsum dolor sit amet consectetur. Mattis in neque faucibus volutpat.',
+    price: 20,
+    currency: 'DKK',
+    priceType: 'per-person',
+    availability: 'both'
+  },
+  {
+    name: 'Afternoon coffee 2',
+    image: '/images/mocks/add-on-4.png',
+    description: 'Lorem ipsum dolor sit amet consectetur. Mattis in neque faucibus volutpat in aenean augue.',
+    price: 20,
+    currency: 'DKK',
+    priceType: 'per-person',
+    availability: 'both'
   }
 ];
+
 export const ADD_ONS_DESKTOP: AddOnType[] = [
   {
     name: 'Morning breakfast',
@@ -332,6 +351,24 @@ export const ADD_ONS_DESKTOP: AddOnType[] = [
   },
   {
     name: 'Afternoon coffee',
+    image: '/images/mocks/add-on-4-desktop.png',
+    description: 'Lorem ipsum dolor sit amet consectetur. Mattis in neque faucibus volutpat in aenean augue.',
+    price: 20,
+    currency: 'DKK',
+    priceType: 'per-person',
+    availability: 'both'
+  },
+  {
+    name: 'Fruit 2',
+    image: '/images/mocks/add-on-3-desktop.png',
+    description: 'Lorem ipsum dolor sit amet consectetur. Mattis in neque faucibus volutpat.',
+    price: 20,
+    currency: 'DKK',
+    priceType: 'per-person',
+    availability: 'both'
+  },
+  {
+    name: 'Afternoon coffee 2',
     image: '/images/mocks/add-on-4-desktop.png',
     description: 'Lorem ipsum dolor sit amet consectetur. Mattis in neque faucibus volutpat in aenean augue.',
     price: 20,
@@ -374,6 +411,26 @@ export const EXPERIENCES: ExperienceType[] = [
   },
   {
     name: 'Tours of Carslberg Byen 4',
+    image: '/images/mocks/experience-1.png',
+    description:
+      'Lorem ipsum dolor sit amet consectetur. Ut velit tortor adipiscing ullamcorper condimentum convallis tristique. Laoreet massa urna dui leo curabitur pharetra sit mauris.',
+    price: 500,
+    currency: 'DKK',
+    priceType: 'per-day',
+    availability: 'full-day'
+  },
+  {
+    name: 'Tours of Carslberg Byen 5',
+    image: '/images/mocks/experience-1.png',
+    description:
+      'Lorem ipsum dolor sit amet consectetur. Ut velit tortor adipiscing ullamcorper condimentum convallis tristique. Laoreet massa urna dui leo curabitur pharetra sit mauris.',
+    price: 500,
+    currency: 'DKK',
+    priceType: 'per-day',
+    availability: 'full-day'
+  },
+  {
+    name: 'Tours of Carslberg Byen 6',
     image: '/images/mocks/experience-1.png',
     description:
       'Lorem ipsum dolor sit amet consectetur. Ut velit tortor adipiscing ullamcorper condimentum convallis tristique. Laoreet massa urna dui leo curabitur pharetra sit mauris.',

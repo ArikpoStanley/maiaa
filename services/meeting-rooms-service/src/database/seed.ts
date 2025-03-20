@@ -150,15 +150,75 @@ export const seedDatabase = async (
     const savedAmenities: Amenity[] = [];
     const amenitiesToSave: Amenity[] = [
       {
-        icon: 'wifi_icon.png',
-        name: 'Wi-Fi',
-        description: 'High-speed internet',
+        icon: 'audio_equipment_icon.png',
+        name: 'audioEquipment',
+        description: 'Professional audio equipment available',
+      },
+      {
+        icon: 'breakout_space_icon.png',
+        name: 'breakoutSpace',
+        description: 'Dedicated breakout areas for group discussions',
+      },
+      {
+        icon: 'coffee_tea_icon.png',
+        name: 'coffeeAndTea',
+        description: 'Complimentary coffee and tea service',
+      },
+      {
+        icon: 'flip_chart_icon.png',
+        name: 'flipChart',
+        description: 'Flip chart and markers provided',
+      },
+      {
+        icon: 'free_parking_icon.png',
+        name: 'freeParking',
+        description: 'Free parking available on site',
+      },
+      {
+        icon: 'lounge_area_icon.png',
+        name: 'loungeArea',
+        description: 'Comfortable lounge area for breaks',
+      },
+      {
+        icon: 'note_taking_icon.png',
+        name: 'noteTakingMaterial',
+        description: 'Notepads and pens provided',
+      },
+      {
+        icon: 'printer_icon.png',
+        name: 'printer',
+        description: 'Printing and scanning facilities available',
       },
       {
         icon: 'projector_icon.png',
-        name: 'Projector',
+        name: 'projector',
         description: 'HD projector available',
       },
+      {
+        icon: 'smart_board_icon.png',
+        name: 'smartBoard',
+        description: 'Interactive smart board for presentations',
+      },
+      {
+        icon: 'television_icon.png',
+        name: 'television',
+        description: 'Large screen TV for presentations',
+      },
+      {
+        icon: 'video_equipment_icon.png',
+        name: 'videoEquipment',
+        description: 'Video conferencing equipment available',
+      },
+      {
+        icon: 'whiteboard_icon.png',
+        name: 'whiteboard',
+        description: 'Whiteboard and markers provided',
+      },
+      {
+        icon: 'wifi_icon.png',
+        name: 'wifi',
+        description: 'High-speed internet available',
+      }
     ];
     for (const amenityToSave of amenitiesToSave) {
       const savedAmenity = amenityRepository.create(amenityToSave);

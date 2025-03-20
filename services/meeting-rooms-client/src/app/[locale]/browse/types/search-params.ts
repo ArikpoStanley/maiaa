@@ -8,11 +8,11 @@ export type SearchParams = {
   maximumPrice?: string;
   venuePricing?: string;
   length?: string;
-  amenities?: string[];
-  eventTypes?: string[];
-  venueOfferings?: string[];
-  styles?: string[];
-  accessibilityAndCertifications?: string[];
-  cancellationPolicies?: string[];
+  amenities?: string;
+  eventTypes?: string;
+  venueOfferings?: string;
+  styles?: string;
+  accessibilityAndCertifications?: string;
+  cancellationPolicies?: string;
   pageNumber?: number;
 };

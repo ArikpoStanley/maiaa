@@ -9,6 +9,7 @@ import { BrowsePageContext } from '../../(shared)/providers/BrowsePageProvider';
 import { getMeetingRooms } from '../actions';
 import { useSearchParams } from 'next/navigation';
 import { getSearchParamsFromQuery } from '../../(shared)/utils/get-search-params-from-query';
+import { FiltersContext } from '../../(shared)/providers/FiltersProvider';
 
 interface IProps {
   meetingRoomsSearchResult: MeetingRoomSearchResult;
@@ -17,7 +18,8 @@ interface IProps {
 export const MeetingCardsList = ({ meetingRoomsSearchResult }: IProps) => {
   const { t } = useTranslation();
   const searchParams = useSearchParams();
-  const { meetingRooms, pagination, setMeetingRooms, setPriceRange, setPagination } = useContext(BrowsePageContext);
+  const { meetingRooms, pagination, setMeetingRooms, setPagination } = useContext(BrowsePageContext);
+  const { setPriceRange } = useContext(FiltersContext);
 
   useEffect(() => {
     setMeetingRooms(meetingRoomsSearchResult.meetingRooms);

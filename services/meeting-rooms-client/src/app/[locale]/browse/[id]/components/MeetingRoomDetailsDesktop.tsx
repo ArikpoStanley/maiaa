@@ -6,6 +6,7 @@ import { DescriptionWithHeadline } from './DescriptionWithHeadline';
 import {
   ADD_ONS_DESKTOP,
   DESCRIPTIONS,
+  EXPERIENCES,
   GALLERY_IMAGES,
   MOCK_FOOD_AND_BARS,
   MOCK_PLACES_OF_INTEREST,
@@ -337,7 +338,7 @@ export const MeetingRoomDetailsDesktop = () => {
           <DesktopSection
             title={t('browse:details.experiences')}
             subtitle={t('browse:details.experiencesDescription')}
-            content={<Experiences />}
+            content={<Experiences experiences={EXPERIENCES} />}
           />
         </div>
       </div>

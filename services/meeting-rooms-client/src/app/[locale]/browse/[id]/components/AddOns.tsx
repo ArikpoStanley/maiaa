@@ -1,5 +1,6 @@
 import { MeetingRoomDetailsCard } from '@/app/[locale]/browse/[id]/components/MeetingRoomDetailsCard';
 import { AddOnType } from '@/app/[locale]/browse/types/add-on.type';
+import { ShowMore } from '../../components/ShowMore';
 
 interface IProps {
   addOns: AddOnType[];
@@ -7,12 +8,12 @@ interface IProps {
 
 export const AddOns = ({ addOns }: IProps) => {
   return (
-    <>
-      {addOns.map((addOn, index) => (
-        <div key={addOn.name} className={index !== addOns.length - 1 ? 'mb-8' : ''}>
-          <MeetingRoomDetailsCard {...addOn} />
-        </div>
+    <ShowMore
+      elements={addOns.map(addOn => (
+        <MeetingRoomDetailsCard {...addOn} />
       ))}
-    </>
+      showAllText="browse:details.showAllAddOns"
+      showLessText="browse:details.showLessAddOns"
+    />
   );
 };

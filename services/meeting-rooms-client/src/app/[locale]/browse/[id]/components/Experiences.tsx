@@ -1,14 +1,19 @@
-import { EXPERIENCES } from '@/app/[locale]/browse/[id]/components/mocks/mocks';
 import { MeetingRoomDetailsCard } from '@/app/[locale]/browse/[id]/components/MeetingRoomDetailsCard';
+import { ExperienceType } from '../../types/experience.type';
+import { ShowMore } from '../../components/ShowMore';
 
-export const Experiences = () => {
+interface IProps {
+  experiences: ExperienceType[];
+}
+
+export const Experiences = ({ experiences }: IProps) => {
   return (
-    <>
-      {EXPERIENCES.map((experience, index) => (
-        <div key={experience.name} className={index !== EXPERIENCES.length - 1 ? 'mb-8' : ''}>
-          <MeetingRoomDetailsCard {...experience} />
-        </div>
+    <ShowMore
+      elements={experiences.map(experience => (
+        <MeetingRoomDetailsCard {...experience} />
       ))}
-    </>
+      showAllText="browse:details.showAllExperiences"
+      showLessText="browse:details.showLessExperiences"
+    />
   );
 };

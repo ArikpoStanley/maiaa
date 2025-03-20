@@ -16,12 +16,12 @@ export const mapSearchParamsToRequestBody = (searchParams: SearchParams): Meetin
     numberOfGuests: searchParams.numberOfGuests ? Number(searchParams.numberOfGuests) : undefined,
     date: searchParams.date,
     filter: {
-      cancellationPolicy: searchParams.cancellationPolicies,
-      accesibilityAndCertifications: searchParams.accessibilityAndCertifications,
-      styles: searchParams.styles,
-      venueOfferings: searchParams.venueOfferings,
-      eventTypes: searchParams.eventTypes,
-      amenities: searchParams.amenities
+      cancellationPolicy: searchParams.cancellationPolicies?.split(','),
+      accesibilityAndCertifications: searchParams.accessibilityAndCertifications?.split(','),
+      styles: searchParams.styles?.split(','),
+      venueOfferings: searchParams.venueOfferings?.split(','),
+      eventTypes: searchParams.eventTypes?.split(','),
+      amenities: searchParams.amenities?.split(','),
       // pricing: {
       //   isFullDay: searchParams.length === VenueLengthEnum.FullDay,
       //   min: searchParams.minimumPrice ? Number(searchParams.minimumPrice) : undefined,
@@ -30,7 +30,7 @@ export const mapSearchParamsToRequestBody = (searchParams: SearchParams): Meetin
       // }
     },
     pagination: {
-      pageNumber: searchParams.pageNumber ?? 1,
+      pageNumber: searchParams.pageNumber ?? 0,
       pageSize: 9
     }
   };

@@ -13,7 +13,8 @@ import {
   MOCK_TRANSPORTATION,
   SUBTITLE,
   WEEKLY_SCHEDULE,
-  GALLERY_IMAGES
+  GALLERY_IMAGES,
+  EXPERIENCES
 } from '@/app/[locale]/browse/[id]/components/mocks/mocks';
 import { YourHost } from '@/app/[locale]/browse/[id]/components/YourHost';
 import { Experiences } from '@/app/[locale]/browse/[id]/components/Experiences';
@@ -164,7 +165,7 @@ export const MeetingRoomDetailsMobile = () => {
       <div className="px-5 mt-12">
         <p className="text-display-sm font-medium text-strong">{t('browse:details.experiences')}</p>
         <p className="text-body-md mt-2 text-default mb-6">{t('browse:details.experiencesDescription')}</p>
-        <Experiences />
+        <Experiences experiences={EXPERIENCES} />
 
         <div className="mt-12">
           <p className="text-display-sm font-medium text-strong">{t('browse:details.addOns')}</p>

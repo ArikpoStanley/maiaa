@@ -3,7 +3,6 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { LENGTHS, SECTIONS, VENUE_PRICING } from '@/app/[locale]/browse/constants/filters';
 import { FilterSectionType } from '@/app/[locale]/browse/types/filter-section.type';
 import { FilterTabType } from '@/app/[locale]/browse/types/filter-tab';
-import { MAX, MIN } from '@/app/[locale]/browse/constants/price-ranges';
 import { makeSearchQueryWithFilters } from '@/app/[locale]/(shared)/utils/make-search-query-with-filters';
 import { getSearchParamsFromQuery } from '@/app/[locale]/(shared)/utils/get-search-params-from-query';
 import { updateSections } from '@/app/[locale]/browse/utils/update-sections';
@@ -22,6 +21,10 @@ interface IFiltersProvider {
   maximumPrice: number;
   minimumPrice: number;
   filterSections: FilterSectionType[];
+  priceRange: {
+    min: number;
+    max: number;
+  };
   // Functions
   resetFilters: () => void;
   confirmFilters: () => void;
@@ -29,6 +32,7 @@ interface IFiltersProvider {
   setIsFiltersModalOpen: Dispatch<SetStateAction<boolean>>;
   setIsCancellationPolicyModalOpen: Dispatch<SetStateAction<boolean>>;
   setFilterKeyword: Dispatch<SetStateAction<string>>;
+  setPriceRange: Dispatch<SetStateAction<{ min: number; max: number }>>;
   // Temporary setters (to be used inside the modal)
   tempVenuePricingTabs: FilterTabType[];
   setTempVenuePricingTabs: Dispatch<SetStateAction<FilterTabType[]>>;
@@ -48,10 +52,12 @@ const defaultContextValue: IFiltersProvider = {
   filterKeyword: '',
   venuePricingTabs: VENUE_PRICING,
   lengthTabs: LENGTHS,
-  minimumPrice: MIN,
-  maximumPrice: MAX,
+  minimumPrice: -1,
+  maximumPrice: -1,
+  priceRange: { min: -1, max: -1 },
   filterSections: SECTIONS,
 
+  setPriceRange: () => {},
   resetFilters: () => {},
   confirmFilters: () => {},
   cancelFilters: () => {},
@@ -61,8 +67,8 @@ const defaultContextValue: IFiltersProvider = {
 
   tempVenuePricingTabs: VENUE_PRICING,
   tempLengthTabs: LENGTHS,
-  tempMinimumPrice: MIN,
-  tempMaximumPrice: MAX,
+  tempMinimumPrice: -1,
+  tempMaximumPrice: -1,
   tempFilterSections: SECTIONS,
   setTempVenuePricingTabs: () => {},
   setTempLengthTabs: () => {},
@@ -81,8 +87,8 @@ export const FiltersProvider = ({ children }: { children: ReactElement }) => {
   // Confirmed filter state (driving URL and app state)
   const [venuePricingTabs, setVenuePricingTabs] = useState<FilterTabType[]>(VENUE_PRICING);
   const [lengthTabs, setLengthTabs] = useState<FilterTabType[]>(LENGTHS);
-  const [minimumPrice, setMinimumPrice] = useState<number>(MIN);
-  const [maximumPrice, setMaximumPrice] = useState<number>(MAX);
+  const [minimumPrice, setMinimumPrice] = useState<number>(-1);
+  const [maximumPrice, setMaximumPrice] = useState<number>(-1);
   const [filterSections, setFilterSections] = useState<FilterSectionType[]>(SECTIONS);
   const [filterKeyword, setFilterKeyword] = useState<string>('');
 
@@ -93,17 +99,22 @@ export const FiltersProvider = ({ children }: { children: ReactElement }) => {
   // Temporary filter state (used while the filter modal is open)
   const [tempVenuePricingTabs, setTempVenuePricingTabs] = useState<FilterTabType[]>(VENUE_PRICING);
   const [tempLengthTabs, setTempLengthTabs] = useState<FilterTabType[]>(LENGTHS);
-  const [tempMinimumPrice, setTempMinimumPrice] = useState<number>(MIN);
-  const [tempMaximumPrice, setTempMaximumPrice] = useState<number>(MAX);
+  const [tempMinimumPrice, setTempMinimumPrice] = useState<number>(-1);
+  const [tempMaximumPrice, setTempMaximumPrice] = useState<number>(-1);
   const [tempFilterSections, setTempFilterSections] = useState<FilterSectionType[]>(SECTIONS);
 
+  // From backend
+  const [priceRange, setPriceRange] = useState<{ min: number; max: number }>({ min: -1, max: -1 });
+
   useEffect(() => {
-    setTempMinimumPrice(minimumPrice);
-    setTempMaximumPrice(maximumPrice);
-    setTempVenuePricingTabs(venuePricingTabs);
-    setTempLengthTabs(lengthTabs);
-    setTempFilterSections(filterSections);
-  }, [minimumPrice, maximumPrice, venuePricingTabs, lengthTabs, filterSections]);
+    if (isFiltersModalOpen) {
+      setTempVenuePricingTabs(venuePricingTabs);
+      setTempLengthTabs(lengthTabs);
+      setTempFilterSections(filterSections);
+      setTempMinimumPrice(minimumPrice);
+      setTempMaximumPrice(maximumPrice);
+    }
+  }, [isFiltersModalOpen, venuePricingTabs, lengthTabs, filterSections, minimumPrice, maximumPrice]);
 
   useEffect(() => {
     if (searchParams) {
@@ -140,26 +151,30 @@ export const FiltersProvider = ({ children }: { children: ReactElement }) => {
         setFilterSections(prev => {
           let updated = [...prev];
           if (parsedSearchParams.amenities) {
-            updated = updateSections(updated, 'amenities', parsedSearchParams.amenities);
+            updated = updateSections(updated, 'amenities', parsedSearchParams.amenities?.split(','));
           }
           if (parsedSearchParams.eventTypes) {
-            updated = updateSections(updated, 'eventTypes', parsedSearchParams.eventTypes);
+            updated = updateSections(updated, 'eventTypes', parsedSearchParams.eventTypes?.split(','));
           }
           if (parsedSearchParams.venueOfferings) {
-            updated = updateSections(updated, 'venueOfferings', parsedSearchParams.venueOfferings);
+            updated = updateSections(updated, 'venueOfferings', parsedSearchParams.venueOfferings?.split(','));
           }
           if (parsedSearchParams.styles) {
-            updated = updateSections(updated, 'styles', parsedSearchParams.styles);
+            updated = updateSections(updated, 'styles', parsedSearchParams.styles?.split(','));
           }
           if (parsedSearchParams.accessibilityAndCertifications) {
             updated = updateSections(
               updated,
               'accessibilityAndCertifications',
-              parsedSearchParams.accessibilityAndCertifications
+              parsedSearchParams.accessibilityAndCertifications?.split(',')
             );
           }
           if (parsedSearchParams.cancellationPolicies) {
-            updated = updateSections(updated, 'cancellationPolicies', parsedSearchParams.cancellationPolicies);
+            updated = updateSections(
+              updated,
+              'cancellationPolicies',
+              parsedSearchParams.cancellationPolicies?.split(',')
+            );
           }
           return updated;
         });
@@ -167,16 +182,12 @@ export const FiltersProvider = ({ children }: { children: ReactElement }) => {
     }
   }, [searchParams]);
 
-  // When opening the modal, initialize the temporary state with the confirmed state.
   useEffect(() => {
-    if (isFiltersModalOpen) {
-      setTempVenuePricingTabs(venuePricingTabs);
-      setTempLengthTabs(lengthTabs);
-      setTempMinimumPrice(minimumPrice);
-      setTempMaximumPrice(maximumPrice);
-      setTempFilterSections(filterSections);
-    }
-  }, [isFiltersModalOpen, venuePricingTabs, lengthTabs, minimumPrice, maximumPrice, filterSections]);
+    setTempMinimumPrice(priceRange.min);
+    setTempMaximumPrice(priceRange.max);
+    setMinimumPrice(priceRange.min);
+    setMaximumPrice(priceRange.max);
+  }, [priceRange]);
 
   const confirmFilters = () => {
     setVenuePricingTabs(tempVenuePricingTabs);
@@ -213,12 +224,12 @@ export const FiltersProvider = ({ children }: { children: ReactElement }) => {
       neighbourhood,
       date,
       numberOfGuests,
-      amenities,
-      eventTypes,
-      venueOfferings,
-      styles,
-      accessibilityAndCertifications,
-      cancellationPolicies
+      amenities: amenities?.join(','),
+      eventTypes: eventTypes?.join(','),
+      venueOfferings: venueOfferings?.join(','),
+      styles: styles?.join(','),
+      accessibilityAndCertifications: accessibilityAndCertifications?.join(','),
+      cancellationPolicies: cancellationPolicies?.join(',')
     };
 
     const queryString = makeSearchQueryWithFilters(options);
@@ -234,9 +245,11 @@ export const FiltersProvider = ({ children }: { children: ReactElement }) => {
     setFilterKeyword('');
     setVenuePricingTabs(VENUE_PRICING);
     setLengthTabs(LENGTHS);
-    setMinimumPrice(MIN);
-    setMaximumPrice(MAX);
     setFilterSections(SECTIONS);
+    setMinimumPrice(priceRange.min);
+    setMaximumPrice(priceRange.max);
+    setTempMinimumPrice(priceRange.min);
+    setTempMaximumPrice(priceRange.max);
   };
 
   return (
@@ -250,6 +263,8 @@ export const FiltersProvider = ({ children }: { children: ReactElement }) => {
         minimumPrice,
         maximumPrice,
         filterSections,
+        priceRange,
+        setPriceRange,
         resetFilters,
         confirmFilters,
         cancelFilters,

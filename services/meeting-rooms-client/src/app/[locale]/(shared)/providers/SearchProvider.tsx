@@ -2,6 +2,7 @@ import { createContext, Dispatch, ReactElement, SetStateAction, useEffect, useSt
 import { SearchColumnsEnum } from '@/app/[locale]/(shared)/enums/search-columns.enum';
 import { useSearchParams } from 'next/navigation';
 import { LocationType } from '@/data/schemas/location';
+import { useLocalStorage } from '../hooks/useLocalStorage';
 
 interface SearchContextType {
   activeColumn: SearchColumnsEnum;
@@ -62,8 +63,8 @@ export const SearchProvider = ({ children }: { children: ReactElement }) => {
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
   const [isSearchCalendarModalOpen, setIsSearchCalendarModalOpen] = useState(false);
   const [isSearchbarActive, setIsSearchbarActive] = useState(false);
-  const [availableCities, setAvailableCities] = useState<LocationType[]>([]);
-  const [availableNeighborhoods, setAvailableNeighborhoods] = useState<LocationType[]>([]);
+  const [availableCities, setAvailableCities] = useLocalStorage<LocationType[]>('availableCities', []);
+  const [availableNeighborhoods, setAvailableNeighborhoods] = useLocalStorage<LocationType[]>('availableNeighborhoods', []);
 
   const searchParams = useSearchParams();
 

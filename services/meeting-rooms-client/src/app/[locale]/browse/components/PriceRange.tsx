@@ -7,19 +7,15 @@ import Slider from 'rc-slider';
 import 'rc-slider/assets/index.css';
 import '@/app/[locale]/(shared)/styles/slider.css';
 import { useIsMobile } from '@/app/[locale]/(shared)/hooks/useIsMobile';
-import {
-  DISTRIBUTION_DATA_DESKTOP,
-  DISTRIBUTION_DATA_MOBILE,
-  MAX,
-  MIN
-} from '@/app/[locale]/browse/constants/price-ranges';
+import { DISTRIBUTION_DATA_DESKTOP, DISTRIBUTION_DATA_MOBILE } from '@/app/[locale]/browse/constants/price-ranges';
 
 export const PriceRange = () => {
   const {
     tempMinimumPrice: minimumPrice,
     tempMaximumPrice: maximumPrice,
     setTempMinimumPrice: setMinimumPrice,
-    setTempMaximumPrice: setMaximumPrice
+    setTempMaximumPrice: setMaximumPrice,
+    priceRange
   } = useContext(FiltersContext);
   const [tempMinValue, setTempMinValue] = useState(minimumPrice);
   const [tempMaxValue, setTempMaxValue] = useState(maximumPrice);
@@ -82,8 +78,11 @@ export const PriceRange = () => {
       const maxCount = Math.max(...distribution, 1);
       const heightPercent = (count / maxCount) * 100;
 
-      const barMin = MIN + (index / distribution.length) * (MAX - MIN);
-      const barMax = index === distribution.length - 1 ? MAX : barMin + (1 / distribution.length) * (MAX - MIN);
+      const barMin = priceRange.min + (index / distribution.length) * (priceRange.max - priceRange.min);
+      const barMax =
+        index === distribution.length - 1
+          ? priceRange.max
+          : barMin + (1 / distribution.length) * (priceRange.max - priceRange.min);
 
       const isWithinRange = barMin >= minimumPrice && barMax <= maximumPrice;
       const barColor = isWithinRange ? 'bg-nebula' : 'bg-slate-200';
@@ -108,8 +107,8 @@ export const PriceRange = () => {
         <Slider
           range
           allowCross={false}
-          min={MIN}
-          max={MAX}
+          min={priceRange.min}
+          max={priceRange.max}
           value={[minimumPrice, maximumPrice]}
           onChange={handleSliderChange}
           styles={{

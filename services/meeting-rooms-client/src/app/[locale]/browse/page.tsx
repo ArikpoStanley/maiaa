@@ -12,6 +12,7 @@ interface IProps {
 
 async function BrowsePage(props: IProps) {
   const searchParams = await props.searchParams;
+  console.log('searchParams', searchParams);
   const data = await searchMeetingRooms(searchParams);
 
   return (
