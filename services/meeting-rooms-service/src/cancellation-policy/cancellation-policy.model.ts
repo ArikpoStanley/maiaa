@@ -1,4 +1,5 @@
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+import { CancellationPolicyName } from './cancellation-policy.name.enum';
 
 interface CancellationPolicyDuration {
   amount: number;
@@ -11,7 +12,7 @@ export class CancellationPolicy {
   id?: string;
 
   @Column()
-  name: string;
+  name: CancellationPolicyName;
 
   @Column('json')
   duration: CancellationPolicyDuration;

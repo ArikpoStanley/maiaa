@@ -130,7 +130,7 @@ export class MeetingRoomsService {
       newMeetingRoomDTO.activities,
     );
 
-    const pricingPlans = await this.pricingPlanService.create(
+    const pricingPlans = await this.pricingPlanService.createForMeetingRoom(
       newMeetingRoomDTO.pricing,
     );
 
@@ -159,7 +159,7 @@ export class MeetingRoomsService {
       styles: newMeetingRoomDTO.styles, //TODO: do we need collection in database for this or we can read if from config file?
       eventTypes: newMeetingRoomDTO.eventTypes,
       activities,
-      transportation: newMeetingRoomDTO.transportation,
+      nearbyLocations: newMeetingRoomDTO.nearbyLocations,
       transitionTime: newMeetingRoomDTO.transitionTime, // TODO: do we need this, can we merge it with transportation
       cancellationPolicy,
       accessibiltyAndCertifications: accessibiltyAndCertifications,

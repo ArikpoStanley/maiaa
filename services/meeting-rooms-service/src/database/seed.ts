@@ -16,7 +16,11 @@ import { findAllAndDelete } from '../utils';
 import { ExchangeRateApiInterface } from '../exchange-rates-api/exchange-rates.api.interface';
 import { VenueOffer } from '../venue-offer/venue-offer.model';
 import { AccessibiltyAndCertification } from '../accessibilty-and-certification/accessibilty-and-certification.model';
-
+import { AccessibiltyAndCertificationType } from '../accessibilty-and-certification/accessibility-and-ceritification.type.enum';
+import { AmmenityCategory } from '../amenity/amenity.category.enum';
+import { CancellationPolicyName } from '../cancellation-policy/cancellation-policy.name.enum';
+import { VenueOfferCategory } from '../venue-offer/venue-offer-category.enum';
+import { AddOn } from '../add-on/add-on.model';
 
 const meetingRoomsImageUrls = [
   'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-1.webp',
@@ -25,22 +29,40 @@ const meetingRoomsImageUrls = [
   'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-4.webp',
   'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-5.webp',
   'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-6.webp',
-]
+];
 
-const possibleVeneuOfferNames = [
-  'Barista',
-  'Catering available',
-  'Onsite chef',
-  'Beer tasting',
-  'Wine tasting',
-  'Guided tour',
+const possibleVeneuOffers: VenueOffer[] = [
+  {
+    name: 'Barista',
+    category: VenueOfferCategory.CULINARY_SERVICES,
+  },
+  {
+    name: 'Catering available',
+    category: VenueOfferCategory.CULINARY_SERVICES,
+  },
+  {
+    name: 'Onsite chef',
+    category: VenueOfferCategory.CULINARY_SERVICES,
+  },
+  {
+    name: 'Beer tasting',
+    category: VenueOfferCategory.EXPERIENCES,
+  },
+  {
+    name: 'Wine tasting',
+    category: VenueOfferCategory.EXPERIENCES,
+  },
+  {
+    name: 'Guided tour',
+    category: VenueOfferCategory.EXPERIENCES,
+  },
 ];
 
 // Function to create a list of 3 unique random VenueOffer objects
 function getRandomVenueOffers(venueOfferRecords: VenueOffer[]): VenueOffer[] {
-  const shuffledNames = [...possibleVeneuOfferNames].sort(
-    () => 0.5 - Math.random(),
-  );
+  const shuffledNames = [...possibleVeneuOffers]
+    .map((entity) => entity.name)
+    .sort(() => 0.5 - Math.random());
   const selectedNames = shuffledNames.slice(0, 3);
 
   const filteredVenueOffers = venueOfferRecords.filter((venueOffer) =>
@@ -49,20 +71,32 @@ function getRandomVenueOffers(venueOfferRecords: VenueOffer[]): VenueOffer[] {
   return filteredVenueOffers;
 }
 
-const possibleAccessibiltyAndCertificationNames = [
-  'Easy to park',
-  'Close to public transportation',
-  'ISO 20121:2024 certified',
-  'Green Key certified',
+const possibleAccessibiltyAndCertification: AccessibiltyAndCertification[] = [
+  {
+    name: 'Easy to park',
+    type: AccessibiltyAndCertificationType.ACCESSIBILITY,
+  },
+  {
+    name: 'Close to public transportation',
+    type: AccessibiltyAndCertificationType.ACCESSIBILITY,
+  },
+  {
+    name: 'ISO 20121:2024 certified',
+    type: AccessibiltyAndCertificationType.CERTIFICATION,
+  },
+  {
+    name: 'Green Key certified',
+    type: AccessibiltyAndCertificationType.CERTIFICATION,
+  },
 ];
 
 // Function to create a list of 3 unique random AccessibiltyAndCertification objects
 function getRandomAccessibilityAndCertifications(
   savedRecords: AccessibiltyAndCertification[],
 ): AccessibiltyAndCertification[] {
-  const shuffledNames = [...possibleAccessibiltyAndCertificationNames].sort(
-    () => 0.5 - Math.random(),
-  );
+  const shuffledNames = [...possibleAccessibiltyAndCertification]
+    .map((entry) => entry.name)
+    .sort(() => 0.5 - Math.random());
   const selectedNames = shuffledNames.slice(0, 3);
 
   const filtered = savedRecords.filter((entity) =>
@@ -92,11 +126,191 @@ function getRandomEventTypes(): MeetingRoom['eventTypes'] {
   return shuffledTypes.slice(0, 3);
 }
 
+const possibleAddOns: AddOn[] = [
+  {
+    name: 'Coffee',
+    descriptions: 'Fresh coffee for guests',
+    image: 'coffee_icon.png',
+    pricingPlans: [],
+    type: 'other',
+  },
+  {
+    name: 'Morning breakfast',
+    descriptions: 'Fresh coffee for guests',
+    image: 'coffee_icon.png',
+    pricingPlans: [],
+    type: 'other',
+  },
+  {
+    name: 'Big breakfast',
+    descriptions: 'Perfect breakfast for the hungry person',
+    image: 'coffee_icon.png',
+    pricingPlans: [],
+    type: 'other',
+  },
+  {
+    name: 'Fruit',
+    descriptions: 'Fresh fruit',
+    image: 'coffee_icon.png',
+    pricingPlans: [],
+    type: 'other',
+  },
+];
+
+const possibleNearbyLocations: MeetingRoom['nearbyLocations'] = [
+  {
+    name: 'Tivoli Garden',
+    distance: '98m',
+    category: 'places',
+  },
+  {
+    name: 'Islands Brygge',
+    distance: '120m',
+    category: 'places',
+  },
+  {
+    name: 'Frederiks Brygge',
+    distance: '120m',
+    category: 'places',
+  },
+  {
+    name: 'Shopping center',
+    distance: '20m',
+    category: 'foodAndBars',
+  },
+  {
+    name: 'Kodbyen',
+    distance: '60m',
+    category: 'foodAndBars',
+  },
+  {
+    name: 'Carlsberg byen',
+    distance: '120m',
+    category: 'foodAndBars',
+  },
+  {
+    name: 'Carlsberg St.',
+    distance: '20m',
+    category: 'transportation',
+  },
+  {
+    name: 'Enghavevej St.',
+    distance: '60m',
+    category: 'transportation',
+  },
+  {
+    name: 'Havneholmen St.',
+    distance: '120m',
+    category: 'transportation',
+  },
+];
+
+function getRandomNearbyLocations(): MeetingRoom['nearbyLocations'] {
+  return possibleNearbyLocations;
+}
+
+function getRandomAddons(addonRecords: AddOn[]): AddOn[] {
+  const retVal: AddOn[] = [];
+  const selectedAddonsIds = Array.from({ length: 3 }, () =>
+    Math.floor(Math.random() * 4),
+  );
+  const uniqueIds = new Set(selectedAddonsIds);
+
+  for (let id of uniqueIds) {
+    retVal.push(addonRecords[id]);
+  }
+
+  return retVal;
+}
+
+async function createPricingPlans(
+  exchangeRateApiService: ExchangeRateApiInterface,
+  pricingPlanRepository,
+  isForMeetingRoom: boolean = true,
+): Promise<PricingPlan[]> {
+  const pricingPlans: PricingPlan[] = [];
+
+  const pricingPlanTypes = [
+    PricingPlanType.PER_PERSON,
+    PricingPlanType.PEER_MEETING_ROOM,
+  ];
+  const currencies = ['DKK', 'EUR', 'USD'];
+
+  // Create FULL_DAY and/or HALF_DAY pricing plans
+  const createFullDay = Math.random() > 0.5;
+  const createHalfDay = Math.random() > 0.5 || !createFullDay;
+
+  if (createFullDay) {
+    const amount = parseFloat(
+      (
+        Math.random() * (isForMeetingRoom ? 1000 : 10) +
+        (isForMeetingRoom ? 300 : 10)
+      ).toFixed(2),
+    ); // Random full-day rate between 300 and 1300
+    const currency = currencies[Math.floor(Math.random() * currencies.length)];
+    const estimatedAmount = await exchangeRateApiService.convert(
+      currency,
+      'EUR',
+      amount,
+    );
+
+    const fullDayPricingPlan = pricingPlanRepository.create({
+      type: pricingPlanTypes[
+        Math.floor(Math.random() * pricingPlanTypes.length)
+      ],
+      reservationType: ReservationType.FULL_DAY,
+      amount: amount,
+      estimatedAmount: estimatedAmount,
+      currency: currency,
+      reservationConstraints: {
+        minimumCharge: parseFloat((Math.random() * 200 + 100).toFixed(2)), // Minimum charge between 100 and 300
+        length: 8, // Full-day length in hours
+      },
+    });
+    const pricingPlan = await pricingPlanRepository.save(fullDayPricingPlan);
+    pricingPlans.push(pricingPlan);
+  }
+
+  if (createHalfDay) {
+    const amount = parseFloat(
+      (
+        Math.random() * (isForMeetingRoom ? 500 : 5) +
+        (isForMeetingRoom ? 150 : 3)
+      ).toFixed(2),
+    ); // Random half-day rate between 150 and 650
+    const currency = currencies[Math.floor(Math.random() * currencies.length)];
+    const estimatedAmount = await exchangeRateApiService.convert(
+      currency,
+      'EUR',
+      amount,
+    );
+
+    const halfDayPricingPlan = pricingPlanRepository.create({
+      type: pricingPlanTypes[
+        Math.floor(Math.random() * pricingPlanTypes.length)
+      ],
+      reservationType: ReservationType.HALF_DAY,
+      amount: amount,
+      estimatedAmount: estimatedAmount,
+      currency: currency,
+      reservationConstraints: {
+        minimumCharge: parseFloat((Math.random() * 150 + 75).toFixed(2)), // Minimum charge between 75 and 225
+        length: 4, // Half-day length in hours
+      },
+    });
+    const pricingPlan = await pricingPlanRepository.save(halfDayPricingPlan);
+    pricingPlans.push(pricingPlan);
+  }
+
+  return pricingPlans;
+}
+
 export const seedDatabase = async (
   dataSource: DataSource,
   exchangeRateApiService: ExchangeRateApiInterface,
 ) => {
   try {
+    console.log('Starting database seeding...');
     const cityRepository = dataSource.getRepository(City);
     const neighborhoodRepository = dataSource.getRepository(CityNeighborhood);
     const locationRepository = dataSource.getRepository(Location);
@@ -110,12 +324,15 @@ export const seedDatabase = async (
       AccessibiltyAndCertification,
     );
 
+    const addOnRepository = dataSource.getRepository(AddOn);
+
     // Clear repositories in dependency order
     await findAllAndDelete(accessibilityAndCertificationRepository);
     await findAllAndDelete(venueOfferRepository);
     await findAllAndDelete(amenityRepository);
     await findAllAndDelete(meetingRoomRepository);
     await findAllAndDelete(cancellationPolicyRepository);
+    await findAllAndDelete(addOnRepository);
     await findAllAndDelete(pricingPlanRepository);
     await findAllAndDelete(locationRepository);
     await findAllAndDelete(neighborhoodRepository);
@@ -124,10 +341,11 @@ export const seedDatabase = async (
     // create accessibiltyAndCertification
     const savedAccessibiltyAndCertification: AccessibiltyAndCertification[] =
       [];
-    for (const name of possibleAccessibiltyAndCertificationNames) {
+    for (const accessibilityAndCertificationEntry of possibleAccessibiltyAndCertification) {
       const savedAccesibilityAndCertification =
         accessibilityAndCertificationRepository.create({
-          name: name,
+          name: accessibilityAndCertificationEntry.name,
+          type: accessibilityAndCertificationEntry.type,
         });
       const dbAccessibilityAndCertification =
         await accessibilityAndCertificationRepository.save(
@@ -138,9 +356,10 @@ export const seedDatabase = async (
 
     // create venue offers
     const savedVenueOffers: VenueOffer[] = [];
-    for (const venueOfferName of possibleVeneuOfferNames) {
+    for (const venueOffer of possibleVeneuOffers) {
       const savedVenueOffer = venueOfferRepository.create({
-        name: venueOfferName,
+        name: venueOffer.name,
+        category: venueOffer.category,
       });
       const dbVenueOffer = await venueOfferRepository.save(savedVenueOffer);
       savedVenueOffers.push(dbVenueOffer);
@@ -152,73 +371,87 @@ export const seedDatabase = async (
       {
         icon: 'audio_equipment_icon.png',
         name: 'audioEquipment',
+        category: AmmenityCategory.EQUIPMENT_AND_TECHNOLOGY,
         description: 'Professional audio equipment available',
       },
       {
         icon: 'breakout_space_icon.png',
         name: 'breakoutSpace',
+        category: AmmenityCategory.COMFORT_AND_ESSENTIALS,
         description: 'Dedicated breakout areas for group discussions',
       },
       {
         icon: 'coffee_tea_icon.png',
         name: 'coffeeAndTea',
+        category: AmmenityCategory.COMFORT_AND_ESSENTIALS,
         description: 'Complimentary coffee and tea service',
       },
       {
         icon: 'flip_chart_icon.png',
         name: 'flipChart',
+        category: AmmenityCategory.EQUIPMENT_AND_TECHNOLOGY,
         description: 'Flip chart and markers provided',
       },
       {
         icon: 'free_parking_icon.png',
+        category: AmmenityCategory.ACCESSIBILITY_AND_CONVENIENCE,
         name: 'freeParking',
         description: 'Free parking available on site',
       },
       {
         icon: 'lounge_area_icon.png',
+        category: AmmenityCategory.COMFORT_AND_ESSENTIALS,
         name: 'loungeArea',
         description: 'Comfortable lounge area for breaks',
       },
       {
         icon: 'note_taking_icon.png',
         name: 'noteTakingMaterial',
+        category: AmmenityCategory.EQUIPMENT_AND_TECHNOLOGY,
         description: 'Notepads and pens provided',
       },
       {
         icon: 'printer_icon.png',
+        category: AmmenityCategory.EQUIPMENT_AND_TECHNOLOGY,
         name: 'printer',
         description: 'Printing and scanning facilities available',
       },
       {
         icon: 'projector_icon.png',
+        category: AmmenityCategory.EQUIPMENT_AND_TECHNOLOGY,
         name: 'projector',
         description: 'HD projector available',
       },
       {
         icon: 'smart_board_icon.png',
+        category: AmmenityCategory.EQUIPMENT_AND_TECHNOLOGY,
         name: 'smartBoard',
         description: 'Interactive smart board for presentations',
       },
       {
         icon: 'television_icon.png',
+        category: AmmenityCategory.EQUIPMENT_AND_TECHNOLOGY,
         name: 'television',
         description: 'Large screen TV for presentations',
       },
       {
         icon: 'video_equipment_icon.png',
+        category: AmmenityCategory.EQUIPMENT_AND_TECHNOLOGY,
         name: 'videoEquipment',
         description: 'Video conferencing equipment available',
       },
       {
         icon: 'whiteboard_icon.png',
+        category: AmmenityCategory.EQUIPMENT_AND_TECHNOLOGY,
         name: 'whiteboard',
         description: 'Whiteboard and markers provided',
       },
       {
         icon: 'wifi_icon.png',
+        category: AmmenityCategory.EQUIPMENT_AND_TECHNOLOGY,
         name: 'wifi',
         description: 'High-speed internet available',
-      }
+      },
     ];
     for (const amenityToSave of amenitiesToSave) {
       const savedAmenity = amenityRepository.create(amenityToSave);
@@ -229,10 +462,22 @@ export const seedDatabase = async (
     // Create 4 cancellation policies
     const savedCancelationPolicies: CancellationPolicy[] = [];
     const cancellationPolicies: CancellationPolicy[] = [
-      { name: 'flexible', duration: { amount: 24, unit: 'hours' } },
-      { name: 'firm', duration: { amount: 7, unit: 'days' } },
-      { name: 'moderate', duration: { amount: 3, unit: 'days' } },
-      { name: 'strict', duration: { amount: 14, unit: 'days' } },
+      {
+        name: CancellationPolicyName.FLEXIBLE,
+        duration: { amount: 24, unit: 'hours' },
+      },
+      {
+        name: CancellationPolicyName.FIRM,
+        duration: { amount: 7, unit: 'days' },
+      },
+      {
+        name: CancellationPolicyName.MODERATE,
+        duration: { amount: 3, unit: 'days' },
+      },
+      {
+        name: CancellationPolicyName.STRICT,
+        duration: { amount: 14, unit: 'days' },
+      },
     ];
 
     for (const policy of cancellationPolicies) {
@@ -244,6 +489,19 @@ export const seedDatabase = async (
         await cancellationPolicyRepository.save(cancellationPolicy);
       savedCancelationPolicies.push(savedCancelationPolicy);
     }
+
+    // create AddOns with pricingPlans
+    let addonRecords: AddOn[] = [];
+    for (const addOn of possibleAddOns) {
+      const pricingPlans: PricingPlan[] = await createPricingPlans(
+        exchangeRateApiService,
+        pricingPlanRepository,
+        false,
+      );
+      addOn.pricingPlans = pricingPlans;
+      addonRecords.push(addOn);
+    }
+    addonRecords = await addOnRepository.save(addonRecords);
 
     // Array of Danish cities with neighborhoods
     const citiesWithNeighborhoods = [
@@ -333,12 +591,36 @@ export const seedDatabase = async (
 
           const gallery: Gallery = {
             images: [
-              { image: selectedMeetingRoomImages[0], category: GalleryImageCategory.PRIMARY },
+              {
+                image: selectedMeetingRoomImages[0],
+                category: GalleryImageCategory.PRIMARY,
+              },
               {
                 image: selectedMeetingRoomImages[1],
                 category: GalleryImageCategory.SECONDARY,
               },
-              { image: selectedMeetingRoomImages[2], category: GalleryImageCategory.TERTIARY },
+              {
+                image: selectedMeetingRoomImages[2],
+                category: GalleryImageCategory.TERTIARY,
+              },
+              {
+                image: selectedMeetingRoomImages[1],
+                category: GalleryImageCategory.OTHER,
+                title: 'Lorem ipsum dolor sit amet, consectetur adipiscing.',
+                subtitle:
+                  'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.',
+                description:
+                  'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.',
+              },
+              {
+                image: selectedMeetingRoomImages[2],
+                category: GalleryImageCategory.OTHER,
+                title: 'Lorem ipsum dolor sit amet, consectetur adipiscing.',
+                subtitle:
+                  'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.',
+                description:
+                  'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.',
+              },
             ],
           };
 
@@ -347,6 +629,7 @@ export const seedDatabase = async (
             firstName: 'John',
             lastName: 'Doe',
             image: 'path_to_host_image',
+            about: 'Lorem ipsum dolor sit amet, consectetur adipiscing.',
           };
 
           const activities: MeetingRoomActivity[] = [
@@ -355,77 +638,11 @@ export const seedDatabase = async (
           ];
 
           // Create pricing plan for meeting room
-          const pricingPlanTypes = [
-            PricingPlanType.PER_PERSON,
-            PricingPlanType.PEER_MEETING_ROOM,
-          ];
-          const currencies = ['DKK', 'EUR', 'USD'];
-
-          const pricingPlans: PricingPlan[] = [];
-
-          // Create FULL_DAY and/or HALF_DAY pricing plans
-          const createFullDay = Math.random() > 0.5;
-          const createHalfDay = Math.random() > 0.5 || !createFullDay;
-
-          if (createFullDay) {
-            const amount = parseFloat((Math.random() * 1000 + 300).toFixed(2)); // Random full-day rate between 300 and 1300
-            const currency =
-              currencies[Math.floor(Math.random() * currencies.length)];
-            const estimatedAmount = await exchangeRateApiService.convert(
-              currency,
-              'EUR',
-              amount,
-            );
-
-            const fullDayPricingPlan = pricingPlanRepository.create({
-              type: pricingPlanTypes[
-                Math.floor(Math.random() * pricingPlanTypes.length)
-              ],
-              reservationType: ReservationType.FULL_DAY,
-              amount: amount,
-              estimatedAmount: estimatedAmount,
-              currency: currency,
-              reservationConstraints: {
-                minimumCharge: parseFloat(
-                  (Math.random() * 200 + 100).toFixed(2),
-                ), // Minimum charge between 100 and 300
-                length: 8, // Full-day length in hours
-              },
-            });
-            const pricingPlan =
-              await pricingPlanRepository.save(fullDayPricingPlan);
-            pricingPlans.push(pricingPlan);
-          }
-
-          if (createHalfDay) {
-            const amount = parseFloat((Math.random() * 500 + 150).toFixed(2)); // Random half-day rate between 150 and 650
-            const currency =
-              currencies[Math.floor(Math.random() * currencies.length)];
-            const estimatedAmount = await exchangeRateApiService.convert(
-              currency,
-              'EUR',
-              amount,
-            );
-
-            const halfDayPricingPlan = pricingPlanRepository.create({
-              type: pricingPlanTypes[
-                Math.floor(Math.random() * pricingPlanTypes.length)
-              ],
-              reservationType: ReservationType.HALF_DAY,
-              amount: amount,
-              estimatedAmount: estimatedAmount,
-              currency: currency,
-              reservationConstraints: {
-                minimumCharge: parseFloat(
-                  (Math.random() * 150 + 75).toFixed(2),
-                ), // Minimum charge between 75 and 225
-                length: 4, // Half-day length in hours
-              },
-            });
-            const pricingPlan =
-              await pricingPlanRepository.save(halfDayPricingPlan);
-            pricingPlans.push(pricingPlan);
-          }
+          const pricingPlans: PricingPlan[] = await createPricingPlans(
+            exchangeRateApiService,
+            pricingPlanRepository,
+            true,
+          );
 
           // get random cancellation policy
           const savedCancelationPolicy =
@@ -458,17 +675,8 @@ export const seedDatabase = async (
             host,
             pricingPlans,
             amenities: savedAmenities,
-            addOns: [
-              {
-                id: '1',
-                name: 'Coffee',
-                descriptions: 'Fresh coffee for guests',
-                icon: 'coffee_icon.png',
-                price: { amount: 10, currency: 'DKK' },
-              },
-            ],
+            addOns: getRandomAddons(addonRecords),
             styles: selectedStyles as unknown as any,
-            transportation: [{ name: 'Metro', distance: Math.random() * 2 }],
             activities,
             transitionTime: Math.floor(Math.random() * 15 + 5), // Random transition time (5 to 20 minutes)
             cancellationPolicy: savedCancelationPolicy,
@@ -478,12 +686,14 @@ export const seedDatabase = async (
               getRandomAccessibilityAndCertifications(
                 savedAccessibiltyAndCertification,
               ),
+            nearbyLocations: getRandomNearbyLocations(),
           });
 
           await meetingRoomRepository.save(meetingRoom); // Save the meeting room
         }
       }
     }
+
     console.log('Database seeding completed!');
   } catch (error) {
     console.error('Error during database seeding:', error);

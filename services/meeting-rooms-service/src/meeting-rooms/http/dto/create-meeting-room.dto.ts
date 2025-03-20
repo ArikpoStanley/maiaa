@@ -6,6 +6,9 @@ export const CreateMeetingRoomDTOSchema = z.object({
   about: z.string(),
   gallery: z.array(
     z.object({
+      title: z.string().optional(),
+      subtitle: z.string().optional(),
+      description: z.string().optional(),
       image: z.string(),
       category: z.nativeEnum(GalleryImageCategory),
     }),
@@ -70,6 +73,7 @@ export const CreateMeetingRoomDTOSchema = z.object({
     firstName: z.string(),
     lastName: z.string(),
     image: z.string(),
+    about: z.string(),
   }),
   pricing: z.object({
     options: z.object({
@@ -141,10 +145,17 @@ export const CreateMeetingRoomDTOSchema = z.object({
     }),
   ),
   accessibiltyAndCertifications: z.array(z.object({ name: z.string() })),
-  transportation: z.array(
+  // transportation: z.array(
+  //   z.object({
+  //     name: z.string(),
+  //     distance: z.number(),
+  //   }),
+  // ),
+  nearbyLocations: z.array(
     z.object({
       name: z.string(),
-      distance: z.number(),
+      distance: z.string(),
+      category: z.enum(['places', 'foodAndBars', 'transportation']),
     }),
   ),
   activities: z.array(

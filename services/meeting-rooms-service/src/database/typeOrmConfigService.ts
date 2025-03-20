@@ -11,16 +11,16 @@ import { Environment } from '../config/config.validator';
 import { Amenity } from '../amenity/amenity.model';
 import { VenueOffer } from '../venue-offer/venue-offer.model';
 import { AccessibiltyAndCertification } from '../accessibilty-and-certification/accessibilty-and-certification.model';
+import { AddOn } from '../add-on/add-on.model';
 
 @Injectable()
 export class TypeOrmConfigService implements TypeOrmOptionsFactory {
-  constructor(private configService: ConfigService) { }
+  constructor(private configService: ConfigService) {}
 
   createTypeOrmOptions(): TypeOrmModuleOptions {
     const environment = this.configService.get<Environment>('NODE_ENV');
     const isProductionEnv =
-      environment === Environment.prod ||
-      environment === Environment.staging;
+      environment === Environment.prod || environment === Environment.staging;
 
     return {
       type: 'postgres',
@@ -39,6 +39,7 @@ export class TypeOrmConfigService implements TypeOrmOptionsFactory {
         Amenity,
         VenueOffer,
         AccessibiltyAndCertification,
+        AddOn,
       ],
       synchronize: environment !== Environment.prod,
 

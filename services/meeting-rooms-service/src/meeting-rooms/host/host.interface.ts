@@ -6,4 +6,6 @@ export class Host {
   lastName!: string;
 
   image!: string;
+
+  about!: string;
 }

@@ -7,6 +7,9 @@ export const UpdateMeetingRoomDTOSchema = z.object({
   about: z.string(),
   gallery: z.array(
     z.object({
+      title: z.string().optional(),
+      subtitle: z.string().optional(),
+      description: z.string().optional(),
       image: z.string(),
       category: z.nativeEnum(GalleryImageCategory),
     }),
@@ -71,6 +74,7 @@ export const UpdateMeetingRoomDTOSchema = z.object({
     firstName: z.string(),
     lastName: z.string(),
     image: z.string(),
+    about: z.string(),
   }),
   pricing: z.object({
     options: z.object({
