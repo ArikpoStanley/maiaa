@@ -8,14 +8,21 @@ import { ReservationType } from '../reservation-type.enum';
 import { EXCHANGE_RATE_API } from '../../exchange-rates-api/exchange-rates.api.constants';
 import { ExchangeRateApiInterface } from '../../exchange-rates-api/exchange-rates.api.interface';
 import { Cron, CronExpression } from '@nestjs/schedule';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class PricingPlanService {
+
+  private BASE_PLATFORM_CURRENCY: string;
+
   constructor(
     @Inject(PRICING_PLAN_REPOSITORY) private repository: PricingPlanRepository,
     @Inject(EXCHANGE_RATE_API)
     private exchangeRateApi: ExchangeRateApiInterface,
-  ) {}
+    private configService: ConfigService
+  ) {
+    this.BASE_PLATFORM_CURRENCY = this.configService.getOrThrow("BASE_PLATFORM_CURRENCY")
+  }
 
   async createForMeetingRoom(
     payload: CreateMeetingRoomDTO['pricing'],
@@ -33,7 +40,7 @@ export class PricingPlanService {
         amount: payload.full.rate.amount,
         estimatedAmount: await this.exchangeRateApi.convert(
           payload.full.rate.currency,
-          'EUR',
+          this.BASE_PLATFORM_CURRENCY,
           payload.full.rate.amount,
         ),
         currency: payload.full.rate.currency,
@@ -55,9 +62,9 @@ export class PricingPlanService {
         amount: payload.half.rate.amount,
         estimatedAmount: await this.exchangeRateApi.convert(
           payload.half.rate.currency,
-          'EUR',
+          this.BASE_PLATFORM_CURRENCY,
           payload.half.rate.amount,
-        ), // we will store estimated amount in EUR
+        ), // we will store estimated amount in BASE_PLATFORM_CURRENCY
         currency: payload.half.rate.currency,
         reservationConstraints: {
           minimumCharge: payload.half.minimumCharge.amount,
@@ -81,7 +88,7 @@ export class PricingPlanService {
     for (let pricingPlan of allPricingPlans) {
       const newEstimatedAmmount = await this.exchangeRateApi.convert(
         pricingPlan.currency,
-        'EUR',
+        this.BASE_PLATFORM_CURRENCY,
         pricingPlan.amount,
       );
       if (Math.abs(newEstimatedAmmount - pricingPlan.estimatedAmount) > 1) {

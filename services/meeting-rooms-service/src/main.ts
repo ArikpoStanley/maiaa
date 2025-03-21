@@ -13,7 +13,7 @@ async function bootstrap() {
 
   if (shouldSeedDatabase) {
     const exchangeRateApiService = app.get(EXCHANGE_RATE_API);
-    await seedDatabase(dataSource, exchangeRateApiService);
+    await seedDatabase(dataSource, exchangeRateApiService, configService);
   }
   await app.listen(configService.get<number>('PORT') ?? 3001);
 }

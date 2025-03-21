@@ -63,6 +63,9 @@ class EnvironmentVariables {
 
   @IsString()
   IDMS_BASE_URL: string;
+
+  @IsString()
+  BASE_PLATFORM_CURRENCY: string
 }
 
 const defaultEnvironmentVariables: EnvironmentVariables = {
@@ -78,6 +81,7 @@ const defaultEnvironmentVariables: EnvironmentVariables = {
   EXCHANGE_RATES_API_KEY: '',
   SHOULD_FETCH_EXCHANGE_RATES: false,
   IDMS_BASE_URL: 'http://localhost:4000',
+  BASE_PLATFORM_CURRENCY: 'DKK'
 };
 
 export function validate(config: Record<string, unknown>) {

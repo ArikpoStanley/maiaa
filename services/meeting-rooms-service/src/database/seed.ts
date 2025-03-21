@@ -20,6 +20,7 @@ import { CancellationPolicyName } from '../cancellation-policy/cancellation-poli
 import { VenueOfferCategory } from '../venue-offer/venue-offer-category.enum';
 import { AddOn } from '../add-on/add-on.model';
 import { HostStatistics } from '../host-statistics/host-statistics.model';
+import { ConfigService } from '@nestjs/config';
 
 const meetingRoomsImageUrls = [
   'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-1.webp',
@@ -224,6 +225,7 @@ function getRandomAddons(addonRecords: AddOn[]): AddOn[] {
 
 async function createPricingPlans(
   exchangeRateApiService: ExchangeRateApiInterface,
+  configService: ConfigService,
   pricingPlanRepository,
   isForMeetingRoom: boolean = true,
 ): Promise<PricingPlan[]> {
@@ -249,7 +251,7 @@ async function createPricingPlans(
     const currency = currencies[Math.floor(Math.random() * currencies.length)];
     const estimatedAmount = await exchangeRateApiService.convert(
       currency,
-      'EUR',
+      configService.getOrThrow("BASE_PLATFORM_CURRENCY"),
       amount,
     );
 
@@ -261,9 +263,11 @@ async function createPricingPlans(
       amount: amount,
       estimatedAmount: estimatedAmount,
       currency: currency,
-      reservationConstraints: {
+      reservationConstraints: isForMeetingRoom ? {
         minimumCharge: parseFloat((Math.random() * 200 + 100).toFixed(2)), // Minimum charge between 100 and 300
         length: 8, // Full-day length in hours
+      }: {
+        minimumSelectionAmount: 2
       },
     });
     const pricingPlan = await pricingPlanRepository.save(fullDayPricingPlan);
@@ -280,7 +284,7 @@ async function createPricingPlans(
     const currency = currencies[Math.floor(Math.random() * currencies.length)];
     const estimatedAmount = await exchangeRateApiService.convert(
       currency,
-      'EUR',
+      configService.getOrThrow("BASE_PLATFORM_CURRENCY"),
       amount,
     );
 
@@ -292,9 +296,11 @@ async function createPricingPlans(
       amount: amount,
       estimatedAmount: estimatedAmount,
       currency: currency,
-      reservationConstraints: {
+      reservationConstraints: isForMeetingRoom ? {
         minimumCharge: parseFloat((Math.random() * 150 + 75).toFixed(2)), // Minimum charge between 75 and 225
         length: 4, // Half-day length in hours
+      }: {
+        minimumSelectionAmount: 1
       },
     });
     const pricingPlan = await pricingPlanRepository.save(halfDayPricingPlan);
@@ -326,6 +332,7 @@ function createHostStatistics(
 export const seedDatabase = async (
   dataSource: DataSource,
   exchangeRateApiService: ExchangeRateApiInterface,
+  configService: ConfigService
 ) => {
   try {
     console.log('Starting database seeding...');
@@ -520,6 +527,7 @@ export const seedDatabase = async (
     for (const addOn of possibleAddOns) {
       const pricingPlans: PricingPlan[] = await createPricingPlans(
         exchangeRateApiService,
+        configService,
         pricingPlanRepository,
         false,
       );
@@ -652,6 +660,7 @@ export const seedDatabase = async (
           // Create pricing plan for meeting room
           const pricingPlans: PricingPlan[] = await createPricingPlans(
             exchangeRateApiService,
+            configService,
             pricingPlanRepository,
             true,
           );

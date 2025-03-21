@@ -9,15 +9,22 @@ import { MEETING_ROOMS_SEARCH_REPOSITORY } from './meeting-roooms-search.constan
 import { Pagination } from '../interfaces/pagination';
 import { EXCHANGE_RATE_API } from '../exchange-rates-api/exchange-rates.api.constants';
 import { ExchangeRateApiInterface } from '../exchange-rates-api/exchange-rates.api.interface';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class MeetingRoomsSearchService {
+
+  private BASE_PLATFORM_CURRENCY: string;
+
   constructor(
     @Inject(MEETING_ROOMS_SEARCH_REPOSITORY)
     private meetingRoomsSearchRepository: MeetingRoomsSearchRepository,
     @Inject(EXCHANGE_RATE_API)
     private exchangeRateApi: ExchangeRateApiInterface,
-  ) {}
+    private configService: ConfigService
+  ) {
+    this.BASE_PLATFORM_CURRENCY = this.configService.getOrThrow("BASE_PLATFORM_CURRENCY")
+  }
 
   private getPagination(paginationInput?: Pagination): Pagination {
     const pagination: Pagination = {
@@ -39,6 +46,8 @@ export class MeetingRoomsSearchService {
   private async setPriceRangeInEUR(
     filter: MeetingRoomsSearchRequestDTO['filter'],
   ) {
+    
+
     const minPrice = filter?.pricing?.min as number;
     const maxPrice = filter?.pricing?.max as number;
     const searchCurrency = filter?.pricing?.currency as string; // if min and max are set then currency also must be set
@@ -46,7 +55,7 @@ export class MeetingRoomsSearchService {
     if (minPrice) {
       filter!.pricing.min = await this.exchangeRateApi.convert(
         searchCurrency,
-        'EUR',
+        this.BASE_PLATFORM_CURRENCY,
         minPrice,
       );
     }
@@ -54,7 +63,7 @@ export class MeetingRoomsSearchService {
     if (maxPrice) {
       filter!.pricing.max = await this.exchangeRateApi.convert(
         searchCurrency,
-        'EUR',
+        this.BASE_PLATFORM_CURRENCY,
         maxPrice,
       );
     }
@@ -66,15 +75,15 @@ export class MeetingRoomsSearchService {
   ) {
     const min = queryResultValues.min ?? filterValues?.min ?? 0;
     const max = queryResultValues.max ?? filterValues?.max ?? 0;
-    const searchCurrency = filterValues?.currency ?? 'EUR';
+    const searchCurrency = filterValues?.currency ?? this.BASE_PLATFORM_CURRENCY;
 
     return {
       min: Math.round(
-        await this.exchangeRateApi.convert('EUR', searchCurrency, min),
-      ), // convert from EUR to currency set by user
+        await this.exchangeRateApi.convert(this.BASE_PLATFORM_CURRENCY, searchCurrency, min),
+      ),
       max: Math.round(
-        await this.exchangeRateApi.convert('EUR', searchCurrency, max),
-      ), // convert from EUR to currency set by user
+        await this.exchangeRateApi.convert(this.BASE_PLATFORM_CURRENCY, searchCurrency, max),
+      ),
     };
   }
 
