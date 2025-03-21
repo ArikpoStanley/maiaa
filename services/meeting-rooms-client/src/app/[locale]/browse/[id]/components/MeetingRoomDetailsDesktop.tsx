@@ -214,7 +214,7 @@ export const MeetingRoomDetailsDesktop = () => {
         <div className="mt-12 px-16 grid grid-cols-4 gap-6 max-w-screen-wide mx-auto text-strong">
           <div className="col-span-1">
             <div className="mb-6">
-              <TextWithHeadline text="128 m2" headline={t('browse:details.size')} />
+              <TextWithHeadline text="128 m²" headline={t('browse:details.size')} />
             </div>
             <div className="mb-6">
               <TextWithHeadline text="28" headline={t('browse:details.capacity')} />
@@ -244,7 +244,7 @@ export const MeetingRoomDetailsDesktop = () => {
               type={VenueLengthEnum.FullDay}
             />
           </div>
-          <div className="col-span-2 pl-8 border-l border-nebula-100">
+          <div className="col-span-2 pl-8 border-l border-nebula-100 flex items-center">
             <p className="text-[28px] text-strong font-light">
               This modern but classic space is one of the rare jewels in Vesterbro with stylish furniture and good
               ambient sound.
