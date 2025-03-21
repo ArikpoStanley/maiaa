@@ -8,4 +8,6 @@ export class Host {
   image!: string;
 
   about!: string;
+
+  averageResponseTime!: string;
 }

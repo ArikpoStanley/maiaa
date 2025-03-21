@@ -21,6 +21,8 @@ import { VenueOffer } from '../venue-offer/venue-offer.model';
 import { VenueOfferService } from '../venue-offer/venue-offer.service';
 import { AccessibiltyAndCertification } from '../accessibilty-and-certification/accessibilty-and-certification.model';
 import { AccessibiltyAndCertificationService } from '../accessibilty-and-certification/accessibilty-and-certification.service';
+import { IDMSService } from '../idms/idms.service';
+import { HostStatisticsService } from '../host-statistics/host-statistics.service';
 
 @Injectable()
 export class MeetingRoomsService {
@@ -34,10 +36,26 @@ export class MeetingRoomsService {
     private pricingPlanService: PricingPlanService,
     private venueOfferService: VenueOfferService,
     private accessibilityAndCertitificationService: AccessibiltyAndCertificationService,
+    private idmsService: IDMSService,
+    private hostStatisticsService: HostStatisticsService,
   ) {}
 
   async findOneById(id: string) {
-    return this.meetingRoomsRepository.findOneById(id);
+    const meetinRoom = await this.meetingRoomsRepository.findOneById(id);
+    if (meetinRoom) {
+      const [hostAccount, hostAverageResponseTime] = await Promise.all([
+        this.idmsService.getAccountById(meetinRoom.hostId),
+        this.hostStatisticsService.findHostAverageResponseTime(
+          meetinRoom.hostId,
+        ),
+      ]);
+      meetinRoom.host = {
+        ...hostAccount,
+        averageResponseTime: `${hostAverageResponseTime.amount} ${hostAverageResponseTime.unit}`,
+      };
+    }
+
+    return meetinRoom;
   }
 
   private createNewGallery(payload: CreateMeetingRoomDTO['gallery']): Gallery {
@@ -143,7 +161,7 @@ export class MeetingRoomsService {
         newMeetingRoomDTO.accessibiltyAndCertifications,
       );
 
-    const newMeetingRoom: MeetingRoom = {
+    const newMeetingRoom: Omit<MeetingRoom, 'host'> = {
       name: newMeetingRoomDTO.name,
       about: newMeetingRoomDTO.about,
       gallery: newGallery,
@@ -152,7 +170,7 @@ export class MeetingRoomsService {
       capacity: newMeetingRoomDTO.capacity,
       availability: newMeetingRoomDTO.availability,
       size: newMeetingRoomDTO.size,
-      host: newMeetingRoomDTO.host,
+      hostId: newMeetingRoomDTO.hostId,
       pricingPlans: pricingPlans,
       amenities,
       addOns: [], //TODO: what are add-ons??
@@ -166,7 +184,7 @@ export class MeetingRoomsService {
       venueOffers: venueOffers,
     };
 
-    return this.meetingRoomsRepository.create(newMeetingRoom);
+    return this.meetingRoomsRepository.create(newMeetingRoom as MeetingRoom);
   }
 
   // should accept DTO and save all related entites

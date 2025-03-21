@@ -18,6 +18,7 @@ import { AccessibiltyAndCertificationModule } from './accessibilty-and-certifica
 import { APP_GUARD } from '@nestjs/core';
 import { AuthGuard } from './auth/auth.guard';
 import { TelemetryModule } from './telemetry/telemetry.module';
+import { HostStatisticsModule } from './host-statistics/host-statistics.module';
 
 @Module({
   imports: [
@@ -43,6 +44,7 @@ import { TelemetryModule } from './telemetry/telemetry.module';
     VenueOfferModule,
     AccessibiltyAndCertificationModule,
     TelemetryModule,
+    HostStatisticsModule,
   ],
   providers: [
     {

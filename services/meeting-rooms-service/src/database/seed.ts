@@ -2,13 +2,12 @@ import { PricingPlan } from '../pricing/pricing-plan/pricing-plan.model';
 import { CityNeighborhood } from '../geo/city-neighborhoods/city-neighborhoods.model';
 import { City } from '../geo/city/city.model';
 import { Location } from '../geo/location/location.model';
-import { DataSource } from 'typeorm';
+import { DataSource, Repository } from 'typeorm';
 import { CancellationPolicy } from '../cancellation-policy/cancellation-policy.model';
 import { PricingPlanType } from '../pricing/pricing-plan/pricing-plan-type.enum';
 import { ReservationType } from '../pricing/reservation-type.enum';
 import { Gallery } from '../meeting-rooms/gallery/gallery.interface';
 import { GalleryImageCategory } from '../meeting-rooms/gallery/gallery-image-category.enum';
-import { Host } from '../meeting-rooms/host/host.interface';
 import { Amenity } from '../amenity/amenity.model';
 import { MeetingRoomActivity } from '../meeting-rooms/activity/meeting-rooms-activitity.interface';
 import { MeetingRoom } from '../meeting-rooms/meeting-rooms.model';
@@ -21,6 +20,7 @@ import { AmmenityCategory } from '../amenity/amenity.category.enum';
 import { CancellationPolicyName } from '../cancellation-policy/cancellation-policy.name.enum';
 import { VenueOfferCategory } from '../venue-offer/venue-offer-category.enum';
 import { AddOn } from '../add-on/add-on.model';
+import { HostStatistics } from '../host-statistics/host-statistics.model';
 
 const meetingRoomsImageUrls = [
   'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-1.webp',
@@ -305,6 +305,25 @@ async function createPricingPlans(
   return pricingPlans;
 }
 
+const avaiableHostIds = [
+  '733428d2-e0d1-707e-9d86-8195e0c8f1a5', // cognito-user-id
+];
+
+function createHostStatistics(
+  hostStatisticsRepository: Repository<HostStatistics>,
+  avaiableHostIds: string[],
+) {
+  const hostStatisticRecords = avaiableHostIds.map((hostId) => ({
+    hostId,
+    averageResponseTime: {
+      amount: 2,
+      unit: 'hours',
+    },
+  }));
+
+  return hostStatisticsRepository.save(hostStatisticRecords);
+}
+
 export const seedDatabase = async (
   dataSource: DataSource,
   exchangeRateApiService: ExchangeRateApiInterface,
@@ -323,8 +342,8 @@ export const seedDatabase = async (
     const accessibilityAndCertificationRepository = dataSource.getRepository(
       AccessibiltyAndCertification,
     );
-
     const addOnRepository = dataSource.getRepository(AddOn);
+    const hostStatisticsRepository = dataSource.getRepository(HostStatistics);
 
     // Clear repositories in dependency order
     await findAllAndDelete(accessibilityAndCertificationRepository);
@@ -337,6 +356,13 @@ export const seedDatabase = async (
     await findAllAndDelete(locationRepository);
     await findAllAndDelete(neighborhoodRepository);
     await findAllAndDelete(cityRepository);
+    await findAllAndDelete(hostStatisticsRepository);
+
+    // create hostStatistcs
+    const savedHostStatistics = await createHostStatistics(
+      hostStatisticsRepository,
+      avaiableHostIds,
+    );
 
     // create accessibiltyAndCertification
     const savedAccessibiltyAndCertification: AccessibiltyAndCertification[] =
@@ -624,14 +650,6 @@ export const seedDatabase = async (
             ],
           };
 
-          const host: Host = {
-            id: '1',
-            firstName: 'John',
-            lastName: 'Doe',
-            image: 'path_to_host_image',
-            about: 'Lorem ipsum dolor sit amet, consectetur adipiscing.',
-          };
-
           const activities: MeetingRoomActivity[] = [
             { name: 'Presentation', distance: Math.random() * 10 },
             { name: 'Workshop', distance: Math.random() * 10 },
@@ -672,7 +690,7 @@ export const seedDatabase = async (
             availability: {
               '2025-01-24': { available: true, from: '09:00', to: '17:00' },
             },
-            host,
+            hostId: avaiableHostIds[0],
             pricingPlans,
             amenities: savedAmenities,
             addOns: getRandomAddons(addonRecords),

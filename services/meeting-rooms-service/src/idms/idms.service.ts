@@ -1,7 +1,8 @@
 import { HttpService } from '@nestjs/axios';
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { firstValueFrom } from 'rxjs';
+import { AccountInfo } from './idms.response.types';
 
 @Injectable()
 export class IDMSService {
@@ -29,6 +30,23 @@ export class IDMSService {
     } catch (error) {
       throw new Error(
         `[IDMSService] verifyToken failed with message: ${error.message}`,
+      );
+    }
+  }
+
+  async getAccountById(accountId: string): Promise<AccountInfo> {
+    const url = `${this.idmsBaseURL}/account/${accountId}`;
+
+    try {
+      const response = await firstValueFrom(this.httpService.get(url));
+      if (response.status === 200) {
+        return response.data;
+      } else {
+        throw new NotFoundException(`account with ${accountId} is not found`);
+      }
+    } catch (error) {
+      throw new Error(
+        `[IDMSService] getAccountById failed with message: ${error.message}`,
       );
     }
   }

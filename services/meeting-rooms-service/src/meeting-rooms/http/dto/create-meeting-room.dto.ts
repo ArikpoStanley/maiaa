@@ -68,13 +68,7 @@ export const CreateMeetingRoomDTOSchema = z.object({
     }),
   }),
   size: z.number(),
-  host: z.object({
-    id: z.string(),
-    firstName: z.string(),
-    lastName: z.string(),
-    image: z.string(),
-    about: z.string(),
-  }),
+  hostId: z.string(),
   pricing: z.object({
     options: z.object({
       scheme: z.enum(['per-meeting-room', 'per-person']),

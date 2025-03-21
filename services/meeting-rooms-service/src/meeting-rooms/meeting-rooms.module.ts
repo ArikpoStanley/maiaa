@@ -12,6 +12,8 @@ import { PricingPlanModule } from '../pricing/pricing-plan/pricing-plan.module';
 import { GeoModule } from '../geo/geo.module';
 import { VenueOfferModule } from '../venue-offer/venue-offer.module';
 import { AccessibiltyAndCertificationModule } from '../accessibilty-and-certification/accessibilty-and-certification.module';
+import { IdmsModule } from '../idms/idms.module';
+import { HostStatisticsModule } from '../host-statistics/host-statistics.module';
 
 @Module({
   imports: [
@@ -23,6 +25,8 @@ import { AccessibiltyAndCertificationModule } from '../accessibilty-and-certific
     GeoModule,
     VenueOfferModule,
     AccessibiltyAndCertificationModule,
+    IdmsModule,
+    HostStatisticsModule,
   ],
   providers: [
     MeetingRoomsService,

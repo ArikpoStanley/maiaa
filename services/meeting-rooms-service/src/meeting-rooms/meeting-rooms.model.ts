@@ -53,8 +53,10 @@ export class MeetingRoom {
   @Column()
   size!: number;
 
-  @Column('json')
   host!: Host;
+
+  @Column()
+  hostId: string;
 
   @ManyToMany(() => PricingPlan, {
     cascade: true,
