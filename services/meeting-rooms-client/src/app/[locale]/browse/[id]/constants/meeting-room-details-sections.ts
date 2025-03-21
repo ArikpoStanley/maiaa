@@ -3,16 +3,16 @@ import { MeetingRoomDetailsSectionEnum } from '@/app/[locale]/browse/[id]/enums/
 
 export const MEETING_ROOM_DETAILS_SECTIONS: MeetingRoomDetailsSectionType[] = [
   {
-    id: MeetingRoomDetailsSectionEnum.Pricing,
-    label: 'browse:details.pricing'
+    id: MeetingRoomDetailsSectionEnum.Overview,
+    label: 'browse:details.overview'
   },
   {
-    id: MeetingRoomDetailsSectionEnum.Description,
-    label: 'browse:details.description'
+    id: MeetingRoomDetailsSectionEnum.Details,
+    label: 'browse:details.details'
   },
   {
     id: MeetingRoomDetailsSectionEnum.Amenities,
-    label: 'browse:details.amenities'
+    label: 'browse:details.amenitiesAndOfferings'
   },
   {
     id: MeetingRoomDetailsSectionEnum.YourHost,
@@ -20,7 +20,7 @@ export const MEETING_ROOM_DETAILS_SECTIONS: MeetingRoomDetailsSectionType[] = [
   },
   {
     id: MeetingRoomDetailsSectionEnum.AddOns,
-    label: 'browse:details.addOns'
+    label: 'browse:details.experiencesAndAddOns'
   },
   {
     id: MeetingRoomDetailsSectionEnum.LocationAndHours,

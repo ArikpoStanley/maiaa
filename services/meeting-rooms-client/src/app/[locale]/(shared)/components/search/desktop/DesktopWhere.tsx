@@ -18,11 +18,12 @@ export const DesktopWhere = () => {
       <SearchInputWithDebounce />
 
       {activeColumn === SearchColumnsEnum.Where && (searchLocationInput.length > 0 || location) && (
-        <div
-          className={`absolute shadow-search w-[318px] rounded-xl left-[-24px] ${isBrowsePage ? 'border' : ''}`}
-          style={{ top: top }}
-        >
-          <LocationInput cities={availableCities} neighbourhoods={availableNeighborhoods} />
+        <div className={`absolute left-[-24px]`} style={{ top: top }}>
+          <LocationInput
+            cities={availableCities}
+            neighbourhoods={availableNeighborhoods}
+            className={isBrowsePage ? 'border absolute w-[318px]' : ''}
+          />
         </div>
       )}
     </div>

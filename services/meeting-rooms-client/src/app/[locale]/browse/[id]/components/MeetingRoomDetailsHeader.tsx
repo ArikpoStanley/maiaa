@@ -4,6 +4,7 @@ import { MeetingRoomDetailsSectionEnum } from '@/app/[locale]/browse/[id]/enums/
 import { MEETING_ROOM_DETAILS_SECTIONS } from '@/app/[locale]/browse/[id]/constants/meeting-room-details-sections';
 import { useContext } from 'react';
 import { BookingContext } from '@/app/[locale]/(shared)/providers/BookingProvider';
+import { MeetingRoomDetailsHeaderButton } from './MeetingRoomDetailsHeaderButton';
 
 interface IProps {
   title: string;
@@ -21,10 +22,9 @@ export const MeetingRoomDetailsHeader = ({ title, activeSection, onChangeSection
 
       <div className="flex gap-2">
         {MEETING_ROOM_DETAILS_SECTIONS.map(section => (
-          <Button
+          <MeetingRoomDetailsHeaderButton
             key={section.id}
-            className={activeSection === section.id ? 'bg-zinc-100' : ''}
-            buttonType="link"
+            className={activeSection === section.id ? 'text-strong text-label-sm font-semibold' : ''}
             label={t(section.label)}
             onClick={() => onChangeSection(section.id)}
           />

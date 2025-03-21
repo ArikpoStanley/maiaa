@@ -1,6 +1,6 @@
 export enum MeetingRoomDetailsSectionEnum {
-  Pricing = 'pricing',
-  Description = 'description',
+  Overview = 'overview',
+  Details = 'details',
   Amenities = 'amenities',
   YourHost = 'your-host',
   AddOns = 'add-ons',

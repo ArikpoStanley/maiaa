@@ -5,8 +5,8 @@ import { IconProps } from '@/app/[locale]/(shared)/interfaces/IconProps';
 import { getIconFill } from '@/app/[locale]/(shared)/utils/get-icon-fill';
 
 interface IIconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  size?: 'xxs' | 'xs' | 'sm' | 'regular' | 'lg';
-  buttonType?: 'primary' | 'secondary' | 'tertiary' | 'link' | 'homepage';
+  size?: 'xxs' | 'xs' | 'tiny' | 'sm' | 'regular' | 'lg';
+  buttonType?: 'primary' | 'secondary' | 'tertiary' | 'link' | 'homepage' | 'opacity';
   icon?: ReactElement;
   fill?: 'strong' | 'default' | 'red' | 'green' | 'white';
 }
@@ -24,6 +24,7 @@ export const IconButton = ({
       size: {
         xxs: 'p-1 w-5 h-5',
         xs: 'p-1.5 w-7 h-7',
+        tiny: 'p-2 w-8 h-8',
         sm: 'p-2.5 w-10 h-10',
         regular: 'p-2 w-10 h-10',
         lg: 'p-3 w-12 h-12'
@@ -35,7 +36,8 @@ export const IconButton = ({
         tertiary:
           'bg-slate-100 border-none text-default hover:bg-slate-200 active:bg-zinc-100 disabled:bg-white disabled:text-nebula-200',
         link: 'bg-transparent text-default hover:bg-zinc-50 active:bg-zinc-100 disabled:bg-white disabled:text-nebula-200',
-        homepage: 'bg-transparent hover:bg-white hover:bg-opacity-10 active:bg-white active:bg-opacity-20'
+        homepage: 'bg-transparent hover:bg-white hover:bg-opacity-10 active:bg-white active:bg-opacity-20',
+        opacity: 'bg-nebula-950 bg-opacity-40 text-white hover:bg-nebula-950 hover:bg-opacity-10 active:bg-nebula-950 active:bg-opacity-20 disabled:bg-nebula-950'
       }
     }
   });

@@ -1,6 +1,6 @@
 import { DayAvailability } from '@/app/[locale]/browse/[id]/components/DayAvailability';
 import { useTranslation } from 'react-i18next';
-import { WEEKLY_SCHEDULE } from './mocks/mocks';
+import { WEEKLY_SCHEDULE } from './mocks';
 import { WeeklyScheduleType } from '../types/weekly-schedule.type';
 
 interface IProps {

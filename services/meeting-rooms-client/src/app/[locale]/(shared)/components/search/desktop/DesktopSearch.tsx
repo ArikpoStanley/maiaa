@@ -39,17 +39,14 @@ export const DesktopSearch = () => {
   const searchParams = useSearchParams();
 
   const onSearch = (): void => {
-    if (!location?.city || !location.country) {
-      return;
-    }
     setActiveColumn(SearchColumnsEnum.None);
     const currentSearchParams = getSearchParamsFromQuery(searchParams, selectedCurrency);
     if (!currentSearchParams) return;
     const query = makeSearchQueryWithFilters({
       ...currentSearchParams,
-      city: location.city,
-      neighbourhood: location.neighborhood,
-      country: location.country,
+      city: location?.city,
+      neighbourhood: location?.neighborhood,
+      country: location?.country,
       date: date?.toLocaleDateString(),
       numberOfGuests: numberOfGuests > 0 ? numberOfGuests.toString() : undefined
     });

@@ -10,9 +10,10 @@ import { LocationType } from '@/data/schemas/location';
 interface IProps {
   cities: LocationType[];
   neighbourhoods: LocationType[];
+  className?: string;
 }
 
-export const LocationInput = ({ cities = [], neighbourhoods = [] }: IProps) => {
+export const LocationInput = ({ cities = [], neighbourhoods = [], className }: IProps) => {
   const { setLocation, setActiveColumn, setSearchLocationInput, location, searchLocationInput } =
     useContext(SearchContext);
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -121,7 +122,7 @@ export const LocationInput = ({ cities = [], neighbourhoods = [] }: IProps) => {
   };
 
   return (
-    <div className="z-50 sticky rounded-xl shadow-search bg-white text-left h-fit py-4 animate-fade-in overflow-hidden">
+    <div className={`z-50 sticky rounded-xl bg-white text-left h-fit py-4 animate-fade-in overflow-hidden ${className}`}>
       <p className={headlineStyles}>{t('common:search.cities')}</p>
       {cities.length ? renderCities() : renderNoCitiesResults()}
       <p className={headlineStyles}>{t('common:search.neighborhoods')}</p>

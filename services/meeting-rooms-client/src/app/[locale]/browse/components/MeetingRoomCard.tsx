@@ -8,6 +8,7 @@ import { VenuePricingEnum } from '@/app/[locale]/browse/enums/venue-pricing.enum
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { MeetingRoomCardCarousel } from '@/app/[locale]/browse/components/MeetingRoomCardCarousel';
+import { useRouter } from 'next/navigation';
 
 interface Props {
   meetingRoom: MeetingRoomType;
@@ -15,6 +16,7 @@ interface Props {
 
 export const MeetingRoomCard = ({ meetingRoom }: Props) => {
   const { t } = useTranslation();
+  const router = useRouter();
 
   return (
     <div key={meetingRoom.id}>
@@ -23,15 +25,20 @@ export const MeetingRoomCard = ({ meetingRoom }: Props) => {
         images={meetingRoom.gallery.images.map(image => image.image)}
       />
 
-      <div className="mt-4 flex justify-between items-end">
-        <p className="text-strong text-display-xs font-medium">{meetingRoom.title}</p>
-        <IconButton icon={<HeartIcon />} onClick={() => {}} buttonType="secondary" />
+      <div className="mt-4 flex justify-between items-center">
+        <p
+          onClick={() => router.push('/browse/' + meetingRoom.id)}
+          className="text-strong hover:cursor-pointer text-display-xs font-medium"
+        >
+          {meetingRoom.title}
+        </p>
+        <IconButton size='tiny' icon={<HeartIcon />} onClick={() => {}} buttonType="secondary" />
       </div>
       <p className="text-strong text-label-xs font-medium mt-1">
         {meetingRoom.primaryLocation.neighborhood}, {meetingRoom.primaryLocation.city}
       </p>
       <p className="my-3 text-body-sm text-default font-light">{meetingRoom.description}</p>
-      <div className="flex justify-between text-label-sm text-default">
+      <div className="flex justify-between text-label-xs text-default">
         <p>
           {1} - {meetingRoom.numberOfGuests} {t('browse:meetingRoomCard.guests')}
         </p>

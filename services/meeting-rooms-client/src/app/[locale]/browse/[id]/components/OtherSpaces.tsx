@@ -1,4 +1,4 @@
-import { OTHER_SPACES_BY_THIS_HOST } from '@/app/[locale]/browse/[id]/components/mocks/mocks';
+import { OTHER_SPACES_BY_THIS_HOST } from '@/app/[locale]/browse/[id]/components/mocks';
 import { MeetingRoomCard } from '@/app/[locale]/browse/components/MeetingRoomCard';
 
 export const OtherSpaces = () => {

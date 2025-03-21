@@ -28,12 +28,12 @@ export const MeetingRoomCardCarousel = ({ meetingRoomId, images }: IProps) => {
         ))}
       </Slider>
       <Button
-        className={`absolute hover:!bg-nebula-950 hover:!bg-opacity-60 active:bg-[rgba(46,46,61,0.6)] active:!bg-opacity-60 right-6 bottom-6 transition-all duration-300 ease-out backdrop-blur-[2.5px] ${
+        className={`absolute right-6 bottom-6 transition-all duration-300 ease-out backdrop-blur-[2.5px] ${
           isHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
         }`}
         size="lg"
         onClick={() => router.push('/browse/' + meetingRoomId)}
-        buttonType="tertiary"
+        buttonType="opacity"
         label={t('browse:meetingRoomCard.viewLocation')}
       />
       <div className="w-full flex justify-between absolute px-3 bottom-[calc(50%-20px)]">
@@ -42,7 +42,7 @@ export const MeetingRoomCardCarousel = ({ meetingRoomId, images }: IProps) => {
           onClick={() => sliderRef.current?.slickPrev()}
           fill="default"
           icon={<ChevronLeftIcon />}
-          className={`transition-all border-none duration-300 ease-out hover:bg-gray-200 ${
+          className={`transition-all border-none duration-300 ease-out focus-visible:outline hover:bg-gray-200 ${
             isHovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-[-20px]'
           }`}
         />
@@ -51,7 +51,7 @@ export const MeetingRoomCardCarousel = ({ meetingRoomId, images }: IProps) => {
           onClick={() => sliderRef.current?.slickNext()}
           fill="default"
           icon={<ChevronRightIcon />}
-          className={`transition-all border-none duration-300 ease-out hover:bg-gray-200 ${
+          className={`transition-all border-none duration-300 ease-out focus-visible:outline  hover:bg-gray-200 ${
             isHovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-[20px]'
           }`}
         />

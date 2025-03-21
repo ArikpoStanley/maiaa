@@ -30,16 +30,13 @@ export const SearchModal = () => {
   };
 
   const onSearch = () => {
-    if (!location?.city || !location.country) {
-      return;
-    }
     setIsSearchModalOpen(false);
     const currentSearchParams = getSearchParamsFromQuery(searchParams, selectedCurrency);
     if (!currentSearchParams) return;
     const query = makeSearchQueryWithFilters({
       ...currentSearchParams,
-      city: location.city,
-      country: location.country,
+      city: location?.city,
+      country: location?.country,
       neighbourhood: location?.neighborhood,
       date: date?.toLocaleDateString(),
       numberOfGuests: numberOfGuests > 0 ? numberOfGuests.toString() : undefined

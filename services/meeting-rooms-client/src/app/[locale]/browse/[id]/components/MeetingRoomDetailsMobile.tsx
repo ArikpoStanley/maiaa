@@ -15,7 +15,7 @@ import {
   WEEKLY_SCHEDULE,
   GALLERY_IMAGES,
   EXPERIENCES
-} from '@/app/[locale]/browse/[id]/components/mocks/mocks';
+} from '@/app/[locale]/browse/[id]/components/mocks';
 import { YourHost } from '@/app/[locale]/browse/[id]/components/YourHost';
 import { Experiences } from '@/app/[locale]/browse/[id]/components/Experiences';
 import { AddOns } from '@/app/[locale]/browse/[id]/components/AddOns';
@@ -28,7 +28,7 @@ import { Button } from '@/app/[locale]/(shared)/components/Button';
 import { HeartIcon } from '@/app/[locale]/(shared)/icons/HeartIcon';
 import { IconButton } from '@/app/[locale]/(shared)/components/IconButton';
 import { useState } from 'react';
-import { Gallery } from './gallery/Gallery';
+import { Gallery } from './Gallery';
 
 export const MeetingRoomDetailsMobile = () => {
   const { t } = useTranslation();

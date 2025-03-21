@@ -6,7 +6,7 @@ import { IconProps } from '@/app/[locale]/(shared)/interfaces/IconProps';
 
 interface IButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   size?: 'sm' | 'regular' | 'lg';
-  buttonType?: 'primary' | 'secondary' | 'tertiary' | 'link';
+  buttonType?: 'primary' | 'secondary' | 'tertiary' | 'link' | 'opacity';
   label?: string;
   icon?: ReactElement;
   iconFill?: 'strong' | 'default' | 'red' | 'green' | 'white';
@@ -41,7 +41,9 @@ export const Button = forwardRef<HTMLButtonElement, IButtonProps>(
             'bg-white border border-nebula-100 text-default hover:bg-zinc-50 active:bg-zinc-100 disabled:bg-white disabled:text-nebula-200',
           tertiary:
             'bg-nebula-950 bg-opacity-40 text-white hover:bg-white hover:bg-opacity-10 active:bg-white active:bg-opacity-20 disabled:bg-nebula-950',
-          link: 'bg-transparent text-default hover:bg-zinc-50 active:bg-zinc-100 disabled:bg-white disabled:text-nebula-200'
+          link: 'bg-transparent text-default hover:bg-zinc-50 active:bg-zinc-100 disabled:bg-white disabled:text-nebula-200',
+          opacity:
+            'bg-nebula-950 bg-opacity-40 text-white hover:bg-nebula-950 hover:bg-opacity-60 active:bg-nebula-950 active:bg-opacity-60 disabled:bg-nebula-950'
         },
         fluid: {
           true: 'w-full'

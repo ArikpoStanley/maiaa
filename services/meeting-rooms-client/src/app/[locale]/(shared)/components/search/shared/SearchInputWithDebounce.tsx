@@ -41,7 +41,7 @@ export const SearchInputWithDebounce = () => {
 
   useEffect(() => {
     const fetchLocation = async () => {
-      if (debouncedSearchTerm.length > 1) {
+      if (debouncedSearchTerm.length > 0) {
         const results = await fetchLocations(debouncedSearchTerm);
         if (results) {
           const { availableCities, availableNeighborhoods } = mapAvailableLocationsToLocationType(results);

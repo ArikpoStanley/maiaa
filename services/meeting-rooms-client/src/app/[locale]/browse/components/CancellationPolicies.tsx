@@ -17,7 +17,7 @@ export const CancellationPolicies = () => {
               policyIndex === CANCELLATION_POLICIES.length - 1 && descriptionIndex === policy.descriptions.length - 1;
 
             return (
-              <p key={descriptionIndex} className={`text-body-sm text-strong ${!isLastDescription ? 'mb-6 tablet:mb-8' : ''}`}>
+              <p key={descriptionIndex} className={`text-body-sm text-strong ${!isLastDescription ? 'mb-6' : ''}`}>
                 {t(description)}
               </p>
             );

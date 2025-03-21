@@ -13,7 +13,7 @@ import {
   MOCK_TRANSPORTATION,
   SUBTITLE,
   WEEKLY_SCHEDULE
-} from '@/app/[locale]/browse/[id]/components/mocks/mocks';
+} from '@/app/[locale]/browse/[id]/components/mocks';
 import { DesktopSection } from '@/app/[locale]/browse/[id]/components/DesktopSection';
 import { YourHost } from '@/app/[locale]/browse/[id]/components/YourHost';
 import { Separator } from '@/app/[locale]/(shared)/components/Separator';
@@ -33,7 +33,7 @@ import { HeaderDark } from '@/app/[locale]/(shared)/components/DarkHeader';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HeartIcon } from '@/app/[locale]/(shared)/icons/HeartIcon';
 import { IconButton } from '@/app/[locale]/(shared)/components/IconButton';
-import { Gallery } from './gallery/Gallery';
+import { Gallery } from './Gallery';
 
 export const MeetingRoomDetailsDesktop = () => {
   const { t } = useTranslation();
@@ -43,11 +43,11 @@ export const MeetingRoomDetailsDesktop = () => {
   const [isSendRequestButtonVisible, setIsSendRequestButtonVisible] = useState<boolean>(true);
 
   const [activeSection, setActiveSection] = useState<MeetingRoomDetailsSectionEnum>(
-    MeetingRoomDetailsSectionEnum.Pricing
+    MeetingRoomDetailsSectionEnum.Overview
   );
 
-  const pricingSectionRef = useRef<HTMLElement | null>(null);
-  const descriptionSectionRef = useRef<HTMLElement | null>(null);
+  const overviewSectionRef = useRef<HTMLElement | null>(null);
+  const detailsSectionRef = useRef<HTMLElement | null>(null);
   const amenitiesSectionRef = useRef<HTMLElement | null>(null);
   const yourHostSectionRef = useRef<HTMLElement | null>(null);
   const addOnsSectionRef = useRef<HTMLElement | null>(null);
@@ -92,8 +92,8 @@ export const MeetingRoomDetailsDesktop = () => {
     const observer = new IntersectionObserver(observerCallback, options);
 
     const elements = [
-      pricingSectionRef.current,
-      descriptionSectionRef.current,
+      overviewSectionRef.current,
+      detailsSectionRef.current,
       amenitiesSectionRef.current,
       yourHostSectionRef.current,
       addOnsSectionRef.current,
@@ -119,8 +119,8 @@ export const MeetingRoomDetailsDesktop = () => {
     setActiveSection(section);
 
     const sectionRefs: { [key in MeetingRoomDetailsSectionEnum]?: RefObject<HTMLElement | null> } = {
-      [MeetingRoomDetailsSectionEnum.Pricing]: pricingSectionRef,
-      [MeetingRoomDetailsSectionEnum.Description]: descriptionSectionRef,
+      [MeetingRoomDetailsSectionEnum.Overview]: overviewSectionRef,
+      [MeetingRoomDetailsSectionEnum.Details]: detailsSectionRef,
       [MeetingRoomDetailsSectionEnum.Amenities]: amenitiesSectionRef,
       [MeetingRoomDetailsSectionEnum.YourHost]: yourHostSectionRef,
       [MeetingRoomDetailsSectionEnum.AddOns]: addOnsSectionRef,
@@ -129,7 +129,7 @@ export const MeetingRoomDetailsDesktop = () => {
 
     const targetRef = sectionRefs[section];
     if (targetRef && targetRef.current) {
-      const offset = 150;
+      const offset = 100;
 
       const elementPosition = targetRef.current.getBoundingClientRect().top + scrollY;
 
@@ -179,41 +179,39 @@ export const MeetingRoomDetailsDesktop = () => {
       >
         <Gallery isOpen={isGalleryOpen} close={() => setIsGalleryOpen(false)} images={GALLERY_IMAGES} />
         <img src="/images/background.webp" alt="map" className="w-full h-[720px]" />
-        <IconButton
-          className={`absolute hover:!bg-nebula-950 bg-opacity-40 hover:!bg-opacity-60 active:bg-[rgba(46,46,61,0.6)] active:!bg-opacity-60 right-[203px] bottom-12 transition-all duration-300 ease-out backdrop-blur-[2.5px] ${
+        <div
+          className={`absolute bottom-12 right-16 transition-all duration-300 ease-out backdrop-blur-[2.5px] ${
             isMainImageHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`}
-          icon={<HeartIcon />}
-          fill="white"
-          size="lg"
-          onClick={() => {}}
-          buttonType="primary"
-        />
-        <Button
-          className={`absolute hover:!bg-nebula-950 hover:!bg-opacity-60 active:bg-[rgba(46,46,61,0.6)] active:!bg-opacity-60 right-16 bottom-12 transition-all duration-300 ease-out backdrop-blur-[2.5px] ${
-            isMainImageHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-          size="lg"
-          onClick={() => setIsGalleryOpen(true)}
-          buttonType="tertiary"
-          label={t('browse:details.viewImages')}
-        />
-      </div>
-
-      <section id={MeetingRoomDetailsSectionEnum.Pricing} ref={pricingSectionRef}>
-        <div className="pt-12 px-16 max-w-screen-desktop mx-auto">
-          <div className="flex justify-between">
-            <p className="text-strong text-display-sm">Nice meeting room in Vesterbro</p>
+        >
+          <div className="flex gap-2">
+            <IconButton icon={<HeartIcon />} fill="white" size="lg" onClick={() => {}} buttonType="opacity" />
             <Button
-              label={t('browse:details.sendRequest')}
-              ref={sendRequestButton}
-              onClick={() => setIsBookingModalOpen(true)}
+              size="lg"
+              onClick={() => setIsGalleryOpen(true)}
+              buttonType="opacity"
+              label={t('browse:details.viewImages')}
             />
           </div>
-          <p className="text-body-md text-default mt-2">Vesterbro, Copenhagen</p>
         </div>
+      </div>
 
-        <div className="mt-12 px-16 grid grid-cols-4 gap-6 max-w-screen-desktop mx-auto text-strong">
+      <div className="pt-12 px-16 max-w-screen-wide mx-auto">
+        <div className="flex justify-between items-center">
+          <div>
+            <p className="text-strong text-display-sm">Nice meeting room in Vesterbro</p>
+            <p className="text-body-md text-default mt-1">Vesterbro, Copenhagen</p>
+          </div>
+          <Button
+            label={t('browse:details.sendRequest')}
+            ref={sendRequestButton}
+            size="lg"
+            onClick={() => setIsBookingModalOpen(true)}
+          />
+        </div>
+      </div>
+      <section id={MeetingRoomDetailsSectionEnum.Overview} ref={overviewSectionRef}>
+        <div className="mt-12 px-16 grid grid-cols-4 gap-6 max-w-screen-wide mx-auto text-strong">
           <div className="col-span-1">
             <div className="mb-6">
               <TextWithHeadline text="128 m2" headline={t('browse:details.size')} />
@@ -255,8 +253,8 @@ export const MeetingRoomDetailsDesktop = () => {
         </div>
         <img className="w-full h-[685px] my-28" src="/images/mocks/details-page-img-1.png" alt="img1" />
       </section>
-      <section id={MeetingRoomDetailsSectionEnum.Description} ref={descriptionSectionRef}>
-        <div className="px-16 max-w-screen-desktop mx-auto">
+      <section id={MeetingRoomDetailsSectionEnum.Details} ref={detailsSectionRef}>
+        <div className="px-16 max-w-screen-wide mx-auto">
           <div className="grid grid-cols-8 items-center mb-">
             <div className="col-span-5 pt-12 pr-12">
               <div className="w-[80%]">
@@ -282,7 +280,7 @@ export const MeetingRoomDetailsDesktop = () => {
         </div>
       </section>
       <section id={MeetingRoomDetailsSectionEnum.Amenities} ref={amenitiesSectionRef}>
-        <div className="px-16 max-w-screen-desktop mx-auto mt-28">
+        <div className="px-16 max-w-screen-wide mx-auto mt-28">
           <DesktopSection
             title={t('browse:details.amenities')}
             content={
@@ -333,17 +331,18 @@ export const MeetingRoomDetailsDesktop = () => {
       <section id={MeetingRoomDetailsSectionEnum.YourHost} ref={yourHostSectionRef}>
         <YourHost />
       </section>
-      <div className="px-16 max-w-screen-desktop mx-auto">
-        <div className="my-28">
-          <DesktopSection
-            title={t('browse:details.experiences')}
-            subtitle={t('browse:details.experiencesDescription')}
-            content={<Experiences experiences={EXPERIENCES} />}
-          />
-        </div>
-      </div>
       <section id={MeetingRoomDetailsSectionEnum.AddOns} ref={addOnsSectionRef}>
-        <div className="px-16 max-w-screen-desktop mx-auto">
+        <div className="px-16 max-w-screen-wide mx-auto">
+          <div className="my-28">
+            <DesktopSection
+              title={t('browse:details.experiences')}
+              subtitle={t('browse:details.experiencesDescription')}
+              content={<Experiences experiences={EXPERIENCES} />}
+            />
+          </div>
+        </div>
+
+        <div className="px-16 max-w-screen-wide mx-auto">
           <DesktopSection
             title={t('browse:details.addOns')}
             subtitle={t('browse:details.addOnsDescription')}
@@ -356,7 +355,7 @@ export const MeetingRoomDetailsDesktop = () => {
         </div>
       </section>
       <section id={MeetingRoomDetailsSectionEnum.LocationAndHours} ref={locationAndHoursSectionRef}>
-        <div className="px-16 max-w-screen-desktop mx-auto">
+        <div className="px-16 max-w-screen-wide mx-auto">
           <p className="text-display-lg font-medium text-strong">{t('browse:details.location')}</p>
 
           <div className="grid grid-cols-3 gap-12 w-full my-8">
@@ -387,7 +386,7 @@ export const MeetingRoomDetailsDesktop = () => {
         </div>
       </section>
 
-      <div className="px-16 max-w-screen-desktop mx-auto">
+      <div className="px-16 max-w-screen-wide mx-auto">
         <p className="text-display-lg font-medium mb-8 text-strong">{t('browse:details.cancellationPolicy')}</p>
 
         <div className="w-[50%]">

@@ -1,8 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
 export const YourHost = () => {
-  const { t } = useTranslation();
-
   return (
     <>
       <div className="desktop:hidden">
@@ -20,7 +18,7 @@ const YourHostDesktop = () => {
 
   return (
     <div className=" bg-slate-50">
-      <div className="grid grid-cols-2 p-16 max-w-screen-desktop mx-auto">
+      <div className="grid grid-cols-2 p-16 max-w-screen-wide mx-auto">
         <div className="col-span-1">
           <img className="w-[570px] h-[800px]" src="/images/mocks/details-page-img-host.png" alt="host_img" />
         </div>

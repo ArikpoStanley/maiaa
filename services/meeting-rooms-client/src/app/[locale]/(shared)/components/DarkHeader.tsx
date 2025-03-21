@@ -32,7 +32,7 @@ export const HeaderDark = () => {
       <header className={`p-6 ${isUserLoggedIn ? '' : 'pr-4'} bg-white tablet:py-4 tablet:px-8 desktop:pl-10 desktop:pr-6`}>
         <div className="flex justify-between items-center">
           <div className="flex items-center">
-            <Link href="/" className="mr-10 mb-1.5">
+            <Link href="/" className="mr-10 mb-1.5 focus-visible:outline-nebula-400">
               <Image src={`/images/logo_dark.svg`} width={98} height={18} alt={'maiaa logo'} />
             </Link>
 

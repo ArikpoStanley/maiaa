@@ -2,7 +2,7 @@ import { MeetingRoomType } from '@/data/schemas/meeting-room';
 import { PointOfInterest } from '@/app/[locale]/browse/types/point-of-interest';
 import { AddOnType } from '@/app/[locale]/browse/types/add-on.type';
 import { ExperienceType } from '@/app/[locale]/browse/types/experience.type';
-import { GalleryImage } from '../../types/gallery.type';
+import { GalleryImage } from '../types/gallery.type';
 
 export const WEEKLY_SCHEDULE = [
   { day: 'monday', hours: { open: '6:30 AM', close: '10:30 PM' } },

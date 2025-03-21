@@ -10,7 +10,7 @@ import { ChevronRightIcon } from '@/app/[locale]/(shared)/icons/ChevronRightIcon
 import { ChevronLeftIcon } from '@/app/[locale]/(shared)/icons/ChevronLeftIcon';
 import { CloseIcon } from '@/app/[locale]/(shared)/icons/CloseIcon';
 import { useRef, useState } from 'react';
-import { GalleryImage } from '../../types/gallery.type';
+import { GalleryImage } from '../types/gallery.type';
 
 interface IProps {
   isOpen: boolean;
@@ -81,6 +81,7 @@ export const Gallery = ({ isOpen, close, images }: IProps) => {
       counter={{
         container: {
           style: {
+            fontWeight: 'normal',
             top: 40,
             left: 40,
             padding: 0
