@@ -15,7 +15,8 @@ import {
   AdminGetUserCommand,
   ListUsersCommand,
   ListUsersCommandOutput,
-  AdminDeleteUserCommand
+  AdminDeleteUserCommand,
+  ListUsersRequest
 } from '@aws-sdk/client-cognito-identity-provider';
 import crypto from 'crypto';
 
@@ -44,6 +45,51 @@ export class CognitoService {
       apiVersion: this.config.cognito.apiVersion,
       region: this.config.cognito.region
     });
+  }
+
+  public async getCognitoUserInfo(cognitoUserId: string){
+    //TODO: if in cache then return from cache
+    const listUserParams: ListUsersRequest = {
+      UserPoolId: this.config.cognito.userPoolId /* required */,
+      AttributesToGet: [
+        "email",
+        "given_name",
+        "family_name",
+        "custom:image",
+        "custom:about"
+      ],
+      Filter: `sub = "${cognitoUserId}"`,
+      Limit: 1
+    };
+
+    const listUserCommand = new ListUsersCommand(listUserParams);
+    const listUserResponse = await this.cognitoClient.send(listUserCommand);
+    
+    if(!listUserResponse.Users?.length) {
+      throw new Error(`[CognitoService] - getCognitoUserInfo - User not found ${cognitoUserId}`)
+    }
+
+    const userProfile = listUserResponse.Users[0]
+
+    if (!userProfile.Enabled) {
+      throw new Error("User is not enabled")
+    }
+
+    const atributesMap = new Map()
+    userProfile.Attributes?.forEach((attributeNameValue)=> {
+      atributesMap.set(attributeNameValue.Name, attributeNameValue.Value)
+    })
+
+    const accountInfo = {
+      id: cognitoUserId,
+      firstName: atributesMap.get("given_name"),
+      lastName: atributesMap.get("family_name"),
+      image: atributesMap.get('custom:image'),
+      about: atributesMap.get('custom:about')
+    }
+
+    //TODO: add to caching layer
+    return accountInfo
   }
 
   public async signUpUser(

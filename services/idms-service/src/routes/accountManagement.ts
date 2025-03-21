@@ -12,6 +12,8 @@ const getRoutes = () => {
     );
   const router = Router();
 
+  router.get('/account/:accountId', controller.getAccountById)
+
   router.post(
     '/forgot-password',
     validateDTO(ForgotPasswordDTO),

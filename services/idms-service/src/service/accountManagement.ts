@@ -3,7 +3,6 @@ import { inject, injectable } from 'tsyringe';
 import { ConfirmResetPasswordDTO } from '../dto/confirmResetPassword.js';
 import { CustomError } from '../errors/CustomError.js';
 import { ERROR_MESSAGES } from '../constants/error_message_constants.js';
-
 import { CognitoService } from './cognitoService.js';
 
 @injectable()
@@ -43,6 +42,16 @@ export class AccountManagementService {
     } catch (error) {
       const message = (error as Error).message;
       throw new CustomError(ERROR_MESSAGES.RESET_PASSWORD, [message]);
+    }
+  }
+
+  async getAccountById(accountId: string) {
+    try {
+      const accountInfo = await this.cognitoService.getCognitoUserInfo(accountId);
+      return accountInfo
+    } catch (error) {
+      const message = (error as Error).message;
+      throw new CustomError(ERROR_MESSAGES.GET_ACCOUNT_INFO, [message]);
     }
   }
 }

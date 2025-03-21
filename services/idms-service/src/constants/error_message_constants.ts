@@ -35,5 +35,9 @@ export const ERROR_MESSAGES = {
     message: 'finish sign up failed',
     status: 400
   },
+  GET_ACCOUNT_INFO: {
+    message: 'get account info failed',
+    status: 400
+  },
   UNKNOWN_ERROR: { message: 'An unknown error occurred', status: 500 }
 };

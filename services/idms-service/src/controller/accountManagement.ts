@@ -12,6 +12,20 @@ export class AccountManagementController {
     private service: AccountManagementService
   ) {}
 
+  getAccountById = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const accountId = req.params.accountId
+      const accountInfo = await this.service.getAccountById(accountId)
+      if(accountInfo) {
+        res.status(200).send(accountInfo)
+      } else {
+        res.status(404)
+      }
+    } catch(error) {
+      next(error)
+    }
+  }
+
   forgotPassword = async (req: Request, res: Response, next: NextFunction) => {
     try {
       const forgotPassowrdData: ForgotPasswordDTO = req.body;
