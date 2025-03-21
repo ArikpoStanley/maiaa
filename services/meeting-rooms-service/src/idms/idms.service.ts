@@ -7,7 +7,7 @@ import { AccountInfo } from './idms.response.types';
 @Injectable()
 export class IDMSService {
   idmsBaseURL: string | undefined;
-
+  
   constructor(
     private httpService: HttpService,
     private configService: ConfigService,
@@ -16,7 +16,7 @@ export class IDMSService {
   }
 
   async verifyToken(jwtToken: string) {
-    const url = `${this.idmsBaseURL}/verify-access-token`;
+    const url = `${this.idmsBaseURL}/api/v1/verify-access-token`;
 
     try {
       const response = await firstValueFrom(
@@ -35,7 +35,7 @@ export class IDMSService {
   }
 
   async getAccountById(accountId: string): Promise<AccountInfo> {
-    const url = `${this.idmsBaseURL}/account/${accountId}`;
+    const url = `${this.idmsBaseURL}/api/v1/account/${accountId}`;
 
     try {
       const response = await firstValueFrom(this.httpService.get(url));

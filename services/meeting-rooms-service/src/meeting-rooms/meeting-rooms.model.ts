@@ -12,7 +12,6 @@ import { Location } from '../geo/location/location.model';
 import { Host } from './host/host.interface';
 import { Gallery } from './gallery/gallery.interface';
 import { Amenity } from '../amenity/amenity.model';
-import { MeetingRoomActivity } from './activity/meeting-rooms-activitity.interface';
 import { CancellationPolicy } from '../cancellation-policy/cancellation-policy.model';
 import { PricingPlan } from '../pricing/pricing-plan/pricing-plan.model';
 import { VenueOffer } from '../venue-offer/venue-offer.model';
@@ -96,9 +95,6 @@ export class MeetingRoom {
     distance: string;
     category: 'places' | 'foodAndBars' | 'transportation';
   }[];
-
-  @Column('json')
-  activities!: MeetingRoomActivity[];
 
   @Column()
   transitionTime!: number;

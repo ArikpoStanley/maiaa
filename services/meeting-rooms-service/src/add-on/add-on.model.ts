@@ -23,6 +23,7 @@ export class AddOn {
 
   @ManyToMany(() => PricingPlan, {
     cascade: true,
+    eager: true
   })
   @JoinTable({ name: 'add_on_pricing_plan' })
   pricingPlans: PricingPlan[];

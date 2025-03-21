@@ -117,7 +117,7 @@ export const CreateMeetingRoomDTOSchema = z.object({
   ),
   styles: z.array(
     z.enum(['professional', 'casual', 'privacy', 'creative', 'lively']),
-  ),
+  ).max(3),
   eventTypes: z.array(
     z.enum([
       'bussinesMeeting',
@@ -150,12 +150,6 @@ export const CreateMeetingRoomDTOSchema = z.object({
       name: z.string(),
       distance: z.string(),
       category: z.enum(['places', 'foodAndBars', 'transportation']),
-    }),
-  ),
-  activities: z.array(
-    z.object({
-      name: z.string(),
-      distance: z.number(),
     }),
   ),
   transitionTime: z.number(),

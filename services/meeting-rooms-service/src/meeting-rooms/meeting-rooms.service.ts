@@ -13,8 +13,6 @@ import { Gallery } from './gallery/gallery.interface';
 import { CancellationPolicyService } from '../cancellation-policy/cancellation-policy.service';
 import { AmenityService } from '../amenity/amenity.service';
 import { Amenity } from '../amenity/amenity.model';
-import { ActivityService } from '../activity/acitivity.service';
-import { MeetingRoomActivity } from './activity/meeting-rooms-activitity.interface';
 import { PricingPlanService } from '../pricing/pricing-plan/pricing-plan.service';
 import { UpdateMeetingRoomDTO } from './http/dto/update-meeting-room.dto';
 import { VenueOffer } from '../venue-offer/venue-offer.model';
@@ -32,7 +30,6 @@ export class MeetingRoomsService {
     private locationService: LocationService,
     private cancellationPolicyService: CancellationPolicyService,
     private amenityService: AmenityService,
-    private activityService: ActivityService,
     private pricingPlanService: PricingPlanService,
     private venueOfferService: VenueOfferService,
     private accessibilityAndCertitificationService: AccessibiltyAndCertificationService,
@@ -107,20 +104,6 @@ export class MeetingRoomsService {
     return entitiesToAdd;
   }
 
-  private async createActivities(payload: MeetingRoomActivity[]) {
-    const retVal: MeetingRoomActivity[] = [];
-    const allActivitiyNames = new Set(
-      (await this.activityService.findAll()).map((activity) => activity.name),
-    );
-
-    for (const activityToAdd of payload) {
-      if (allActivitiyNames.has(activityToAdd.name)) {
-        retVal.push(activityToAdd);
-      }
-    }
-    return retVal;
-  }
-
   //TODO: should be single transaction since it is updating more then on db table
   async create(newMeetingRoomDTO: CreateMeetingRoomDTO) {
     const newGallery = this.createNewGallery(newMeetingRoomDTO.gallery);
@@ -144,10 +127,6 @@ export class MeetingRoomsService {
     }
 
     const amenities = await this.createAmenities(newMeetingRoomDTO.amenities);
-    const activities = await this.createActivities(
-      newMeetingRoomDTO.activities,
-    );
-
     const pricingPlans = await this.pricingPlanService.createForMeetingRoom(
       newMeetingRoomDTO.pricing,
     );
@@ -176,7 +155,6 @@ export class MeetingRoomsService {
       addOns: [], //TODO: what are add-ons??
       styles: newMeetingRoomDTO.styles, //TODO: do we need collection in database for this or we can read if from config file?
       eventTypes: newMeetingRoomDTO.eventTypes,
-      activities,
       nearbyLocations: newMeetingRoomDTO.nearbyLocations,
       transitionTime: newMeetingRoomDTO.transitionTime, // TODO: do we need this, can we merge it with transportation
       cancellationPolicy,

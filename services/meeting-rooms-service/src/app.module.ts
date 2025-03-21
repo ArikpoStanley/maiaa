@@ -8,7 +8,6 @@ import { MeetingRoomsModule } from './meeting-rooms/meeting-rooms.module';
 import { GeoModule } from './geo/geo.module';
 import { CancellationPolicyModule } from './cancellation-policy/cancellation-policy.module';
 import { AmenityModule } from './amenity/amenity.module';
-import { ActivityModule } from './activity/activity.module';
 import { PricingPlanModule } from './pricing/pricing-plan/pricing-plan.module';
 import { IdmsModule } from './idms/idms.module';
 import { ScheduleModule } from '@nestjs/schedule';
@@ -38,7 +37,6 @@ import { HostStatisticsModule } from './host-statistics/host-statistics.module';
     PricingPlanModule,
     CancellationPolicyModule,
     AmenityModule,
-    ActivityModule,
     IdmsModule,
     ExchangeRatesModule,
     VenueOfferModule,

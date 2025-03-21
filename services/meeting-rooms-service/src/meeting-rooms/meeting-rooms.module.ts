@@ -5,7 +5,6 @@ import { TypeORMMeetingRoomRepository } from './meeting-rooms.repository';
 import { MEETING_ROOMS_REPOSITORY } from './meeting-rooms.constants';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { MeetingRoom } from './meeting-rooms.model';
-import { ActivityModule } from '../activity/activity.module';
 import { AmenityModule } from '../amenity/amenity.module';
 import { CancellationPolicyModule } from '../cancellation-policy/cancellation-policy.module';
 import { PricingPlanModule } from '../pricing/pricing-plan/pricing-plan.module';
@@ -18,7 +17,6 @@ import { HostStatisticsModule } from '../host-statistics/host-statistics.module'
 @Module({
   imports: [
     TypeOrmModule.forFeature([MeetingRoom]),
-    ActivityModule,
     AmenityModule,
     CancellationPolicyModule,
     PricingPlanModule,

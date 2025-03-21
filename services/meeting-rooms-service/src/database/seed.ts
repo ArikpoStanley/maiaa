@@ -9,7 +9,6 @@ import { ReservationType } from '../pricing/reservation-type.enum';
 import { Gallery } from '../meeting-rooms/gallery/gallery.interface';
 import { GalleryImageCategory } from '../meeting-rooms/gallery/gallery-image-category.enum';
 import { Amenity } from '../amenity/amenity.model';
-import { MeetingRoomActivity } from '../meeting-rooms/activity/meeting-rooms-activitity.interface';
 import { MeetingRoom } from '../meeting-rooms/meeting-rooms.model';
 import { findAllAndDelete } from '../utils';
 import { ExchangeRateApiInterface } from '../exchange-rates-api/exchange-rates.api.interface';
@@ -650,11 +649,6 @@ export const seedDatabase = async (
             ],
           };
 
-          const activities: MeetingRoomActivity[] = [
-            { name: 'Presentation', distance: Math.random() * 10 },
-            { name: 'Workshop', distance: Math.random() * 10 },
-          ];
-
           // Create pricing plan for meeting room
           const pricingPlans: PricingPlan[] = await createPricingPlans(
             exchangeRateApiService,
@@ -695,7 +689,6 @@ export const seedDatabase = async (
             amenities: savedAmenities,
             addOns: getRandomAddons(addonRecords),
             styles: selectedStyles as unknown as any,
-            activities,
             transitionTime: Math.floor(Math.random() * 15 + 5), // Random transition time (5 to 20 minutes)
             cancellationPolicy: savedCancelationPolicy,
             venueOffers: getRandomVenueOffers(savedVenueOffers),

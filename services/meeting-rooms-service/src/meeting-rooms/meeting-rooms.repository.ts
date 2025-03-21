@@ -18,6 +18,8 @@ export class TypeORMMeetingRoomRepository implements MeetingRoomRepository {
         'venueOffers',
         'amenities',
         'accessibiltyAndCertifications',
+        'cancellationPolicy',
+        'addOns'
       ],
     });
   }
@@ -32,6 +34,8 @@ export class TypeORMMeetingRoomRepository implements MeetingRoomRepository {
         'venueOffers',
         'amenities',
         'accessibiltyAndCertifications',
+        'cancellationPolicy',
+        'addOns'
       ],
     });
   }

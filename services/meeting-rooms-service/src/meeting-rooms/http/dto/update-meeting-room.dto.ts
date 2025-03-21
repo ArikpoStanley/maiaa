@@ -139,12 +139,6 @@ export const UpdateMeetingRoomDTOSchema = z.object({
       distance: z.number(),
     }),
   ),
-  activities: z.array(
-    z.object({
-      name: z.string(),
-      distance: z.number(),
-    }),
-  ),
   transitionTime: z.number(),
   cancellationPolicy: z.object({
     name: z.string(),
