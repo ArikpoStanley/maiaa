@@ -5,7 +5,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { IDMSService } from '../idms/idms.service';
+import { IDMSService } from '../modules/idms/idms.service';
 
 @Injectable()
 export class AuthGuard implements CanActivate {

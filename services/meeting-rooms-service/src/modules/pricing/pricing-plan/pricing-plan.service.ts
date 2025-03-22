@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { CreateMeetingRoomDTO } from 'src/meeting-rooms/http/dto/create-meeting-room.dto';
+import { CreateMeetingRoomDTO } from 'src/modules/meeting-rooms/http/dto/create-meeting-room.dto';
 import { PricingPlan } from './pricing-plan.model';
 import { PRICING_PLAN_REPOSITORY } from './pricing-plan.constants';
 import { PricingPlanRepository } from './pricing-plan.repository.interface';

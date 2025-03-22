@@ -1,8 +1,9 @@
-import { City } from 'src/geo/city/city.model';
-import { GalleryImageCategory } from '../../../../src/meeting-rooms/gallery/gallery-image-category.enum';
-import { CreateMeetingRoomDTO } from '../../../../src/meeting-rooms/http/dto/create-meeting-room.dto';
+import { City } from 'src/modules/geo/city/city.model';
+import { GalleryImageCategory } from '../../../../src/modules/meeting-rooms/gallery/gallery-image-category.enum';
+import { CreateMeetingRoomDTO } from '../../../../src/modules/meeting-rooms/http/dto/create-meeting-room.dto';
 import { v4 as uuidv4 } from 'uuid';
-import { CancellationPolicy } from 'src/cancellation-policy/cancellation-policy.model';
+import { CancellationPolicy } from 'src/modules/cancellation-policy/cancellation-policy.model';
+import { CancellationPolicyName } from '../../../../src/modules/cancellation-policy/cancellation-policy.name.enum';
 
 const city1Id = uuidv4();
 const city2Id = uuidv4();
@@ -34,7 +35,7 @@ export const mockCityNeighborhood = [
 ];
 
 export const mockCancellationPolicyForMeetingRoom: CancellationPolicy = {
-  name: 'Flexible Cancellation Policy',
+  name: CancellationPolicyName.FLEXIBLE,
   duration: { amount: 24, unit: 'hours' },
 };
 

@@ -1,4 +1,4 @@
-import { Pagination } from '../../../interfaces/pagination';
+import { Pagination } from '../../../../interfaces/pagination';
 import { Gallery } from '../../../meeting-rooms/gallery/gallery.interface';
 
 export interface MeetingRoomsSearchRoomResponseDTO {

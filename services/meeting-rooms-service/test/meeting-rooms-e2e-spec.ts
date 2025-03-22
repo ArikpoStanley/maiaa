@@ -1,7 +1,7 @@
 import * as request from 'supertest';
 import { app } from './setup/create-app-testing-module';
 import { Repository } from 'typeorm';
-import { MeetingRoom } from '../src/meeting-rooms/meeting-rooms.model';
+import { MeetingRoom } from '../src/modules/meeting-rooms/meeting-rooms.model';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import {
   mockAccesibilityAndCertification,
@@ -13,16 +13,16 @@ import {
   mockVenueOfferings,
 } from './setup/meeting-rooms/mocks/meetingRoomMockData';
 import { findAllAndDelete } from '../src/utils';
-import { City } from '../src/geo/city/city.model';
-import { CityNeighborhood } from '../src/geo/city-neighborhoods/city-neighborhoods.model';
+import { City } from '../src/modules/geo/city/city.model';
+import { CityNeighborhood } from '../src/modules/geo/city-neighborhoods/city-neighborhoods.model';
 import { NotFoundException } from '@nestjs/common';
-import { Location } from '../src/geo/location/location.model';
-import { CancellationPolicy } from '../src/cancellation-policy/cancellation-policy.model';
+import { Location } from '../src/modules/geo/location/location.model';
+import { CancellationPolicy } from '../src/modules/cancellation-policy/cancellation-policy.model';
 import { v4 as uuidv4 } from 'uuid';
-import { Amenity } from '../src/amenity/amenity.model';
-import { VenueOffer } from '../src/venue-offer/venue-offer.model';
-import { AccessibiltyAndCertification } from '../src/accessibilty-and-certification/accessibilty-and-certification.model';
-import { IDMSService } from '../src/idms/idms.service';
+import { Amenity } from '../src/modules/amenity/amenity.model';
+import { VenueOffer } from '../src/modules/venue-offer/venue-offer.model';
+import { AccessibiltyAndCertification } from '../src/modules/accessibilty-and-certification/accessibilty-and-certification.model';
+import { IDMSService } from '../src/modules/idms/idms.service';
 
 describe('MeetingRoomController', () => {
   const BASE_URL = '/api/v1/meeting-rooms';

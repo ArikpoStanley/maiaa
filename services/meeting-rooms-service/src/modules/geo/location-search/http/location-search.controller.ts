@@ -6,8 +6,8 @@ import {
   UsePipes,
 } from '@nestjs/common';
 import { LocationSearchService } from '../location-search.service';
-import { Public } from '../../../auth/public.decorator';
-import { ZodValidationPipe } from '../../../pipes/zod-validation.pipe';
+import { Public } from '../../../../auth/public.decorator';
+import { ZodValidationPipe } from '../../../../pipes/zod-validation.pipe';
 import { LocationSearchSchema } from './dto/location-search.request.dto';
 
 @Controller('/api/v1/locations')

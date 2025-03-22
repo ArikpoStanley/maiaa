@@ -4,8 +4,8 @@ import {
   MeetingRoomsSearchRequestDTO,
   MeetingRoomsSearchRequestDTOSchema,
 } from './dto/meeting-room-search.request.dto';
-import { ZodValidationPipe } from '../../pipes/zod-validation.pipe';
-import { Public } from '../../auth/public.decorator';
+import { ZodValidationPipe } from '../../../pipes/zod-validation.pipe';
+import { Public } from '../../../auth/public.decorator';
 
 @Controller()
 export class MeetingRoomsSearchController {

@@ -9,7 +9,7 @@ import {
   UsePipes,
 } from '@nestjs/common';
 import { MeetingRoomsService } from '../meeting-rooms.service';
-import { ZodValidationPipe } from '../../pipes/zod-validation.pipe';
+import { ZodValidationPipe } from '../../../pipes/zod-validation.pipe';
 import {
   CreateMeetingRoomDTO,
   CreateMeetingRoomDTOSchema,
@@ -18,7 +18,7 @@ import {
   UpdateMeetingRoomDTO,
   UpdateMeetingRoomDTOSchema,
 } from './dto/update-meeting-room.dto';
-import { Public } from '../../auth/public.decorator';
+import { Public } from '../../../auth/public.decorator';
 
 @Controller('/api/v1/meeting-rooms') //TODO: add global path insead of this
 export class MeetingRoomController {

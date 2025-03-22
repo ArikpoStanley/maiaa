@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { PaginationSchema } from '../../../interfaces/pagination';
+import { PaginationSchema } from '../../../../interfaces/pagination';
 
 // Enum-like Zod schema for FilterCategory
 const FilterCategorySchema = z.union([

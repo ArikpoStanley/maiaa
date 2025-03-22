@@ -1,18 +1,18 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { TypeOrmModuleOptions, TypeOrmOptionsFactory } from '@nestjs/typeorm';
-import { MeetingRoom } from '../meeting-rooms/meeting-rooms.model';
-import { CancellationPolicy } from '../cancellation-policy/cancellation-policy.model';
-import { City } from '../geo/city/city.model';
-import { CityNeighborhood } from '../geo/city-neighborhoods/city-neighborhoods.model';
-import { PricingPlan } from '../pricing/pricing-plan/pricing-plan.model';
-import { Location } from '../geo/location/location.model';
+import { MeetingRoom } from '../modules/meeting-rooms/meeting-rooms.model';
+import { CancellationPolicy } from '../modules/cancellation-policy/cancellation-policy.model';
+import { City } from '../modules/geo/city/city.model';
+import { CityNeighborhood } from '../modules/geo/city-neighborhoods/city-neighborhoods.model';
+import { PricingPlan } from '../modules/pricing/pricing-plan/pricing-plan.model';
+import { Location } from '../modules/geo/location/location.model';
 import { Environment } from '../config/config.validator';
-import { Amenity } from '../amenity/amenity.model';
-import { VenueOffer } from '../venue-offer/venue-offer.model';
-import { AccessibiltyAndCertification } from '../accessibilty-and-certification/accessibilty-and-certification.model';
-import { AddOn } from '../add-on/add-on.model';
-import { HostStatistics } from '../host-statistics/host-statistics.model';
+import { Amenity } from '../modules/amenity/amenity.model';
+import { VenueOffer } from '../modules/venue-offer/venue-offer.model';
+import { AccessibiltyAndCertification } from '../modules/accessibilty-and-certification/accessibilty-and-certification.model';
+import { AddOn } from '../modules/add-on/add-on.model';
+import { HostStatistics } from '../modules/host-statistics/host-statistics.model';
 
 @Injectable()
 export class TypeOrmConfigService implements TypeOrmOptionsFactory {

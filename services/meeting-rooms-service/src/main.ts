@@ -1,9 +1,9 @@
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module';
+import { AppModule } from './modules/app.module';
 import { ConfigService } from '@nestjs/config';
 import { seedDatabase } from './database/seed';
 import { DataSource } from 'typeorm';
-import { EXCHANGE_RATE_API } from './exchange-rates-api/exchange-rates.api.constants';
+import { EXCHANGE_RATE_API } from './modules/exchange-rates-api/exchange-rates.api.constants';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);

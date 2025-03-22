@@ -1,4 +1,4 @@
-import { Pagination } from '../interfaces/pagination';
+import { Pagination } from '../../interfaces/pagination';
 import { MeetingRoomsSearchRoomResponseDTO } from './http/dto/meeting-rooms-search.response.dto';
 import { PricingPlan } from '../pricing/pricing-plan/pricing-plan.model';
 import { MeetingRoomsSearchRequestDTO } from './http/dto/meeting-room-search.request.dto';
