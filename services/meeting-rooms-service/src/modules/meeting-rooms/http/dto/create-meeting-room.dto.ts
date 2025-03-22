@@ -1,5 +1,7 @@
 import { z } from 'zod';
 import { GalleryImageCategory } from '../../gallery/gallery-image-category.enum';
+import { EventTypesEnum } from 'src/enums/event-types.enum';
+import { StylesEnum } from 'src/enums/styles.enum';
 
 export const CreateMeetingRoomDTOSchema = z.object({
   name: z.string(),
@@ -116,21 +118,29 @@ export const CreateMeetingRoomDTOSchema = z.object({
     }),
   ),
   styles: z.array(
-    z.enum(['professional', 'casual', 'privacy', 'creative', 'lively']),
-  ).max(3),
+    z.enum([
+      StylesEnum.Bohemian,
+      StylesEnum.Charming,
+      StylesEnum.Industrial,
+      StylesEnum.Luxurious,
+      StylesEnum.Modern,
+      StylesEnum.VibrantAndLively,
+    ]),
+  ),
   eventTypes: z.array(
     z.enum([
-      'bussinesMeeting',
-      'teamwork',
-      'workshop',
-      'presentation',
-      'kickoff',
-      'brainstorming',
-      'boardMeeting',
-      'privateWorkspace',
-      'exibition',
-      'photoShoot',
-      'filmProduction',
+      EventTypesEnum.Meeting,
+      EventTypesEnum.Teamwork,
+      EventTypesEnum.Workshop,
+      EventTypesEnum.Presentation,
+      EventTypesEnum.Kickoff,
+      EventTypesEnum.Brainstorming,
+      EventTypesEnum.BoardMeeting,
+      EventTypesEnum.PrivateWorkspace,
+      EventTypesEnum.Exhibition,
+      EventTypesEnum.PhotoShoot,
+      EventTypesEnum.FilmProduction,
+      EventTypesEnum.Offsite,
     ]),
   ),
   venueOfferings: z.array(

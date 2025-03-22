@@ -17,7 +17,8 @@ import { PricingPlan } from '../pricing/pricing-plan/pricing-plan.model';
 import { VenueOffer } from '../venue-offer/venue-offer.model';
 import { AccessibiltyAndCertification } from '../accessibilty-and-certification/accessibilty-and-certification.model';
 import { AddOn } from '../add-on/add-on.model';
-
+import { EventTypesEnum } from 'src/enums/event-types.enum';
+import { StylesEnum } from 'src/enums/styles.enum';
 @Entity()
 export class MeetingRoom {
   @PrimaryGeneratedColumn('uuid')
@@ -72,21 +73,28 @@ export class MeetingRoom {
   addOns: AddOn[];
 
   @Column('text', { array: true })
-  styles!: ('professional' | 'casual' | 'privacy' | 'creative' | 'lively')[];
-
+  styles!: (
+    | StylesEnum.Bohemian
+    | StylesEnum.Charming
+    | StylesEnum.Industrial
+    | StylesEnum.Luxurious
+    | StylesEnum.Modern
+    | StylesEnum.VibrantAndLively
+  )[];
   @Column('text', { array: true })
   eventTypes!: (
-    | 'bussinesMeeting'
-    | 'teamwork'
-    | 'workshop'
-    | 'presentation'
-    | 'kickoff'
-    | 'brainstorming'
-    | 'boardMeeting'
-    | 'privateWorkspace'
-    | 'exibition'
-    | 'photoShoot'
-    | 'filmProduction'
+    | EventTypesEnum.Meeting
+    | EventTypesEnum.Teamwork
+    | EventTypesEnum.Workshop
+    | EventTypesEnum.Presentation
+    | EventTypesEnum.Kickoff
+    | EventTypesEnum.Brainstorming
+    | EventTypesEnum.BoardMeeting
+    | EventTypesEnum.PrivateWorkspace
+    | EventTypesEnum.Exhibition
+    | EventTypesEnum.PhotoShoot
+    | EventTypesEnum.FilmProduction
+    | EventTypesEnum.Offsite
   )[];
 
   @Column('json')
