@@ -12,6 +12,7 @@ import { AuthentificationController } from './controller/authentification.js';
 import { IdentityProvisioningController } from './controller/identityProvisioning.js';
 import { PolicyEnforcementController } from './controller/policyEnforcement.js';
 import { CronManager } from './cron/cronManager.js';
+import { CacheService } from './service/cacheService.js';
 
 export const initDIContainer = async () => {
   const config = container.resolve(Config);
@@ -119,4 +120,15 @@ export const initDIContainer = async () => {
       lifecycle: Lifecycle.Singleton
     }
   );
+
+  container.register(
+    "CacheService",
+    {
+      useClass: CacheService
+    }, {
+      lifecycle: Lifecycle.Singleton
+    }
+  )
+
+
 };

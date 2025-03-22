@@ -30,6 +30,7 @@ import { PolicyEnforcementService } from './policyEnforcement.js';
 import { EXTERNAL_IDP_SIGN_IN_CALLBACK_PATH } from '../constants/authentificationConstants.js';
 import { API_PREFIX_V1 } from '../constants/apiConstants.js';
 import { UsernamePasswordSignInResponse } from './authentification.js';
+import { CacheService } from './cacheService.js';
 
 @injectable()
 export class CognitoService {
@@ -39,7 +40,8 @@ export class CognitoService {
     @inject(Config) private config: Config,
     @inject('Logger') private logger: IMaiaaMicroserviceLogger,
     @inject('PolicyEnforcementService')
-    private policyEnforcementService: PolicyEnforcementService
+    private policyEnforcementService: PolicyEnforcementService,
+    @inject('CacheService') private cacheService: CacheService
   ) {
     this.cognitoClient = new CognitoIdentityProviderClient({
       apiVersion: this.config.cognito.apiVersion,
@@ -48,7 +50,12 @@ export class CognitoService {
   }
 
   public async getCognitoUserInfo(cognitoUserId: string){
-    //TODO: if in cache then return from cache
+
+    const cachedCognitoUser = await this.cacheService.get("cognitoUserInfo", cognitoUserId)
+    if(cachedCognitoUser) {
+      return cachedCognitoUser
+    }
+
     const listUserParams: ListUsersRequest = {
       UserPoolId: this.config.cognito.userPoolId /* required */,
       AttributesToGet: [
@@ -88,7 +95,7 @@ export class CognitoService {
       about: atributesMap.get('custom:about')
     }
 
-    //TODO: add to caching layer
+    await this.cacheService.set("cognitoUserInfo", cognitoUserId, accountInfo)
     return accountInfo
   }
 
