@@ -1,19 +1,15 @@
 interface IProps {
   headline: string;
   subtitle: string;
-  descriptions: string[];
+  description: string;
 }
 
-export const DescriptionWithHeadline = ({ headline, subtitle, descriptions }: IProps) => {
+export const DescriptionWithHeadline = ({ headline, subtitle, description }: IProps) => {
   return (
     <>
-      <p className="text-label-md text-roseQuartz-600 mb-4">{headline}</p>
-      <p className="text-strong text-[24px] font-light mb-6">{subtitle}</p>
-      {descriptions.map((description, index) => (
-        <p className={`text-default text-body-md ${index !== description.length - 1 ? 'mb-6' : ''}`} key={index}>
-          {description}
-        </p>
-      ))}
+      <p className="text-label-lg text-roseQuartz-600 mb-4">{headline}</p>
+      <p className="text-strong text-[38px] leading-[42px] font-light mb-8">{subtitle}</p>
+      <p className="text-default text-body-xl font-light">{description}</p>
     </>
   );
 };

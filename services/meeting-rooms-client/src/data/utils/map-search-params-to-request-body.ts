@@ -4,15 +4,7 @@ import { VenueLengthEnum } from '@/app/[locale]/browse/enums/venue-length.enum';
 import { isNil, omitBy } from 'lodash-es';
 
 export const mapSearchParamsToRequestBody = (searchParams: SearchParams): MeetingRoomsSearchRequestDTO | undefined => {
-  if (!searchParams.city || !searchParams.country) {
-    return undefined;
-  }
-  const request = {
-    location: {
-      city: searchParams.city,
-      country: searchParams.country,
-      neighborhood: searchParams.neighbourhood
-    },
+  const request: MeetingRoomsSearchRequestDTO = {
     numberOfGuests: searchParams.numberOfGuests ? Number(searchParams.numberOfGuests) : undefined,
     date: searchParams.date,
     filter: {
@@ -21,18 +13,33 @@ export const mapSearchParamsToRequestBody = (searchParams: SearchParams): Meetin
       styles: searchParams.styles?.split(','),
       venueOfferings: searchParams.venueOfferings?.split(','),
       eventTypes: searchParams.eventTypes?.split(','),
-      amenities: searchParams.amenities?.split(','),
-      // pricing: {
-      //   isFullDay: searchParams.length === VenueLengthEnum.FullDay,
-      //   min: searchParams.minimumPrice ? Number(searchParams.minimumPrice) : undefined,
-      //   max: searchParams.maximumPrice ? Number(searchParams.maximumPrice) : undefined,
-      //   currency: 'DKK'
-      // }
+      amenities: searchParams.amenities?.split(',')
     },
     pagination: {
       pageNumber: searchParams.pageNumber ?? 0,
       pageSize: 9
     }
   };
+
+  if (searchParams.country && (searchParams.city || searchParams.neighbourhood)) {
+    request.location = {
+      city: searchParams.city,
+      country: searchParams.country,
+      neighborhood: searchParams.neighbourhood
+    };
+  }
+
+  if (searchParams.minimumPrice && searchParams.maximumPrice) {
+    request.filter = {
+      ...request.filter,
+      pricing: {
+        isFullDay: searchParams.length === VenueLengthEnum.FullDay,
+        min: Number(searchParams.minimumPrice),
+        max: Number(searchParams.maximumPrice),
+        currency: 'DKK'
+      }
+    };
+  }
+
   return omitBy(request, isNil);
 };

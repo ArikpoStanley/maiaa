@@ -19,12 +19,11 @@ export const BrowsePageSubHeader = ({ numberOfResults }: IProps) => {
 
   const { isSearchModalOpen } = useContext(SearchContext);
   const { authModalOpen } = useContext(AuthenticationContext);
-
   const isModalOpen = authModalOpen !== AuthModalType.NONE || isSearchModalOpen || isFiltersModalOpen;
 
   return (
-    <div className={`h-[80px] fixed max-w-[1471px] w-full tablet:h-28 bg-white ${isModalOpen ? 'z-10' : 'z-30'}`}>
-      <div className="flex pt-4 tablet:pt-10 items-center justify-between">
+    <div className={`px-5 max-w-screen-wide mx-auto w-full bg-white ${isModalOpen ? 'z-10' : 'z-30'}`}>
+      <div className="flex py-4 tablet:pt-10 tablet:pb-8 items-center tablet:items-end justify-between">
         <p className="text-default text-label-lg">
           {t('browse:weFound')} {numberOfResults} {t('browse:locations')}
         </p>

@@ -32,7 +32,7 @@ export const MeetingRoomCard = ({ meetingRoom }: Props) => {
         >
           {meetingRoom.title}
         </p>
-        <IconButton size='tiny' icon={<HeartIcon />} onClick={() => {}} buttonType="secondary" />
+        <IconButton icon={<HeartIcon />} onClick={() => {}} buttonType="secondary" />
       </div>
       <p className="text-strong text-label-xs font-medium mt-1">
         {meetingRoom.primaryLocation.neighborhood}, {meetingRoom.primaryLocation.city}

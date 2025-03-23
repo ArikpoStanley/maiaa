@@ -7,14 +7,18 @@ import { VenueLengthEnum } from '@/app/[locale]/browse/enums/venue-length.enum';
 import { DescriptionWithHeadline } from '@/app/[locale]/browse/[id]/components/DescriptionWithHeadline';
 import {
   ADD_ONS_MOBILE,
-  DESCRIPTIONS,
   MOCK_FOOD_AND_BARS,
   MOCK_PLACES_OF_INTEREST,
   MOCK_TRANSPORTATION,
-  SUBTITLE,
   WEEKLY_SCHEDULE,
   GALLERY_IMAGES,
-  EXPERIENCES
+  EXPERIENCES,
+  DESCRIPTION_1,
+  SUBTITLE_1,
+  DETAILS_TITLE_1,
+  SUBTITLE_2,
+  DETAILS_TITLE_2,
+  DESCRIPTION_2
 } from '@/app/[locale]/browse/[id]/components/mocks';
 import { YourHost } from '@/app/[locale]/browse/[id]/components/YourHost';
 import { Experiences } from '@/app/[locale]/browse/[id]/components/Experiences';
@@ -117,11 +121,11 @@ export const MeetingRoomDetailsMobile = () => {
       </div>
       <img className="my-12" src="/images/mocks/details-page-img-2.png" alt="img2" />
       <div className="px-5 ">
-        <DescriptionWithHeadline headline={'Long description 1'} subtitle={SUBTITLE} descriptions={DESCRIPTIONS} />
+        <DescriptionWithHeadline headline={DETAILS_TITLE_1} subtitle={SUBTITLE_1} description={DESCRIPTION_1} />
         <div className="my-12">
           <Separator type="horizontal" />
         </div>
-        <DescriptionWithHeadline headline={'Long description 2'} subtitle={SUBTITLE} descriptions={DESCRIPTIONS} />
+        <DescriptionWithHeadline headline={DETAILS_TITLE_2} subtitle={SUBTITLE_2} description={DESCRIPTION_2} />
       </div>
       <img className="mt-12" src="/images/mocks/details-page-img-3.png" alt="img3" />
       <div className="px-5">

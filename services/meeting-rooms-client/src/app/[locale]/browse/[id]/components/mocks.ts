@@ -253,16 +253,19 @@ export const MOCK_TRANSPORTATION: PointOfInterest[] = [
   }
 ];
 
-export const DESCRIPTIONS = [
-  ' Lorem ipsum dolor sit amet consectetur. Mauris viverra fermentum diam fringilla nunc. Non sollicitudin libero\n' +
-    '          justo orci adipiscing urna augue sit aliquam. Lectus convallis lectus faucibus ipsum nisl odio tempus. Mattis\n' +
-    '          nibh ac mauris tortor. Gravida orci habitant hendrerit viverra vivamus aliquam.',
-  '  Risus eu urna vel quam. Morbi turpis orci sed viverra dui tincidunt diam pellentesque eget. Enim purus aliquet\n' +
-    '          feugiat in est libero malesuada tincidunt tempus. Et diam scelerisque magna diam. In egestas vulputate aenean\n' +
-    '          nec hendrerit phasellus urna. Quis quis sed habitant elit pellentesque a ut bibendum neque.'
-];
+export const DETAILS_TITLE_1 = 'Modern minimalism';
+export const DETAILS_TITLE_2 = 'Industrial chic';
 
-export const SUBTITLE = 'Lorem ipsum dolor sit amet consectetur. Scelerisque a nulla fringilla lectus quis enim quam';
+export const SUBTITLE_1 =
+  'A sleek, minimalist space with seating for eight, built-in benches, and natural light—ideal for team sessions and workshops.';
+export const SUBTITLE_2 =
+  'A modern space with floor-to-ceiling windows, soft seating, and industrial details—perfect for inspiring team discussions.';
+
+export const DESCRIPTION_1 =
+  'Designed for both collaboration and productivity, this modern meeting space blends Scandinavian-inspired minimalism with warm, natural materials. The spacious wooden table comfortably seats eight, making it ideal for team discussions, presentations, or creative workshops.';
+
+export const DESCRIPTION_2 =
+  'The large wooden table, surrounded by plush pink chairs, offers a comfortable setup for team discussions, brainstorming sessions, or executive meetings. Exposed ductwork and pendant lighting add an urban edge, making this space both functional and visually striking. Ideal for those seeking a unique, energizing setting for creative work and strategic planning.';
 
 export const ADD_ONS_MOBILE: AddOnType[] = [
   {

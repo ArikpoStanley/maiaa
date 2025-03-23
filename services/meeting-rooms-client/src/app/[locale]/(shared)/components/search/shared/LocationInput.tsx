@@ -30,7 +30,7 @@ export const LocationInput = ({ cities = [], neighbourhoods = [], className }: I
 
   const highlightMatches = (text: string): ReactElement => {
     const matcher = searchLocationInput ? searchLocationInput : location ? location.city : '';
-    return matchHighlihter(matcher, text);
+    return matchHighlihter(matcher ?? '', text);
   };
 
   useEffect(() => {
@@ -75,7 +75,7 @@ export const LocationInput = ({ cities = [], neighbourhoods = [], className }: I
         {cities.map((city, index) => (
           <div key={city.city} className={`hover:bg-slate-100 ${activeIndex === index ? 'bg-slate-100' : ''}`}>
             <p className={resultsStyles} onClick={() => onChooseLocation({ city: city.city, country: city.country })}>
-              {highlightMatches(city.city)}
+              {highlightMatches(city.city || '')}
             </p>
           </div>
         ))}
@@ -122,7 +122,9 @@ export const LocationInput = ({ cities = [], neighbourhoods = [], className }: I
   };
 
   return (
-    <div className={`z-50 sticky rounded-xl bg-white text-left h-fit py-4 animate-fade-in overflow-hidden ${className}`}>
+    <div
+      className={`z-50 w-[318px] sticky rounded-xl bg-white text-left h-fit py-4 animate-fade-in overflow-hidden ${className}`}
+    >
       <p className={headlineStyles}>{t('common:search.cities')}</p>
       {cities.length ? renderCities() : renderNoCitiesResults()}
       <p className={headlineStyles}>{t('common:search.neighborhoods')}</p>

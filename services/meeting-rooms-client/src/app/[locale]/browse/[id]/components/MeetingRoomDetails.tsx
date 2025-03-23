@@ -3,16 +3,14 @@
 import { MeetingRoomDetailsMobile } from '@/app/[locale]/browse/[id]/components/MeetingRoomDetailsMobile';
 import { MeetingRoomDetailsDesktop } from '@/app/[locale]/browse/[id]/components/MeetingRoomDetailsDesktop';
 import { Drawer } from '@/app/[locale]/(shared)/components/Drawer';
+import { useIsMobile } from '@/app/[locale]/(shared)/hooks/useIsMobile';
 
 export const MeetingRoomDetails = () => {
+  const isMobile = useIsMobile();
+
   return (
     <>
-      <div className="desktop:hidden">
-        <MeetingRoomDetailsMobile />
-      </div>
-      <div className="hidden desktop:block">
-        <MeetingRoomDetailsDesktop />
-      </div>
+      {isMobile ? <MeetingRoomDetailsMobile /> : <MeetingRoomDetailsDesktop />}
       <Drawer />
     </>
   );

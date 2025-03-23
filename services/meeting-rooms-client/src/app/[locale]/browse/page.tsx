@@ -12,15 +12,13 @@ interface IProps {
 
 async function BrowsePage(props: IProps) {
   const searchParams = await props.searchParams;
-  console.log('searchParams', searchParams);
   const data = await searchMeetingRooms(searchParams);
 
   return (
     <>
-      <BrowsePageHeader />
+      <BrowsePageHeader numberOfResults={data.totalCount} />
       <div className={'max-w-screen-wide mx-auto px-5'}>
-        <BrowsePageSubHeader numberOfResults={data.totalCount} />
-        {data.meetingRooms.length > 1 ? <MeetingCardsList meetingRoomsSearchResult={data} /> : <NoResults />}
+        {data.meetingRooms.length > 0 ? <MeetingCardsList meetingRoomsSearchResult={data} /> : <NoResults />}
         <FiltersModal />
       </div>
     </>

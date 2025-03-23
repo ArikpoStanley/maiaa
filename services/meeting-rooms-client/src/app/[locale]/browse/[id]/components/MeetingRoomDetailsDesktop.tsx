@@ -5,13 +5,17 @@ import { VenueLengthEnum } from '@/app/[locale]/browse/enums/venue-length.enum';
 import { DescriptionWithHeadline } from './DescriptionWithHeadline';
 import {
   ADD_ONS_DESKTOP,
-  DESCRIPTIONS,
+  DESCRIPTION_1,
+  DESCRIPTION_2,
+  DETAILS_TITLE_1,
+  DETAILS_TITLE_2,
   EXPERIENCES,
   GALLERY_IMAGES,
   MOCK_FOOD_AND_BARS,
   MOCK_PLACES_OF_INTEREST,
   MOCK_TRANSPORTATION,
-  SUBTITLE,
+  SUBTITLE_1,
+  SUBTITLE_2,
   WEEKLY_SCHEDULE
 } from '@/app/[locale]/browse/[id]/components/mocks';
 import { DesktopSection } from '@/app/[locale]/browse/[id]/components/DesktopSection';
@@ -64,7 +68,7 @@ export const MeetingRoomDetailsDesktop = () => {
         },
         {
           threshold: 0,
-          rootMargin: '-100px 0px 0px 0px'
+          rootMargin: '-68px 0px 0px 0px'
         }
       );
 
@@ -196,7 +200,7 @@ export const MeetingRoomDetailsDesktop = () => {
         </div>
       </div>
 
-      <div className="pt-12 px-16 max-w-screen-wide mx-auto">
+      <div className="pt-12 px-5 max-w-screen-wide mx-auto">
         <div className="flex justify-between items-center">
           <div>
             <p className="text-strong text-display-sm">Nice meeting room in Vesterbro</p>
@@ -211,7 +215,7 @@ export const MeetingRoomDetailsDesktop = () => {
         </div>
       </div>
       <section id={MeetingRoomDetailsSectionEnum.Overview} ref={overviewSectionRef}>
-        <div className="mt-12 px-16 grid grid-cols-4 gap-6 max-w-screen-wide mx-auto text-strong">
+        <div className="mt-12 px-5 grid grid-cols-4 gap-6 max-w-screen-wide mx-auto text-strong">
           <div className="col-span-1">
             <div className="mb-6">
               <TextWithHeadline text="128 m²" headline={t('browse:details.size')} />
@@ -254,33 +258,23 @@ export const MeetingRoomDetailsDesktop = () => {
         <img className="w-full h-[685px] my-28" src="/images/mocks/details-page-img-1.png" alt="img1" />
       </section>
       <section id={MeetingRoomDetailsSectionEnum.Details} ref={detailsSectionRef}>
-        <div className="px-16 max-w-screen-wide mx-auto">
-          <div className="grid grid-cols-8 items-center mb-">
-            <div className="col-span-5 pt-12 pr-12">
-              <div className="w-[80%]">
-                <DescriptionWithHeadline
-                  headline={'Long description 1'}
-                  subtitle={SUBTITLE}
-                  descriptions={DESCRIPTIONS}
-                />
-              </div>
+        <div className="px-5 max-w-screen-wide mx-auto">
+          <div className="grid grid-cols-8 items-center">
+            <div className="col-span-5 pt-12 pr-12 h-full">
+              <DescriptionWithHeadline headline={DETAILS_TITLE_1} subtitle={SUBTITLE_1} description={DESCRIPTION_1} />
 
-              <img className="h-[833px] w-full" src="/images/mocks/details-page-img-2.png" alt="img2" />
+              <img className="h-[833px] mt-16 w-full" src="/images/mocks/details-page-img-2.png" alt="img2" />
             </div>
 
             <div className="h-full col-span-3 border-l border-nebula-100 pl-12">
               <img className="h-[600px] w-full mb-16" src="/images/mocks/details-page-img-3.png" alt="img3" />
-              <DescriptionWithHeadline
-                headline={'Long description 2'}
-                subtitle={SUBTITLE}
-                descriptions={DESCRIPTIONS}
-              />
+              <DescriptionWithHeadline headline={DETAILS_TITLE_2} subtitle={SUBTITLE_2} description={DESCRIPTION_2} />
             </div>
           </div>
         </div>
       </section>
       <section id={MeetingRoomDetailsSectionEnum.Amenities} ref={amenitiesSectionRef}>
-        <div className="px-16 max-w-screen-wide mx-auto mt-28">
+        <div className="px-5 max-w-screen-wide mx-auto mt-28">
           <DesktopSection
             title={t('browse:details.amenities')}
             content={
@@ -332,7 +326,7 @@ export const MeetingRoomDetailsDesktop = () => {
         <YourHost />
       </section>
       <section id={MeetingRoomDetailsSectionEnum.AddOns} ref={addOnsSectionRef}>
-        <div className="px-16 max-w-screen-wide mx-auto">
+        <div className="px-5 max-w-screen-wide mx-auto">
           <div className="my-28">
             <DesktopSection
               title={t('browse:details.experiences')}
@@ -342,7 +336,7 @@ export const MeetingRoomDetailsDesktop = () => {
           </div>
         </div>
 
-        <div className="px-16 max-w-screen-wide mx-auto">
+        <div className="px-5 max-w-screen-wide mx-auto">
           <DesktopSection
             title={t('browse:details.addOns')}
             subtitle={t('browse:details.addOnsDescription')}
@@ -355,7 +349,7 @@ export const MeetingRoomDetailsDesktop = () => {
         </div>
       </section>
       <section id={MeetingRoomDetailsSectionEnum.LocationAndHours} ref={locationAndHoursSectionRef}>
-        <div className="px-16 max-w-screen-wide mx-auto">
+        <div className="px-5 max-w-screen-wide mx-auto">
           <p className="text-display-lg font-medium text-strong">{t('browse:details.location')}</p>
 
           <div className="grid grid-cols-3 gap-12 w-full my-8">
@@ -386,7 +380,7 @@ export const MeetingRoomDetailsDesktop = () => {
         </div>
       </section>
 
-      <div className="px-16 max-w-screen-wide mx-auto">
+      <div className="px-5 max-w-screen-wide mx-auto">
         <p className="text-display-lg font-medium mb-8 text-strong">{t('browse:details.cancellationPolicy')}</p>
 
         <div className="w-[50%]">

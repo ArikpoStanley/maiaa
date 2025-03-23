@@ -42,7 +42,7 @@ export const MeetingRoomCardCarousel = ({ meetingRoomId, images }: IProps) => {
           onClick={() => sliderRef.current?.slickPrev()}
           fill="default"
           icon={<ChevronLeftIcon />}
-          className={`transition-all border-none duration-300 ease-out focus-visible:outline hover:bg-gray-200 ${
+          className={`transition-all border-none duration-300 ease-out focus-visible:outline focus-visible:outline-2 hover:bg-gray-200 ${
             isHovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-[-20px]'
           }`}
         />
@@ -51,7 +51,7 @@ export const MeetingRoomCardCarousel = ({ meetingRoomId, images }: IProps) => {
           onClick={() => sliderRef.current?.slickNext()}
           fill="default"
           icon={<ChevronRightIcon />}
-          className={`transition-all border-none duration-300 ease-out focus-visible:outline  hover:bg-gray-200 ${
+          className={`transition-all border-none duration-300 ease-out focus-visible:outline focus-visible:outline-2 hover:bg-gray-200 ${
             isHovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-[20px]'
           }`}
         />

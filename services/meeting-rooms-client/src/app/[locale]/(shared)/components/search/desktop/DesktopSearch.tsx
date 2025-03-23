@@ -54,7 +54,7 @@ export const DesktopSearch = () => {
     router.push(`browse/?${query}`);
   };
 
-  const noLocation = !location?.city.length && !searchLocationInput.length;
+  const noLocation = !location?.city?.length && !searchLocationInput.length;
   const noWhen = !date;
   const noHowMany = !numberOfGuests;
 
