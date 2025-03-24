@@ -11,14 +11,12 @@ export const DesktopWhere = () => {
 
   const isBrowsePage = usePathname().includes('browse');
 
-  const top = isBrowsePage ? '47px' : '52px';
-
   return (
     <div className="relative w-full">
       <SearchInputWithDebounce />
 
       {activeColumn === SearchColumnsEnum.Where && (searchLocationInput.length > 0 || location) && (
-        <div className={`absolute left-[-24px]`} style={{ top: top }}>
+        <div className={`absolute left-[-24px] top-[52px]`}>
           <LocationInput
             cities={availableCities}
             neighbourhoods={availableNeighborhoods}

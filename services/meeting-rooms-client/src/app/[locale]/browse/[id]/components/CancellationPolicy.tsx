@@ -4,9 +4,10 @@ import { useTranslation } from 'react-i18next';
 
 interface IProps {
   cancellationPolicy: CancellationPoliciesEnum;
+  className?: string;
 }
 
-export const CancellationPolicy = ({ cancellationPolicy }: IProps) => {
+export const CancellationPolicy = ({ cancellationPolicy, className }: IProps) => {
   const { t } = useTranslation();
 
   const policy = CANCELLATION_POLICIES_MODAL_DESCRIPTIONS.find(policy => policy.name === cancellationPolicy);
@@ -22,7 +23,7 @@ export const CancellationPolicy = ({ cancellationPolicy }: IProps) => {
       {policy.descriptions.map((description, index) => (
         <p
           key={index}
-          className={`text-body-md desktop:text-body-sm text-default ${index !== policy.descriptions.length - 1 ? 'mb-6' : ''}`}
+          className={`text-body-md desktop:text-body-sm text-default ${index !== policy.descriptions.length - 1 ? 'mb-6' : ''} ${className}`}
         >
           {t(description)}
         </p>

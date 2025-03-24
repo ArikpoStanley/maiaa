@@ -30,7 +30,7 @@ export const DesktopHowMany = () => {
       />
 
       {activeColumn === SearchColumnsEnum.HowMany   && (
-        <div className={`absolute ${isBrowsePage ? 'top-[52px]' : 'top-[62px]'} left-[-40px]`}>
+        <div className={`absolute ${isBrowsePage ? 'top-[57px]' : 'top-[62px]'} left-[-40px]`}>
           <GuestsInput />
         </div>
       )}

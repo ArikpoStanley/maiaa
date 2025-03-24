@@ -36,7 +36,6 @@ import { Gallery } from './Gallery';
 
 export const MeetingRoomDetailsMobile = () => {
   const { t } = useTranslation();
-  const [isMainImageHovered, setIsMainImageHovered] = useState<boolean>(false);
   const [isGalleryOpen, setIsGalleryOpen] = useState<boolean>(false);
 
   return (
@@ -44,30 +43,22 @@ export const MeetingRoomDetailsMobile = () => {
       <div className="sticky top-0 z-50">
         <HeaderDark />
       </div>
-      <div
-        className="relative"
-        onMouseEnter={() => setIsMainImageHovered(true)}
-        onMouseLeave={() => setIsMainImageHovered(false)}
-      >
+      <div className="relative">
         <Gallery isOpen={isGalleryOpen} close={() => setIsGalleryOpen(false)} images={GALLERY_IMAGES} />
         <img src="/images/background.webp" alt="map" className="w-full h-[268px]" />
         <IconButton
-          className={`absolute hover:!bg-nebula-950 bg-opacity-40 hover:!bg-opacity-60 active:bg-[rgba(46,46,61,0.6)] active:!bg-opacity-60 right-[159px] bottom-4 transition-all duration-300 ease-out backdrop-blur-[2.5px] ${
-            isMainImageHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
+          className="absolute right-[159px] bottom-4"
           icon={<HeartIcon />}
           fill="white"
           size="lg"
           onClick={() => {}}
-          buttonType="primary"
+          buttonType="stroke"
         />
         <Button
-          className={`absolute hover:!bg-nebula-950 hover:!bg-opacity-60 active:bg-[rgba(46,46,61,0.6)] active:!bg-opacity-60 right-5 bottom-4 transition-all duration-300 ease-out backdrop-blur-[2.5px] ${
-            isMainImageHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
+          className="absolute right-5 bottom-4"
           size="lg"
           onClick={() => setIsGalleryOpen(true)}
-          buttonType="tertiary"
+          buttonType="stroke"
           label={t('browse:details.viewImages')}
         />
       </div>

@@ -43,7 +43,6 @@ export const MeetingRoomDetailsDesktop = () => {
   const { t } = useTranslation();
   const { setIsBookingModalOpen } = useContext(BookingContext);
   const [isGalleryOpen, setIsGalleryOpen] = useState<boolean>(false);
-  const [isMainImageHovered, setIsMainImageHovered] = useState<boolean>(false);
   const [isSendRequestButtonVisible, setIsSendRequestButtonVisible] = useState<boolean>(true);
 
   const [activeSection, setActiveSection] = useState<MeetingRoomDetailsSectionEnum>(
@@ -68,7 +67,7 @@ export const MeetingRoomDetailsDesktop = () => {
         },
         {
           threshold: 0,
-          rootMargin: '-68px 0px 0px 0px'
+          rootMargin: '-80px 0px 0px 0px'
         }
       );
 
@@ -146,7 +145,7 @@ export const MeetingRoomDetailsDesktop = () => {
 
   return (
     <div>
-      <div className="sticky top-0 z-50 h-16">
+      <div className="sticky top-0 z-50">
         <AnimatePresence mode="wait">
           {isSendRequestButtonVisible ? (
             <motion.div
@@ -176,46 +175,42 @@ export const MeetingRoomDetailsDesktop = () => {
         </AnimatePresence>
       </div>
 
-      <div
-        className="relative"
-        onMouseEnter={() => setIsMainImageHovered(true)}
-        onMouseLeave={() => setIsMainImageHovered(false)}
-      >
+      <div className="relative h-[calc(100vh-80px)] max-h-[1186px]">
         <Gallery isOpen={isGalleryOpen} close={() => setIsGalleryOpen(false)} images={GALLERY_IMAGES} />
-        <img src="/images/background.webp" alt="map" className="w-full h-[720px]" />
-        <div
-          className={`absolute bottom-12 right-16 transition-all duration-300 ease-out backdrop-blur-[2.5px] ${
-            isMainImageHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <img src="/images/background.webp" alt="map" className="w-full h-full object-cover" />
+        <div className="absolute bottom-12 left-16">
+          <div className="flex justify-between items-center">
+            <div>
+              <p className="text-white text-display-sm font-medium">Nice meeting room in Vesterbro</p>
+              <p className="text-body-md text-white mt-2">Vesterbro, Copenhagen</p>
+            </div>
+          </div>
+          <div className="mt-6">
+            <Button
+              label={t('browse:details.sendRequest')}
+              ref={sendRequestButton}
+              size="lg"
+              buttonType="opacity"
+              onClick={() => setIsBookingModalOpen(true)}
+            />
+          </div>
+        </div>
+
+        <div className="absolute bottom-12 right-16">
           <div className="flex gap-2">
-            <IconButton icon={<HeartIcon />} fill="white" size="lg" onClick={() => {}} buttonType="opacity" />
+            <IconButton icon={<HeartIcon />} fill="white" size="lg" onClick={() => {}} buttonType="stroke" />
             <Button
               size="lg"
               onClick={() => setIsGalleryOpen(true)}
-              buttonType="opacity"
+              buttonType="stroke"
               label={t('browse:details.viewImages')}
             />
           </div>
         </div>
       </div>
 
-      <div className="pt-12 px-5 max-w-screen-wide mx-auto">
-        <div className="flex justify-between items-center">
-          <div>
-            <p className="text-strong text-display-sm">Nice meeting room in Vesterbro</p>
-            <p className="text-body-md text-default mt-1">Vesterbro, Copenhagen</p>
-          </div>
-          <Button
-            label={t('browse:details.sendRequest')}
-            ref={sendRequestButton}
-            size="lg"
-            onClick={() => setIsBookingModalOpen(true)}
-          />
-        </div>
-      </div>
       <section id={MeetingRoomDetailsSectionEnum.Overview} ref={overviewSectionRef}>
-        <div className="mt-12 px-5 grid grid-cols-4 gap-6 max-w-screen-wide mx-auto text-strong">
+        <div className="mt-16 px-5 grid grid-cols-4 gap-6 max-w-screen-wide mx-auto text-strong">
           <div className="col-span-1">
             <div className="mb-6">
               <TextWithHeadline text="128 m²" headline={t('browse:details.size')} />
@@ -384,7 +379,7 @@ export const MeetingRoomDetailsDesktop = () => {
         <p className="text-display-lg font-medium mb-8 text-strong">{t('browse:details.cancellationPolicy')}</p>
 
         <div className="w-[50%]">
-          <CancellationPolicy cancellationPolicy={CancellationPoliciesEnum.Strict} />
+          <CancellationPolicy cancellationPolicy={CancellationPoliciesEnum.Strict} className="desktop:text-body-md" />
         </div>
 
         <p className="text-display-lg font-medium mb-8 mt-28 text-strong">

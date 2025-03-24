@@ -6,7 +6,7 @@ import { getIconFill } from '@/app/[locale]/(shared)/utils/get-icon-fill';
 
 interface IIconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   size?: 'xxs' | 'xs' | 'tiny' | 'sm' | 'regular' | 'lg';
-  buttonType?: 'primary' | 'secondary' | 'tertiary' | 'link' | 'homepage' | 'opacity';
+  buttonType?: 'primary' | 'secondary' | 'tertiary' | 'link' | 'homepage' | 'opacity' | 'stroke';
   icon?: ReactElement;
   fill?: 'strong' | 'default' | 'red' | 'green' | 'white';
 }
@@ -37,7 +37,10 @@ export const IconButton = ({
           'bg-slate-100 border-none text-default hover:bg-slate-200 active:bg-zinc-100 disabled:bg-white disabled:text-nebula-200',
         link: 'bg-transparent text-default hover:bg-zinc-50 active:bg-zinc-100 disabled:bg-white disabled:text-nebula-200',
         homepage: 'bg-transparent hover:bg-white hover:bg-opacity-10 active:bg-white active:bg-opacity-20',
-        opacity: 'bg-nebula-950 bg-opacity-40 text-white hover:bg-nebula-950 hover:bg-opacity-10 active:bg-nebula-950 active:bg-opacity-20 disabled:bg-nebula-950'
+        opacity:
+          'bg-nebula-950 bg-opacity-40 text-white hover:bg-nebula-950 hover:bg-opacity-10 active:bg-nebula-950 active:bg-opacity-20 disabled:bg-nebula-950',
+        stroke:
+          'border border-white text-white bg-transparent hover:text-nebula-100 hover:border-nebula-100 active:text-nebula-100 active:border-nebula-100 active:box-shadow-button'
       }
     }
   });

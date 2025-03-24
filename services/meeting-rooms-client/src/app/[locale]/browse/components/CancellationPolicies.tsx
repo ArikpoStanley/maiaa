@@ -9,21 +9,24 @@ export const CancellationPolicies = () => {
 
   return (
     <div className="p-6 tablet:p-8">
-      {CANCELLATION_POLICIES_MODAL_DESCRIPTIONS.map((policy, policyIndex) => (
-        <div key={policy.title}>
-          <p className="text-label-md font-medium mb-2 text-strong">{t(policy.title)}</p>
-          {policy.descriptions.map((description, descriptionIndex) => {
-            const isLastDescription =
-              policyIndex === CANCELLATION_POLICIES.length - 1 && descriptionIndex === policy.descriptions.length - 1;
+      {CANCELLATION_POLICIES_MODAL_DESCRIPTIONS.map((policy, policyIndex) => {
+        const isLastPolicy = policyIndex === CANCELLATION_POLICIES_MODAL_DESCRIPTIONS.length - 1;
 
-            return (
-              <p key={descriptionIndex} className={`text-body-sm text-strong ${!isLastDescription ? 'mb-6' : ''}`}>
-                {t(description)}
-              </p>
-            );
-          })}
-        </div>
-      ))}
+        return (
+          <div key={policy.title} className={`${!isLastPolicy ? 'mb-6 tablet:mb-8' : ''}`}>
+            <p className="text-label-md font-medium mb-2 text-strong">{t(policy.title)}</p>
+            {policy.descriptions.map((description, descriptionIndex) => {
+              const isLastDescription = descriptionIndex === policy.descriptions.length - 1;
+
+              return (
+                <p key={descriptionIndex} className={`text-body-sm text-strong ${!isLastDescription ? 'mb-5' : ''}`}>
+                  {t(description)}
+                </p>
+              );
+            })}
+          </div>
+        );
+      })}
     </div>
   );
 };

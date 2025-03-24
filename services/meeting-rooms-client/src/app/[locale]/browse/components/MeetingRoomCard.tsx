@@ -25,7 +25,7 @@ export const MeetingRoomCard = ({ meetingRoom }: Props) => {
         images={meetingRoom.gallery.images.map(image => image.image)}
       />
 
-      <div className="mt-4 flex justify-between items-center">
+      <div className="mt-[18px] flex justify-between items-center">
         <p
           onClick={() => router.push('/browse/' + meetingRoom.id)}
           className="text-strong hover:cursor-pointer text-display-xs font-medium"
@@ -34,10 +34,10 @@ export const MeetingRoomCard = ({ meetingRoom }: Props) => {
         </p>
         <IconButton icon={<HeartIcon />} onClick={() => {}} buttonType="secondary" />
       </div>
-      <p className="text-strong text-label-xs font-medium mt-1">
+      <p className="text-strong text-label-xs font-medium leading-[14px]">
         {meetingRoom.primaryLocation.neighborhood}, {meetingRoom.primaryLocation.city}
       </p>
-      <p className="my-3 text-body-sm text-default font-light">{meetingRoom.description}</p>
+      <p className="mt-[14px] mb-4 text-body-sm text-default font-light">{meetingRoom.description}</p>
       <div className="flex justify-between text-label-xs text-default">
         <p>
           {1} - {meetingRoom.numberOfGuests} {t('browse:meetingRoomCard.guests')}
@@ -55,3 +55,4 @@ export const MeetingRoomCard = ({ meetingRoom }: Props) => {
     </div>
   );
 };
+
