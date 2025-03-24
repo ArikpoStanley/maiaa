@@ -37,9 +37,11 @@ const MeetingRoomDetailsCardDesktop = ({
   return (
     <div className="flex">
       <img className="w-[116px] h-[116px] object-cover" src={image} alt="add-on" />
-      <div className="pl-6">
-        <p className="text-display-xs font-medium text-strong">{name}</p>
-        <p className="text-default text-body-sm my-2">{description}</p>
+      <div className="pl-6 w-full flex flex-col justify-between">
+        <div>
+          <p className="text-display-xs font-medium text-strong">{name}</p>
+          <p className="text-default text-body-sm mt-2">{description}</p>
+        </div>
         <div className="flex items-center justify-between">
           <p className="text-default text-label-xs">
             <span className="text-strong text-label-sm font-medium mr-1">

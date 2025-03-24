@@ -1,8 +1,9 @@
 import { cva } from 'class-variance-authority';
-import { ButtonHTMLAttributes, cloneElement, ReactElement } from 'react';
+import { ButtonHTMLAttributes, cloneElement, ReactElement, useState } from 'react';
 import classNames from 'classnames';
 import { IconProps } from '@/app/[locale]/(shared)/interfaces/IconProps';
 import { getIconFill } from '@/app/[locale]/(shared)/utils/get-icon-fill';
+import { NEBULA_COLORS } from '../design-system/_colors';
 
 interface IIconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   size?: 'xxs' | 'xs' | 'tiny' | 'sm' | 'regular' | 'lg';
@@ -19,6 +20,9 @@ export const IconButton = ({
   fill = 'strong',
   ...rest
 }: IIconButtonProps) => {
+  const [isButtonHovered, setIsButtonHovered] = useState(false);
+  const [isButtonPressed, setIsButtonPressed] = useState(false);
+
   const buttonStyles = cva([`rounded-full flex items-center justify-center focus-visible:outline-nebula-400 `], {
     variants: {
       size: {
@@ -40,16 +44,28 @@ export const IconButton = ({
         opacity:
           'bg-nebula-950 bg-opacity-40 text-white hover:bg-nebula-950 hover:bg-opacity-10 active:bg-nebula-950 active:bg-opacity-20 disabled:bg-nebula-950',
         stroke:
-          'border border-white text-white bg-transparent hover:text-nebula-100 hover:border-nebula-100 active:text-nebula-100 active:border-nebula-100 active:box-shadow-button'
+          'border border-white text-white bg-transparent hover:text-nebula-200 hover:border-nebula-200 active:text-nebula-300 active:border-nebula-300 active:box-shadow-button'
       }
     }
   });
 
   const style = classNames(buttonStyles({ size, buttonType }), className);
-  const strokeFill = getIconFill(fill);
+  let strokeFill = getIconFill(fill);
+
+  if (buttonType === 'stroke') {
+    strokeFill = { fill: isButtonPressed ? NEBULA_COLORS['300'] : isButtonHovered ? NEBULA_COLORS['200'] : 'white' };
+  }
 
   return (
-    <button {...rest} type="button" className={style}>
+    <button
+      onMouseEnter={() => setIsButtonHovered(true)}
+      onMouseLeave={() => setIsButtonHovered(false)}
+      onMouseDown={() => setIsButtonPressed(true)}
+      onMouseUp={() => setIsButtonPressed(false)}
+      {...rest}
+      type="button"
+      className={style}
+    >
       {icon && cloneElement(icon as ReactElement<IconProps>, { fill: strokeFill.fill })}
     </button>
   );

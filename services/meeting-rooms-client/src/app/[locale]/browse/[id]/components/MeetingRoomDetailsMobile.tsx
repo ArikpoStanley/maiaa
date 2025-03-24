@@ -130,6 +130,12 @@ export const MeetingRoomDetailsMobile = () => {
         />
         <div className="my-8">
           <TextWithHeadline
+            text={'Breakout space, Coffee and tea, Note-taking material'}
+            headline={t('browse:details.comfortAndEssentials')}
+          />
+        </div>
+        <div className="mb-8">
+          <TextWithHeadline
             text={'Easy to park, Free parking, Close to public transportation'}
             headline={t('browse:details.accessibilityAndConvenience')}
           />
@@ -158,13 +164,11 @@ export const MeetingRoomDetailsMobile = () => {
         <YourHost />
       </div>
       <div className="px-5 mt-12">
-        <p className="text-display-sm font-medium text-strong">{t('browse:details.experiences')}</p>
-        <p className="text-body-md mt-2 text-default mb-6">{t('browse:details.experiencesDescription')}</p>
+        <p className="text-display-sm font-medium text-strong mb-6">{t('browse:details.experiences')}</p>
         <Experiences experiences={EXPERIENCES} />
 
         <div className="mt-12">
-          <p className="text-display-sm font-medium text-strong">{t('browse:details.addOns')}</p>
-          <p className="text-body-md mt-2 text-default mb-6">{t('browse:details.addOnsDescription')}</p>
+          <p className="text-display-sm font-medium text-strong mb-6">{t('browse:details.addOns')}</p>
           <AddOns addOns={ADD_ONS_MOBILE} />
         </div>
 

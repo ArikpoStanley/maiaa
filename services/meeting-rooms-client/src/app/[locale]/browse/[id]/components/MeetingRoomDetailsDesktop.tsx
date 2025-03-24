@@ -181,8 +181,8 @@ export const MeetingRoomDetailsDesktop = () => {
         <div className="absolute bottom-12 left-16">
           <div className="flex justify-between items-center">
             <div>
-              <p className="text-white text-display-sm font-medium">Nice meeting room in Vesterbro</p>
-              <p className="text-body-md text-white mt-2">Vesterbro, Copenhagen</p>
+              <p className="text-white text-display-sm">Nice meeting room in Vesterbro</p>
+              <p className="text-body-md text-white">Vesterbro, Copenhagen</p>
             </div>
           </div>
           <div className="mt-6">
@@ -250,7 +250,11 @@ export const MeetingRoomDetailsDesktop = () => {
             </p>
           </div>
         </div>
-        <img className="w-full h-[685px] my-28" src="/images/mocks/details-page-img-1.png" alt="img1" />
+        <img
+          className="w-full h-[calc(100vh-80px)] max-h-[1186px] object-cover my-28"
+          src="/images/mocks/details-page-img-1.png"
+          alt="img1"
+        />
       </section>
       <section id={MeetingRoomDetailsSectionEnum.Details} ref={detailsSectionRef}>
         <div className="px-5 max-w-screen-wide mx-auto">
@@ -281,6 +285,12 @@ export const MeetingRoomDetailsDesktop = () => {
                   headline={t('browse:details.equipmentAndTechnology')}
                 />
                 <div className="my-8">
+                  <TextWithHeadline
+                    text={'Breakout space, Coffee and tea, Note-taking material'}
+                    headline={t('browse:details.comfortAndEssentials')}
+                  />
+                </div>
+                <div className="mb-8">
                   <TextWithHeadline
                     text={'Easy to park, Free parking, Close to public transportation'}
                     headline={t('browse:details.accessibilityAndConvenience')}
@@ -325,18 +335,13 @@ export const MeetingRoomDetailsDesktop = () => {
           <div className="my-28">
             <DesktopSection
               title={t('browse:details.experiences')}
-              subtitle={t('browse:details.experiencesDescription')}
               content={<Experiences experiences={EXPERIENCES} />}
             />
           </div>
         </div>
 
         <div className="px-5 max-w-screen-wide mx-auto">
-          <DesktopSection
-            title={t('browse:details.addOns')}
-            subtitle={t('browse:details.addOnsDescription')}
-            content={<AddOns addOns={ADD_ONS_DESKTOP} />}
-          />
+          <DesktopSection title={t('browse:details.addOns')} content={<AddOns addOns={ADD_ONS_DESKTOP} />} />
 
           <div className="my-28">
             <Separator type={'horizontal'} />

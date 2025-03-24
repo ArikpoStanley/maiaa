@@ -23,7 +23,7 @@ const YourHostDesktop = () => {
           <img className="w-[570px] h-[800px]" src="/images/mocks/details-page-img-host.png" alt="host_img" />
         </div>
 
-        <div className="col-span-1">
+        <div className="col-span-1 flex flex-col justify-center">
           <p className="text-display-lg font-medium mb-2 text-strong">{t('browse:details.yourHost')}</p>
           <div className="bg-slate-50 w-[570px]">
             <p className="text-body-xl text-default">

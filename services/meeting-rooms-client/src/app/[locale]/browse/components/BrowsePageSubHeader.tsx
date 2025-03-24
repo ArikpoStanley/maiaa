@@ -23,7 +23,7 @@ export const BrowsePageSubHeader = ({ numberOfResults }: IProps) => {
 
   return (
     <div className={`px-5 max-w-screen-wide mx-auto w-full bg-white ${isModalOpen ? 'z-10' : 'z-30'}`}>
-      <div className="flex py-4 tablet:pt-10 tablet:pb-8 items-center tablet:items-end justify-between">
+      <div className="flex py-4 tablet:py-8 items-center tablet:items-end justify-between">
         <p className="text-default text-label-lg">
           {t('browse:weFound')} {numberOfResults} {t('browse:locations')}
         </p>
