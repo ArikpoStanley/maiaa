@@ -53,6 +53,7 @@ export const Gallery = ({ isOpen, close, images }: IProps) => {
             size="lg"
             key={`gallery-button-prev-${currentIndex}`}
             className="absolute top-1/2 left-8"
+            buttonType="opacity"
             icon={<ChevronLeftIcon />}
             fill="white"
           />
@@ -63,6 +64,7 @@ export const Gallery = ({ isOpen, close, images }: IProps) => {
             size="lg"
             key={`gallery-button-next-${currentIndex}`}
             className="absolute top-1/2 right-8"
+            buttonType="opacity"
             icon={<ChevronRightIcon />}
             fill="white"
           />

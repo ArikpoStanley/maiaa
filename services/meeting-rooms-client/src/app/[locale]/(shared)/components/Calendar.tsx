@@ -4,6 +4,7 @@ import '@/app/[locale]/(shared)/styles/calendar.css';
 import { useIsMobile } from '@/app/[locale]/(shared)/hooks/useIsMobile';
 import { ChevronLeftIcon } from '@/app/[locale]/(shared)/icons/ChevronLeftIcon';
 import { ChevronRightIcon } from '@/app/[locale]/(shared)/icons/ChevronRightIcon';
+import { getIconFill } from '../utils/get-icon-fill';
 
 interface ICalendarProps {
   selectedDate: Date | undefined;
@@ -49,5 +50,9 @@ export const Calendar = ({ selectedDate, setDate }: ICalendarProps) => {
 };
 
 const Chevron = ({ orientation }: { orientation?: string }) => {
-  return orientation === 'left' ? <ChevronLeftIcon /> : <ChevronRightIcon />;
+  return orientation === 'left' ? (
+    <ChevronLeftIcon fill={getIconFill('strong').fill} />
+  ) : (
+    <ChevronRightIcon fill={getIconFill('strong').fill} />
+  );
 };

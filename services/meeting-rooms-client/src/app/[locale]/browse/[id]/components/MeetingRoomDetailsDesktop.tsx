@@ -182,7 +182,7 @@ export const MeetingRoomDetailsDesktop = () => {
           <div className="flex justify-between items-center">
             <div>
               <p className="text-white text-display-sm">Nice meeting room in Vesterbro</p>
-              <p className="text-body-md text-white">Vesterbro, Copenhagen</p>
+              <p className="text-body-md text-white mt-[2px]">Vesterbro, Copenhagen</p>
             </div>
           </div>
           <div className="mt-6">

@@ -18,6 +18,10 @@ export const MeetingRoomCard = ({ meetingRoom }: Props) => {
   const { t } = useTranslation();
   const router = useRouter();
 
+  const isAvailableForHalfDay = meetingRoom.pricingPlans.some(plan => plan.reservationType === 'half-day');
+  const isAvailableForFullDay = meetingRoom.pricingPlans.some(plan => plan.reservationType === 'full-day');
+  const isAvailableForHalfAndFullDay = isAvailableForHalfDay && isAvailableForFullDay;
+
   return (
     <div key={meetingRoom.id}>
       <MeetingRoomCardCarousel
@@ -52,7 +56,13 @@ export const MeetingRoomCard = ({ meetingRoom }: Props) => {
             : t('browse:meetingRoomCard.perVenue')}
         </p>
       </div>
+      <p className="flex justify-end mt-1 text-default text-label-xs">
+        {isAvailableForHalfAndFullDay
+          ? t('browse:details.halfAndFullDayAvailability')
+          : isAvailableForHalfDay
+            ? t('browse:details.halfDayAvailability')
+            : t('browse:details.fullDayAvailability')}
+      </p>
     </div>
   );
 };
-

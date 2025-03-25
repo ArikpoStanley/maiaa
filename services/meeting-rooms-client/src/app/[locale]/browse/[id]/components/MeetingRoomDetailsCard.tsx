@@ -36,7 +36,7 @@ const MeetingRoomDetailsCardDesktop = ({
 
   return (
     <div className="flex">
-      <img className="w-[116px] h-[116px] object-cover" src={image} alt="add-on" />
+      <img className="w-[116px] h-[116px] rounded-xs object-cover" src={image} alt="add-on" />
       <div className="pl-6 w-full flex flex-col justify-between">
         <div>
           <p className="text-display-xs font-medium text-strong">{name}</p>
