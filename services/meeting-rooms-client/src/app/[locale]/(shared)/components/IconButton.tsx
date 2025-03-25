@@ -44,7 +44,7 @@ export const IconButton = ({
         opacity:
           'bg-nebula-950 bg-opacity-40 text-white hover:bg-nebula-950 hover:bg-opacity-10 active:bg-nebula-950 active:bg-opacity-20 disabled:bg-nebula-950',
         stroke:
-          'border border-white text-white bg-transparent hover:text-nebula-200 hover:border-nebula-200 active:text-nebula-300 active:border-nebula-300 active:box-shadow-button'
+          'border border-white text-white bg-transparent hover:text-neutral-300 hover:border-neutral-300 active:text-neutral-200 active:border-neutral-200 active:box-shadow-button'
       }
     }
   });
@@ -53,7 +53,7 @@ export const IconButton = ({
   let strokeFill = getIconFill(fill);
 
   if (buttonType === 'stroke') {
-    strokeFill = { fill: isButtonPressed ? NEBULA_COLORS['300'] : isButtonHovered ? NEBULA_COLORS['200'] : 'white' };
+    strokeFill = { fill: isButtonPressed ? '#e5e5e5' : isButtonHovered ? '#d4d4d4' : 'white' };
   }
 
   return (

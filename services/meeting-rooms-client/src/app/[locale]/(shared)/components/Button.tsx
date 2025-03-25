@@ -45,7 +45,7 @@ export const Button = forwardRef<HTMLButtonElement, IButtonProps>(
           opacity:
             'bg-nebula-950 bg-opacity-40 text-white hover:bg-nebula-950 hover:bg-opacity-60 active:bg-nebula-950 active:bg-opacity-80 disabled:bg-nebula-950',
           stroke:
-            'border border-white text-white bg-transparent hover:text-nebula-200 hover:border-nebula-200 active:text-nebula-300 active:border-nebula-300 active:box-shadow-button'
+            'border border-white text-white bg-transparent hover:text-neutral-300 hover:border-neutral-300 active:text-neutral-200 active:border-neutral-200 active:box-shadow-button'
         },
         fluid: {
           true: 'w-full'
