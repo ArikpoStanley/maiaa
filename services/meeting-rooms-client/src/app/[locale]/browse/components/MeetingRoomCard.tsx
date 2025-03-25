@@ -12,9 +12,10 @@ import { useRouter } from 'next/navigation';
 
 interface Props {
   meetingRoom: MeetingRoomType;
+  disableArrows?: boolean;
 }
 
-export const MeetingRoomCard = ({ meetingRoom }: Props) => {
+export const MeetingRoomCard = ({ meetingRoom, disableArrows = false }: Props) => {
   const { t } = useTranslation();
   const router = useRouter();
 
@@ -27,6 +28,7 @@ export const MeetingRoomCard = ({ meetingRoom }: Props) => {
       <MeetingRoomCardCarousel
         meetingRoomId={meetingRoom.id}
         images={meetingRoom.gallery.images.map(image => image.image)}
+        disableArrows={disableArrows}
       />
 
       <div className="mt-[18px] flex justify-between items-center">

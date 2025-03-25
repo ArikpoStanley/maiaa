@@ -10,9 +10,10 @@ import { useRouter } from 'next/navigation';
 interface IProps {
   images: string[];
   meetingRoomId: string;
+  disableArrows?: boolean;
 }
 
-export const MeetingRoomCardCarousel = ({ meetingRoomId, images }: IProps) => {
+export const MeetingRoomCardCarousel = ({ meetingRoomId, images, disableArrows = false }: IProps) => {
   const [isHovered, setIsHovered] = useState(false);
   const { t } = useTranslation();
   const sliderRef = useRef<Slider>(null);
@@ -43,7 +44,7 @@ export const MeetingRoomCardCarousel = ({ meetingRoomId, images }: IProps) => {
           fill="default"
           icon={<ChevronLeftIcon />}
           className={`transition-all border-none duration-300 ease-out focus-visible:outline focus-visible:outline-2 hover:bg-gray-200 ${
-            isHovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-[-20px]'
+            isHovered && !disableArrows ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-[-20px]'
           }`}
         />
         <IconButton
@@ -52,7 +53,7 @@ export const MeetingRoomCardCarousel = ({ meetingRoomId, images }: IProps) => {
           fill="default"
           icon={<ChevronRightIcon />}
           className={`transition-all border-none duration-300 ease-out focus-visible:outline focus-visible:outline-2 hover:bg-gray-200 ${
-            isHovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-[20px]'
+            isHovered && !disableArrows ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-[20px]'
           }`}
         />
       </div>

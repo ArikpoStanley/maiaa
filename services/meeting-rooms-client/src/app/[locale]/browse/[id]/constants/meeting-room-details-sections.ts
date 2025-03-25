@@ -27,3 +27,7 @@ export const MEETING_ROOM_DETAILS_SECTIONS: MeetingRoomDetailsSectionType[] = [
     label: 'browse:details.locationAndHours'
   }
 ];
+
+export const OTHER_SPACES_CARD_WIDTH = 400;
+export const OTHER_SPACES_GAP = 48;
+export const OTHER_SPACES_VISIBLE_CARDS = 3;

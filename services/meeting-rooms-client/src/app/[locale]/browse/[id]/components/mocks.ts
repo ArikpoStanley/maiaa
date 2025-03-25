@@ -196,6 +196,47 @@ export const OTHER_SPACES_BY_THIS_HOST: MeetingRoomType[] = [
         estimatedAmount: 6000
       }
     ]
+  },
+  {
+    id: '5',
+    title: 'Nice meeting room in Vesterbro',
+    description:
+      'This modern but classic space is one of the rare jewels in Vesterbro with stylish furniture and good ambient sound.',
+    primaryLocation: {
+      city: 'Copenhagen',
+      neighborhood: 'Vesterbro'
+    },
+    secondaryLocation: {
+      city: 'Copenhagen',
+      neighborhood: 'Vesterbro'
+    },
+    isFavouirte: false,
+    numberOfGuests: 28,
+    gallery: {
+      images: [
+        {
+          image: 'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-1.webp',
+          category: 'primary'
+        },
+        {
+          image: 'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-2.webp',
+          category: 'secondary'
+        },
+        {
+          image: 'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-3.webp',
+          category: 'tertiary'
+        }
+      ]
+    },
+    pricingPlans: [
+      {
+        reservationType: 'half-day',
+        type: 'per-person',
+        currency: 'DKK',
+        amount: 2000,
+        estimatedAmount: 6000
+      }
+    ]
   }
 ];
 
