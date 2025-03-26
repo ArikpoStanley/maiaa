@@ -40,6 +40,12 @@ const YourHostDesktop = () => {
               goal is to provide an environment where ideas can flow freely and everyone can contribute effectively. If
               there’s anything you need to enhance your experience in this space, just let me know.
             </p>
+            <div className="mt-6 flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-emerald-600"></div>
+              <p className="text-strong text-label-sm font-medium">
+                {t('browse:details.averageResponseTime', { hours: 6 })}
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -69,6 +75,12 @@ const YourHostMobile = () => {
           is to provide an environment where ideas can flow freely and everyone can contribute effectively. If there’s
           anything you need to enhance your experience in this space, just let me know.
         </p>
+        <div className="mt-6 flex items-center gap-2">
+          <div className="w-2 h-2 rounded-full bg-emerald-600"></div>
+          <p className="text-strong text-label-sm font-medium">
+            {t('browse:details.averageResponseTime', { hours: 6 })}
+          </p>
+        </div>
       </div>
     </>
   );

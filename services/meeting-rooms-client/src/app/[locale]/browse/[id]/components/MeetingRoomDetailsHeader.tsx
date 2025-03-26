@@ -18,7 +18,7 @@ export const MeetingRoomDetailsHeader = ({ title, activeSection, onChangeSection
 
   return (
     <header className="px-10 py-5 flex justify-between text-strong bg-white items-center">
-      <p className="text-display-sm mr-5">{title}</p>
+      <p className="text-display-xs mr-5">{title}</p>
 
       <div className="flex gap-2">
         {MEETING_ROOM_DETAILS_SECTIONS.map(section => (

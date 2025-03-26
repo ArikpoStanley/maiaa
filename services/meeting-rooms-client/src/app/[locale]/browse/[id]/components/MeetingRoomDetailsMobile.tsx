@@ -52,13 +52,13 @@ export const MeetingRoomDetailsMobile = () => {
           fill="white"
           size="lg"
           onClick={() => {}}
-          buttonType="stroke"
+          buttonType="opacity"
         />
         <Button
           className="absolute right-5 bottom-4"
           size="lg"
           onClick={() => setIsGalleryOpen(true)}
-          buttonType="stroke"
+          buttonType="opacity"
           label={t('browse:details.viewImages')}
         />
       </div>

@@ -49,21 +49,23 @@ export const MeetingRoomCard = ({ meetingRoom, disableArrows = false }: Props) =
           {1} - {meetingRoom.numberOfGuests} {t('browse:meetingRoomCard.guests')}
         </p>
         <p>
-          {t('browse:meetingRoomCard.from')}{' '}
-          <span className="font-semibold">
-            {Math.floor(meetingRoom.pricingPlans[0].amount)} {meetingRoom.pricingPlans[0].currency}{' '}
-          </span>
-          {meetingRoom.pricingPlans[0].type === VenuePricingEnum.PerPerson
-            ? t('browse:meetingRoomCard.perPerson')
-            : t('browse:meetingRoomCard.perVenue')}
+          {isAvailableForHalfAndFullDay
+            ? t('browse:details.halfAndFullDayAvailability')
+            : isAvailableForHalfDay
+              ? t('browse:details.halfDayAvailability')
+              : t('browse:details.fullDayAvailability')}
         </p>
       </div>
       <p className="flex justify-end mt-1 text-default text-label-xs">
-        {isAvailableForHalfAndFullDay
-          ? t('browse:details.halfAndFullDayAvailability')
-          : isAvailableForHalfDay
-            ? t('browse:details.halfDayAvailability')
-            : t('browse:details.fullDayAvailability')}
+        <span>{t('browse:meetingRoomCard.from')}</span>
+        <span className="font-semibold ml-1">
+          {Math.floor(meetingRoom.pricingPlans[0].amount)} {meetingRoom.pricingPlans[0].currency}
+        </span>
+        <span className="ml-1">
+          {meetingRoom.pricingPlans[0].type === VenuePricingEnum.PerPerson
+            ? t('browse:meetingRoomCard.perPerson')
+            : t('browse:meetingRoomCard.perVenue')}
+        </span>
       </p>
     </div>
   );

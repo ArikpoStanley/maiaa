@@ -156,6 +156,7 @@
     "locationAndHours": "Location & Hours",
     "availability": "Availability",
     "halfDayAvailability": "Available for half day",
+    "averageResponseTime": "Average response time is {{hours}} hours",
     "fullDayAvailability": "Available for full day",
     "halfAndFullDayAvailability": "Available for half & full day",
     "location": "Location",
