@@ -12,16 +12,17 @@ import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class PricingPlanService {
-
   private BASE_PLATFORM_CURRENCY: string;
 
   constructor(
     @Inject(PRICING_PLAN_REPOSITORY) private repository: PricingPlanRepository,
     @Inject(EXCHANGE_RATE_API)
     private exchangeRateApi: ExchangeRateApiInterface,
-    private configService: ConfigService
+    private configService: ConfigService,
   ) {
-    this.BASE_PLATFORM_CURRENCY = this.configService.getOrThrow("BASE_PLATFORM_CURRENCY")
+    this.BASE_PLATFORM_CURRENCY = this.configService.getOrThrow(
+      'BASE_PLATFORM_CURRENCY',
+    );
   }
 
   async createForMeetingRoom(
@@ -85,7 +86,7 @@ export class PricingPlanService {
   async updateEstimatedAmounts() {
     const pricingPlansToUpdate: PricingPlan[] = [];
     const allPricingPlans = await this.repository.findAll();
-    for (let pricingPlan of allPricingPlans) {
+    for (const pricingPlan of allPricingPlans) {
       const newEstimatedAmmount = await this.exchangeRateApi.convert(
         pricingPlan.currency,
         this.BASE_PLATFORM_CURRENCY,

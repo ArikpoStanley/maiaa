@@ -8,7 +8,7 @@ export interface MeetingRoomReservationConstraints {
 }
 
 export interface AddonPurchaseConstraints {
-  minimumSelectionAmount?: number
+  minimumSelectionAmount?: number;
 }
 
 @Entity()
@@ -38,5 +38,7 @@ export class PricingPlan {
   currency: string;
 
   @Column('json')
-  reservationConstraints: MeetingRoomReservationConstraints | AddonPurchaseConstraints;
+  reservationConstraints:
+    | MeetingRoomReservationConstraints
+    | AddonPurchaseConstraints;
 }

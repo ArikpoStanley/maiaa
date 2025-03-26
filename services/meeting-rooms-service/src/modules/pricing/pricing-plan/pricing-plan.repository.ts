@@ -42,7 +42,7 @@ export class TypeORMPricingPlanRepository implements PricingPlanRepository {
 
     try {
       await queryRunner.startTransaction();
-      for (let pricingPlan of pricingPlans) {
+      for (const pricingPlan of pricingPlans) {
         const oldPricingPlan = await queryRunner.manager.findOneBy(
           PricingPlan,
           { id: pricingPlan.id as string },

@@ -18,8 +18,8 @@ describe('MeetingRoomsSearchService', () => {
   };
 
   const mockConfigService = {
-    getOrThrow: jest.fn().mockReturnValue("DKK")
-  }
+    getOrThrow: jest.fn().mockReturnValue('DKK'),
+  };
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
@@ -34,7 +34,7 @@ describe('MeetingRoomsSearchService', () => {
         },
         {
           provide: ConfigService,
-          useValue: mockConfigService
+          useValue: mockConfigService,
         },
         MeetingRoomsSearchService,
       ],

@@ -13,7 +13,6 @@ import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class MeetingRoomsSearchService {
-
   private BASE_PLATFORM_CURRENCY: string;
 
   constructor(
@@ -21,9 +20,11 @@ export class MeetingRoomsSearchService {
     private meetingRoomsSearchRepository: MeetingRoomsSearchRepository,
     @Inject(EXCHANGE_RATE_API)
     private exchangeRateApi: ExchangeRateApiInterface,
-    private configService: ConfigService
+    private configService: ConfigService,
   ) {
-    this.BASE_PLATFORM_CURRENCY = this.configService.getOrThrow("BASE_PLATFORM_CURRENCY")
+    this.BASE_PLATFORM_CURRENCY = this.configService.getOrThrow(
+      'BASE_PLATFORM_CURRENCY',
+    );
   }
 
   private getPagination(paginationInput?: Pagination): Pagination {
@@ -46,8 +47,6 @@ export class MeetingRoomsSearchService {
   private async setPriceRangeInEUR(
     filter: MeetingRoomsSearchRequestDTO['filter'],
   ) {
-    
-
     const minPrice = filter?.pricing?.min as number;
     const maxPrice = filter?.pricing?.max as number;
     const searchCurrency = filter?.pricing?.currency as string; // if min and max are set then currency also must be set
@@ -75,14 +74,23 @@ export class MeetingRoomsSearchService {
   ) {
     const min = queryResultValues.min ?? filterValues?.min ?? 0;
     const max = queryResultValues.max ?? filterValues?.max ?? 0;
-    const searchCurrency = filterValues?.currency ?? this.BASE_PLATFORM_CURRENCY;
+    const searchCurrency =
+      filterValues?.currency ?? this.BASE_PLATFORM_CURRENCY;
 
     return {
       min: Math.round(
-        await this.exchangeRateApi.convert(this.BASE_PLATFORM_CURRENCY, searchCurrency, min),
+        await this.exchangeRateApi.convert(
+          this.BASE_PLATFORM_CURRENCY,
+          searchCurrency,
+          min,
+        ),
       ),
       max: Math.round(
-        await this.exchangeRateApi.convert(this.BASE_PLATFORM_CURRENCY, searchCurrency, max),
+        await this.exchangeRateApi.convert(
+          this.BASE_PLATFORM_CURRENCY,
+          searchCurrency,
+          max,
+        ),
       ),
     };
   }
@@ -94,7 +102,7 @@ export class MeetingRoomsSearchService {
 
     await this.setPriceRangeInEUR(searchInput.filter); // so we can search by estimatedAmount if min/max are specified
 
-    let { meetingRooms, priceRange, totalCount } =
+    const { meetingRooms, priceRange, totalCount } =
       await this.meetingRoomsSearchRepository.search({
         hostId: searchInput.hostId,
         location: searchInput.location,

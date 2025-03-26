@@ -1,0 +1,72 @@
+import {
+  Column,
+  Entity,
+  JoinColumn,
+  ManyToOne,
+  OneToMany,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
+import { MeetingRoom } from '../meeting-rooms/meeting-rooms.model';
+import { BookingRequestStatus } from './booking-request-status.enum';
+import { BookingRequestItem } from './booking-request-item.model';
+import { BookingRequestHistoryItem } from './history/booking-request-history.interface';
+
+@Entity()
+export class BookingRequest {
+  @PrimaryGeneratedColumn()
+  id: string;
+
+  @ManyToOne(() => MeetingRoom)
+  meetingRoom: MeetingRoom;
+
+  @OneToMany(() => BookingRequestItem, (item) => item.bookingRequest, {
+    cascade: true,
+    eager: true,
+  })
+  @JoinColumn()
+  items: BookingRequestItem[];
+
+  @Column()
+  clientId: string;
+
+  @Column({
+    type: 'enum',
+    enum: BookingRequestStatus,
+    default: BookingRequestStatus.WAITING_FOR_VENDOR_APPROVAL,
+  })
+  status: BookingRequestStatus;
+
+  @Column({ type: 'numeric', nullable: true }) //TODO: will be calculated when booking request is created
+  totalPrice: number;
+
+  @Column('jsonb')
+  history: BookingRequestHistoryItem[];
+
+  get startDate(): Date | null {
+    if (this.items.length) {
+      const sorted = this.items
+        .slice()
+        .sort(
+          (a, b) =>
+            new Date(a.startDateAndTime).getTime() -
+            new Date(b.startDateAndTime).getTime(),
+        );
+      return new Date(sorted[0].startDateAndTime);
+    }
+    return null;
+  }
+
+  get endDate(): Date | null {
+    if (this.items.length) {
+      const sorted = this.items
+        .slice()
+        .sort(
+          (a, b) =>
+            new Date(a.startDateAndTime).getTime() -
+            new Date(b.startDateAndTime).getTime(),
+        );
+      return new Date(sorted[sorted.length - 1].startDateAndTime);
+    }
+    return null;
+  }
+}

@@ -47,7 +47,7 @@ export class OpenExchangeRatesApi implements ExchangeRateApiInterface {
         this.baseCurrency = parsedData.base;
         this.currencyMap.set(`${parsedData.base}-${parsedData.base}`, 1);
 
-        for (let [currency, rate] of Object.entries(parsedData.rates)) {
+        for (const [currency, rate] of Object.entries(parsedData.rates)) {
           this.currencyMap.set(`${parsedData.base}-${currency}`, rate);
           this.currencyMap.set(
             `${currency}-${parsedData.base}`,
@@ -72,7 +72,7 @@ export class OpenExchangeRatesApi implements ExchangeRateApiInterface {
         this.baseCurrency = parsedData.base;
         this.currencyMap.set(`${parsedData.base}-${parsedData.base}`, 1);
 
-        for (let [currency, rate] of Object.entries(parsedData.rates)) {
+        for (const [currency, rate] of Object.entries(parsedData.rates)) {
           this.currencyMap.set(`${parsedData.base}-${currency}`, rate);
           this.currencyMap.set(
             `${currency}-${parsedData.base}`,
@@ -94,8 +94,10 @@ export class OpenExchangeRatesApi implements ExchangeRateApiInterface {
     if (from === target) {
       return amount;
     } else {
-      let fromToBaseRate = this.currencyMap.get(`${from}-${this.baseCurrency}`);
-      let fromBasetoTargetRate = this.currencyMap.get(
+      const fromToBaseRate = this.currencyMap.get(
+        `${from}-${this.baseCurrency}`,
+      );
+      const fromBasetoTargetRate = this.currencyMap.get(
         `${this.baseCurrency}-${target}`,
       );
 

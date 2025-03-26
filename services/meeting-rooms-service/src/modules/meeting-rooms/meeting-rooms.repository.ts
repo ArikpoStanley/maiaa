@@ -19,7 +19,7 @@ export class TypeORMMeetingRoomRepository implements MeetingRoomRepository {
         'amenities',
         'accessibiltyAndCertifications',
         'cancellationPolicy',
-        'addOns'
+        'addOns',
       ],
     });
   }
@@ -35,7 +35,7 @@ export class TypeORMMeetingRoomRepository implements MeetingRoomRepository {
         'amenities',
         'accessibiltyAndCertifications',
         'cancellationPolicy',
-        'addOns'
+        'addOns',
       ],
     });
   }

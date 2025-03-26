@@ -13,6 +13,8 @@ import { VenueOffer } from '../modules/venue-offer/venue-offer.model';
 import { AccessibiltyAndCertification } from '../modules/accessibilty-and-certification/accessibilty-and-certification.model';
 import { AddOn } from '../modules/add-on/add-on.model';
 import { HostStatistics } from '../modules/host-statistics/host-statistics.model';
+import { BookingRequest } from '../modules/meeting-room-booking/booking-request.model';
+import { BookingRequestItem } from '../modules/meeting-room-booking/booking-request-item.model';
 
 @Injectable()
 export class TypeOrmConfigService implements TypeOrmOptionsFactory {
@@ -42,6 +44,8 @@ export class TypeOrmConfigService implements TypeOrmOptionsFactory {
         AccessibiltyAndCertification,
         AddOn,
         HostStatistics,
+        BookingRequest,
+        BookingRequestItem,
       ],
       synchronize: environment !== Environment.prod,
 

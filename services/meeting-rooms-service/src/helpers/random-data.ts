@@ -62,7 +62,7 @@ export function getRandomAddons(addonRecords: AddOn[]): AddOn[] {
   );
   const uniqueIds = new Set(selectedAddonsIds);
 
-  for (let id of uniqueIds) {
+  for (const id of uniqueIds) {
     retVal.push(addonRecords[id]);
   }
 

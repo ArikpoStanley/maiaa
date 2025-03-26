@@ -7,7 +7,7 @@ import { AccountInfo } from './idms.response.types';
 @Injectable()
 export class IDMSService {
   idmsBaseURL: string | undefined;
-  
+
   constructor(
     private httpService: HttpService,
     private configService: ConfigService,
