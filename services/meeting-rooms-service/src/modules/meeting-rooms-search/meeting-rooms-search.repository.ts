@@ -4,6 +4,7 @@ import {
   MeetingRoomsSearchInput,
   MeetingRoomsSearchOutput,
   MeetingRoomsSearchRepository,
+  PriceDistributionItem,
 } from './meeting-rooms-search.repository.interface';
 import { Injectable } from '@nestjs/common';
 import { MeetingRoom } from '../meeting-rooms/meeting-rooms.model';
@@ -410,6 +411,7 @@ export class TypeORMMeetingRoomsSearchRepository
     totalCount: number;
     priceRange: { min: number; max: number };
     meetingRooms: MeetingRoomsSearchOutput[];
+    priceDistribution: PriceDistributionItem[];
   }> {
     const searchSubQueryBuilder = this.initSearchQueryBuilder(searchInput);
     const [searchSubQuery, searchParameters] =
@@ -430,7 +432,9 @@ export class TypeORMMeetingRoomsSearchRepository
         json_build_object(
           'min', MIN(min_pricing_plan_amount) OVER(),
           'max', MAX(max_pricing_plan_amount) OVER()
-        ) AS price_range
+        ) AS price_range,
+        min_pricing_plan_amount,
+        max_pricing_plan_amount
       FROM 
         (${searchSubQuery}) AS subquery
         LEFT JOIN LATERAL (
@@ -440,49 +444,162 @@ export class TypeORMMeetingRoomsSearchRepository
           FROM 
               json_array_elements(subquery."pricing_plans"::json) AS pricingPlan
         ) AS minPricingPlans ON true
-      LIMIT ${pageSize}
-      OFFSET ${offsetValue}
+    `;
+
+    const rootQueryCTEName = 'root_query';
+
+    // priceDistributionQuery depends on CTE created from rootQuery so it need to be after rootQueryCTE in finalQuery
+    const priceDistributionQuery = `
+      WITH PriceRange AS (
+        SELECT
+            (price_range->>'min')::numeric AS min_price,
+            (price_range->>'max')::numeric AS max_price,
+            ((price_range->>'max')::numeric - (price_range->>'min')::numeric) AS price_diff
+        FROM ${rootQueryCTEName}
+        LIMIT 1
+      ),
+      BucketCount AS (
+        SELECT
+          price_diff,
+          CASE
+            WHEN price_diff < 11 THEN 10
+            WHEN price_diff < 21 THEN 20
+            WHEN price_diff < 31 THEN 30
+            WHEN price_diff < 41 THEN 40
+            WHEN price_diff < 51 THEN 50
+            WHEN price_diff < 61 THEN 60
+            ELSE 70
+          END AS num_buckets
+        FROM PriceRange
+      ),
+      BucketParams AS (
+        SELECT
+          pr.min_price,
+          pr.max_price,
+          bc.num_buckets,
+          (pr.max_price - pr.min_price) / bc.num_buckets::FLOAT AS bucket_size
+        FROM
+          PriceRange pr, BucketCount bc
+      ),
+      Buckets AS (
+        SELECT
+          bp.min_price + bp.bucket_size * gs AS bucket_start,
+          CASE
+            WHEN gs = bp.num_buckets - 1
+              THEN bp.min_price + bp.bucket_size * (gs + 1) + 1  -- last bucket upper bound +1 so we can include list meeting room even when rounding
+            ELSE bp.min_price + bp.bucket_size * (gs + 1)
+          END AS bucket_end
+        FROM 
+          BucketParams bp,
+          generate_series(0, bp.num_buckets - 1) AS gs
+      )
+      SELECT
+        CONCAT(FLOOR(bucket_start), '-', FLOOR(bucket_end)) AS price_bucket,
+        COUNT(rq.max_pricing_plan_amount) AS meeting_room_count
+      FROM 
+        Buckets 
+        LEFT JOIN ${rootQueryCTEName} rq
+          ON rq.max_pricing_plan_amount >= Buckets.bucket_start 
+          AND rq.max_pricing_plan_amount < Buckets.bucket_end
+      GROUP BY
+        price_bucket,
+        bucket_start
+      ORDER BY
+        bucket_start
+    `;
+
+    const finalQuery = `
+      WITH ${rootQueryCTEName} AS (
+        ${rootQuery}  
+      ),
+      price_distribution AS (
+        ${priceDistributionQuery}
+      )
+      SELECT
+      (
+        SELECT 
+          json_agg(
+            to_jsonb(sub) 
+              - 'price_range' 
+              - 'total_count' 
+              - 'max_pricing_plan_amount' 
+              - 'min_pricing_plan_amount'
+          )
+        FROM (
+          SELECT * FROM ${rootQueryCTEName}
+          LIMIT ${pageSize} OFFSET ${offsetValue}
+        ) AS sub
+      ) AS meeting_rooms,
+      (
+        SELECT json_agg(pd)
+        FROM price_distribution pd
+      ) AS price_distribution,
+      (
+        SELECT rq.price_range
+        FROM ${rootQueryCTEName} rq
+        LIMIT 1
+        OFFSET 0
+      ) AS price_range,
+      (
+        SELECT rq.total_count
+        FROM ${rootQueryCTEName} rq
+        LIMIT 1
+        OFFSET 0
+      ) AS total_count
     `;
 
     let totalCount = 0;
     let priceRange = { min: 0, max: 0 };
     let meetingRoomsSearchResponse: MeetingRoomsSearchOutput[] = [];
+    let priceDistribution: PriceDistributionItem[] = [];
 
     const runner = this.dataSource.createQueryRunner();
     try {
       await runner.connect();
-      const records: any[] = await runner.query(rootQuery, searchParameters);
+      const records: any[] = await runner.query(finalQuery, searchParameters);
 
-      totalCount = records.length
-        ? Number.parseInt(records[0]['total_count'])
-        : totalCount;
-      priceRange = records.length
-        ? (records[0]['price_range'] as { min: number; max: number })
-        : priceRange;
+      totalCount =
+        records.length && records[0]['total_count']
+          ? Number.parseInt(records[0]['total_count'])
+          : totalCount;
+      priceRange =
+        records.length && records[0]['price_range']
+          ? (records[0]['price_range'] as { min: number; max: number })
+          : priceRange;
 
-      meetingRoomsSearchResponse = records.map((record) => {
-        return {
-          id: record.id,
-          title: record.title,
-          description: record.description,
-          gallery: record.gallery,
-          primaryLocation: record.primary_location,
-          secondaryLocation: record.secondary_location,
-          isFavouirte: false,
-          numberOfGuests: record.number_of_guests,
-          pricingPlans: record.pricing_plans,
-        };
-      });
+      meetingRoomsSearchResponse =
+        records.length && records[0]['meeting_rooms']
+          ? records[0]['meeting_rooms'].map((record) => {
+              return {
+                id: record.id,
+                title: record.title,
+                description: record.description,
+                gallery: record.gallery,
+                primaryLocation: record.primary_location,
+                secondaryLocation: record.secondary_location,
+                isFavouirte: false,
+                numberOfGuests: record.number_of_guests,
+                pricingPlans: record.pricing_plans,
+              };
+            })
+          : [];
+
+      priceDistribution =
+        records.length && records[0]['price_distribution']
+          ? records[0]['price_distribution']
+          : [];
     } catch (e) {
       console.log(e);
       throw e;
     } finally {
       runner.release();
     }
+
     return {
       totalCount,
       priceRange,
       meetingRooms: meetingRoomsSearchResponse,
+      priceDistribution,
     };
   }
 }

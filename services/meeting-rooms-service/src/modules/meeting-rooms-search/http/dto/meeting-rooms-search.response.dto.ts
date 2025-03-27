@@ -1,5 +1,6 @@
 import { Pagination } from '../../../../interfaces/pagination';
 import { Gallery } from '../../../meeting-rooms/gallery/gallery.interface';
+import { PriceDistributionItem } from '../../meeting-rooms-search.repository.interface';
 
 export interface MeetingRoomsSearchRoomResponseDTO {
   id: string;
@@ -25,6 +26,7 @@ export interface MeetingRoomsSearchResponseDTO {
     min: number;
     max: number;
   };
+  priceDistribution: PriceDistributionItem[];
   totalCount: number;
   pagination: Pagination;
 }

@@ -17,10 +17,16 @@ export interface MeetingRoomsSearchOutput
   pricingPlans: PricingPlan[];
 }
 
+export interface PriceDistributionItem {
+  price_bucket: string;
+  meeting_room_count: number;
+}
+
 export interface MeetingRoomsSearchRepository {
   search(searchInput: MeetingRoomsSearchInput): Promise<{
     totalCount: number;
     priceRange: { min: number; max: number };
     meetingRooms: MeetingRoomsSearchOutput[];
+    priceDistribution: PriceDistributionItem[];
   }>;
 }
