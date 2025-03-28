@@ -7,6 +7,7 @@ import { useState, useRef } from 'react';
 import { OTHER_SPACES_CARD_WIDTH } from '../constants/meeting-room-details-sections';
 import { OTHER_SPACES_GAP } from '../constants/meeting-room-details-sections';
 import { OTHER_SPACES_VISIBLE_CARDS } from '../constants/meeting-room-details-sections';
+import { ShowMore } from '../../components/ShowMore';
 
 export const OtherSpaces = () => {
   return (
@@ -23,13 +24,16 @@ export const OtherSpaces = () => {
 
 const OtherSpacesMobile = () => {
   return (
-    <>
-      {OTHER_SPACES_BY_THIS_HOST.map(space => (
+    <ShowMore
+      elements={OTHER_SPACES_BY_THIS_HOST.map(space => (
         <div key={space.id} className="mb-8">
           <MeetingRoomCard meetingRoom={space} />
         </div>
       ))}
-    </>
+      showAllText="browse:details.showAllSpaces"
+      showLessText="browse:details.showLessSpaces"
+      numOfElementsToShow={3}
+    />
   );
 };
 

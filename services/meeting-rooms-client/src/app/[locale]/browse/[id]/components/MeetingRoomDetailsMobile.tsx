@@ -47,18 +47,18 @@ export const MeetingRoomDetailsMobile = () => {
         <Gallery isOpen={isGalleryOpen} close={() => setIsGalleryOpen(false)} images={GALLERY_IMAGES} />
         <img src="/images/background.webp" alt="map" className="w-full h-[268px]" />
         <IconButton
-          className="absolute right-[159px] bottom-4"
+          className="absolute right-[159px] bottom-4 border-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-nebula-400"
           icon={<HeartIcon />}
           fill="white"
           size="lg"
           onClick={() => {}}
-          buttonType="opacity"
+          buttonType="stroke"
         />
         <Button
-          className="absolute right-5 bottom-4"
+          className="absolute right-5 bottom-4 border-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-nebula-400"
           size="lg"
           onClick={() => setIsGalleryOpen(true)}
-          buttonType="opacity"
+          buttonType="stroke"
           label={t('browse:details.viewImages')}
         />
       </div>
@@ -66,7 +66,7 @@ export const MeetingRoomDetailsMobile = () => {
         <p className="text-[24px] leading-[28px] text-strong">Nice meeting room in Vesterbro</p>
         <p className="text-body-sm text-default mt-2">Vesterbro, Copenhagen</p>
 
-        <p className="text-[24px] text-strong font-light mt-6">
+        <p className="text-[20px] text-strong font-light mt-6">
           This modern but classic space is one of the rare jewels in Vesterbro with stylish furniture and good ambient
           sound.
         </p>
@@ -74,7 +74,7 @@ export const MeetingRoomDetailsMobile = () => {
           <Separator type="horizontal" />
         </div>
         <div className="mb-6">
-          <TextWithHeadline text="128 m2" headline={t('browse:details.size')} />
+          <TextWithHeadline text="128 m²" headline={t('browse:details.size')} />
         </div>
         <div className="mb-6">
           <TextWithHeadline text="28" headline={t('browse:details.capacity')} />
@@ -164,11 +164,11 @@ export const MeetingRoomDetailsMobile = () => {
         <YourHost />
       </div>
       <div className="px-5 mt-12">
-        <p className="text-display-sm font-medium text-strong mb-6">{t('browse:details.experiences')}</p>
+        <p className="text-display-sm font-medium text-strong mb-8">{t('browse:details.experiences')}</p>
         <Experiences experiences={EXPERIENCES} />
 
         <div className="mt-12">
-          <p className="text-display-sm font-medium text-strong mb-6">{t('browse:details.addOns')}</p>
+          <p className="text-display-sm font-medium text-strong mb-8">{t('browse:details.addOns')}</p>
           <AddOns addOns={ADD_ONS_MOBILE} />
         </div>
 
@@ -203,7 +203,7 @@ export const MeetingRoomDetailsMobile = () => {
 
         <OtherSpaces />
       </div>
-      <div className="border bg-dawn-200 h-[400px] mb-8 flex items-center justify-center">FOOTER (MILESTONE 5)</div>
+      <div className="border bg-dawn-200 h-[400px] mt-6 mb-8 flex items-center justify-center">FOOTER (MILESTONE 5)</div>
 
       <Button className="sticky bottom-4 mx-4 w-[calc(100%-2rem)]" label={t('browse:details.sendRequest')} />
     </div>

@@ -18,9 +18,20 @@ export const MeetingRoomDetailsHeader = ({ title, activeSection, onChangeSection
 
   return (
     <header className="px-10 py-5 flex justify-between text-strong bg-white items-center">
-      <p className="text-display-xs mr-5">{title}</p>
+      <p className="text-display-xs mr-5 truncate">{title}</p>
 
-      <div className="flex gap-2">
+      <div 
+        className="flex gap-2 overflow-x-auto flex-shrink flex-grow" 
+        style={{ 
+          scrollbarWidth: 'none', /* Firefox */
+          msOverflowStyle: 'none'  /* IE and Edge */
+        }}
+      >
+        <style jsx>{`
+          div::-webkit-scrollbar {
+            display: none;
+          }
+        `}</style>
         {MEETING_ROOM_DETAILS_SECTIONS.map(section => (
           <MeetingRoomDetailsHeaderButton
             key={section.id}
@@ -31,7 +42,11 @@ export const MeetingRoomDetailsHeader = ({ title, activeSection, onChangeSection
         ))}
       </div>
 
-      <Button label={t('browse:details.sendRequest')} onClick={() => setIsBookingModalOpen(true)} />
+      <Button 
+        label={t('browse:details.sendRequest')} 
+        onClick={() => setIsBookingModalOpen(true)} 
+        className="flex-shrink-0 whitespace-nowrap ml-2"
+      />
     </header>
   );
 };

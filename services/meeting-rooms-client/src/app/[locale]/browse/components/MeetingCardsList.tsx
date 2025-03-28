@@ -22,6 +22,7 @@ export const MeetingCardsList = ({ meetingRoomsSearchResult }: IProps) => {
   const { setPriceRange } = useContext(FiltersContext);
 
   useEffect(() => {
+    console.log(meetingRoomsSearchResult.priceRange.max)
     setMeetingRooms(meetingRoomsSearchResult.meetingRooms);
     setPriceRange(meetingRoomsSearchResult.priceRange);
     setPagination(meetingRoomsSearchResult.pagination);

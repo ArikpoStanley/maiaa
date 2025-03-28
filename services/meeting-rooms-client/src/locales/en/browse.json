@@ -123,7 +123,8 @@
       "easyToPark": "Easy to park",
       "closeToPublicTransportation": "Close to public transportation",
       "iso20121Certified": "ISO 20121:2024 certified",
-      "greenKeyCertified": "Green Key certified"
+      "greenKeyCertified": "Green Key certified",
+      "wheelchairAccessible": "Wheelchair accessible"
     }
   },
   "details": {
@@ -173,12 +174,15 @@
     "cancellationPolicy": "Cancellation policy",
     "strict": "Strict",
     "otherSpacesByThisHost": "Other spaces by this host",
+    "showAllSpaces": "Show all spaces",
+    "showLessSpaces": "Show less spaces",
     "recommendedSpaces": "Recommended spaces",
     "sendRequest": "Send request",
     "viewImages": "View images",
     "showAllExperiences": "Show all experiences",
     "showLessExperiences": "Show less experiences",
     "showAllAddOns": "Show all add-ons",
-    "showLessAddOns": "Show less add-ons"
+    "showLessAddOns": "Show less add-ons",
+    "messageHost": "Message host"
   }
 }

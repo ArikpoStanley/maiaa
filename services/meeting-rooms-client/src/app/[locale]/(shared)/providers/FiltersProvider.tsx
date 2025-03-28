@@ -10,6 +10,7 @@ import { SearchParams } from '@/app/[locale]/browse/types/search-params';
 import { FilterSectionEnum } from '@/app/[locale]/browse/enums/filter-section.enum';
 import { getSelectedFilterNames } from '@/app/[locale]/browse/utils/get-selected-filter-names';
 import { LanguageContext } from '@/app/[locale]/(shared)/providers/LanguageProvider';
+import { ABSOLUTE_MAX, ABSOLUTE_MIN } from '../../browse/constants/price-ranges';
 
 interface IFiltersProvider {
   // Confirmed filter values
@@ -87,8 +88,8 @@ export const FiltersProvider = ({ children }: { children: ReactElement }) => {
   // Confirmed filter state (driving URL and app state)
   const [venuePricingTabs, setVenuePricingTabs] = useState<FilterTabType[]>(VENUE_PRICING);
   const [lengthTabs, setLengthTabs] = useState<FilterTabType[]>(LENGTHS);
-  const [minimumPrice, setMinimumPrice] = useState<number>(-1);
-  const [maximumPrice, setMaximumPrice] = useState<number>(-1);
+  const [minimumPrice, setMinimumPrice] = useState<number>(ABSOLUTE_MIN);
+  const [maximumPrice, setMaximumPrice] = useState<number>(ABSOLUTE_MAX);
   const [filterSections, setFilterSections] = useState<FilterSectionType[]>(SECTIONS);
   const [filterKeyword, setFilterKeyword] = useState<string>('');
 
@@ -104,7 +105,7 @@ export const FiltersProvider = ({ children }: { children: ReactElement }) => {
   const [tempFilterSections, setTempFilterSections] = useState<FilterSectionType[]>(SECTIONS);
 
   // From backend
-  const [priceRange, setPriceRange] = useState<{ min: number; max: number }>({ min: -1, max: -1 });
+  const [priceRange, setPriceRange] = useState<{ min: number; max: number }>({ min: ABSOLUTE_MIN, max: ABSOLUTE_MAX });
 
   useEffect(() => {
     if (isFiltersModalOpen) {
@@ -183,9 +184,7 @@ export const FiltersProvider = ({ children }: { children: ReactElement }) => {
   }, [searchParams]);
 
   useEffect(() => {
-    setTempMinimumPrice(priceRange.min);
     setTempMaximumPrice(priceRange.max);
-    setMinimumPrice(priceRange.min);
     setMaximumPrice(priceRange.max);
   }, [priceRange]);
 

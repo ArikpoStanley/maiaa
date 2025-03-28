@@ -86,7 +86,8 @@ export const Gallery = ({ isOpen, close, images }: IProps) => {
             fontWeight: 'normal',
             top: 40,
             left: 40,
-            padding: 0
+            padding: 0,
+            color: 'white'
           }
         }
       }}

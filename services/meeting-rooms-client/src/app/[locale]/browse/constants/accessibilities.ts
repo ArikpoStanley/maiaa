@@ -21,5 +21,10 @@ export const ACCESSIBILITY_AND_CERTIFICATIONS: FilterElementType[] = [
     name: AccessibilityAndCertificationsEnum.Iso20121Certified,
     translation: 'browse:filters.accessibilityAndCertifications.iso20121Certified',
     isSelected: false
+  },
+  {
+    name: AccessibilityAndCertificationsEnum.WheelchairAccessible,
+    translation: 'browse:filters.accessibilityAndCertifications.wheelchairAccessible',
+    isSelected: false
   }
 ];

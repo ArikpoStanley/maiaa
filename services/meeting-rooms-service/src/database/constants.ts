@@ -79,6 +79,10 @@ export const possibleAccessibiltyAndCertification: AccessibiltyAndCertification[
       name: AccessibilityAndCertificationsEnum.GreenKeyCertified,
       type: AccessibiltyAndCertificationType.CERTIFICATION,
     },
+    {
+      name: AccessibilityAndCertificationsEnum.WheelchairAccessible,
+      type: AccessibiltyAndCertificationType.ACCESSIBILITY,
+    },
   ];
 
 export const possibleEventTypes = [

@@ -7,7 +7,11 @@ import Slider from 'rc-slider';
 import 'rc-slider/assets/index.css';
 import '@/app/[locale]/(shared)/styles/slider.css';
 import { useIsMobile } from '@/app/[locale]/(shared)/hooks/useIsMobile';
-import { DISTRIBUTION_DATA_DESKTOP, DISTRIBUTION_DATA_MOBILE } from '@/app/[locale]/browse/constants/price-ranges';
+import {
+  ABSOLUTE_MIN,
+  DISTRIBUTION_DATA_DESKTOP,
+  DISTRIBUTION_DATA_MOBILE
+} from '@/app/[locale]/browse/constants/price-ranges';
 
 export const PriceRange = () => {
   const {
@@ -34,11 +38,19 @@ export const PriceRange = () => {
     if (isNaN(value) || value.toString().length > 5) {
       return;
     }
+    if (value === 0 && value.toString() === '0') {
+      setTempMinValue(value);
+      return;
+    }
     setTempMinValue(value);
   };
 
   const onMaxTempValueChange = (value: number) => {
     if (isNaN(value) || value.toString().length > 5) {
+      return;
+    }
+    if (value === 0 && value.toString() === '0') {
+      setTempMaxValue(value);
       return;
     }
     setTempMaxValue(value);
@@ -50,6 +62,10 @@ export const PriceRange = () => {
       setTempMinValue(minimumPrice);
       return;
     }
+    if (valueToSet < ABSOLUTE_MIN) {
+      valueToSet = ABSOLUTE_MIN;
+      setTempMinValue(ABSOLUTE_MIN);
+    }
     setMinimumPrice(valueToSet);
   };
 
@@ -59,12 +75,20 @@ export const PriceRange = () => {
       setTempMaxValue(maximumPrice);
       return;
     }
+    if (valueToSet > priceRange.max) {
+      valueToSet = priceRange.max;
+      setTempMaxValue(priceRange.max);
+    }
     setMaximumPrice(valueToSet);
   };
 
   const handleSliderChange = (values: number[] | number) => {
     if (typeof values === 'number') return;
-    const [newMin, newMax] = values;
+    let [newMin, newMax] = values;
+
+    if (newMin < ABSOLUTE_MIN) newMin = ABSOLUTE_MIN;
+    if (newMax > priceRange.max) newMax = priceRange.max;
+
     setMinimumPrice(newMin);
     setTempMinValue(newMin);
     setMaximumPrice(newMax);
@@ -73,16 +97,16 @@ export const PriceRange = () => {
 
   const getDistribution = () => {
     const distribution = isMobile ? DISTRIBUTION_DATA_MOBILE : DISTRIBUTION_DATA_DESKTOP;
-
+    
     return distribution.map((count, index) => {
       const maxCount = Math.max(...distribution, 1);
       const heightPercent = (count / maxCount) * 100;
 
-      const barMin = priceRange.min + (index / distribution.length) * (priceRange.max - priceRange.min);
+      const barMin = ABSOLUTE_MIN + (index / distribution.length) * (priceRange.max - ABSOLUTE_MIN);
       const barMax =
         index === distribution.length - 1
           ? priceRange.max
-          : barMin + (1 / distribution.length) * (priceRange.max - priceRange.min);
+          : barMin + (1 / distribution.length) * (priceRange.max - ABSOLUTE_MIN);
 
       const isWithinRange = barMin >= minimumPrice && barMax <= maximumPrice;
       const barColor = isWithinRange ? 'bg-nebula' : 'bg-slate-200';
@@ -107,7 +131,7 @@ export const PriceRange = () => {
         <Slider
           range
           allowCross={false}
-          min={priceRange.min}
+          min={ABSOLUTE_MIN}
           max={priceRange.max}
           value={[minimumPrice, maximumPrice]}
           onChange={handleSliderChange}

@@ -1,3 +1,4 @@
+import { Button } from '@/app/[locale]/(shared)/components/Button';
 import { useTranslation } from 'react-i18next';
 
 export const YourHost = () => {
@@ -40,12 +41,13 @@ const YourHostDesktop = () => {
               goal is to provide an environment where ideas can flow freely and everyone can contribute effectively. If
               there’s anything you need to enhance your experience in this space, just let me know.
             </p>
-            <div className="mt-6 flex items-center gap-2">
+            <div className="my-6 flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-emerald-600"></div>
               <p className="text-strong text-label-sm font-medium">
                 {t('browse:details.averageResponseTime', { hours: 6 })}
               </p>
             </div>
+            <Button size="lg" buttonType="primary" label={t('browse:details.messageHost')} />
           </div>
         </div>
       </div>
@@ -59,7 +61,7 @@ const YourHostMobile = () => {
   return (
     <>
       <img src="/images/mocks/details-page-img-host.png" alt="map" />
-      <div className="bg-slate-50 px-5 pt-12 pb-8 tablet:px-6">
+      <div className="bg-slate-50 px-5 py-8 tablet:px-6">
         <p className="text-display-sm font-medium mb-4">{t('browse:details.yourHost')}</p>
         <p className="text-body-md text-default">
           I’m Jane, and I’m here to ensure that our meeting space is as effective and comfortable as possible. I’ve
@@ -75,12 +77,13 @@ const YourHostMobile = () => {
           is to provide an environment where ideas can flow freely and everyone can contribute effectively. If there’s
           anything you need to enhance your experience in this space, just let me know.
         </p>
-        <div className="mt-6 flex items-center gap-2">
+        <div className="my-6 flex items-center gap-2">
           <div className="w-2 h-2 rounded-full bg-emerald-600"></div>
           <p className="text-strong text-label-sm font-medium">
             {t('browse:details.averageResponseTime', { hours: 6 })}
           </p>
         </div>
+        <Button size="lg" buttonType="primary" label={t('browse:details.messageHost')} />
       </div>
     </>
   );
