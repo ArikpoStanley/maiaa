@@ -12,7 +12,7 @@ export const LoadingButton = ({ isLoading = false, label, icon, children, ...pro
       {...props}
       icon={icon}
       label={isLoading ? t('browse:loading') : label}
-      className='w-[155px]'
+      className='w-[165px] tablet:w-[155px]'
     >
       {children}
     </Button>
