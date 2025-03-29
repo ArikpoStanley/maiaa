@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState, useCallback } from 'react';
 import { RegularInput } from '@/app/[locale]/(shared)/components/RegularInput';
 import { FiltersContext } from '@/app/[locale]/(shared)/providers/FiltersProvider';
 import { LanguageContext } from '@/app/[locale]/(shared)/providers/LanguageProvider';
@@ -9,8 +9,9 @@ import '@/app/[locale]/(shared)/styles/slider.css';
 import { useIsMobile } from '@/app/[locale]/(shared)/hooks/useIsMobile';
 import {
   ABSOLUTE_MIN,
-  DISTRIBUTION_DATA_DESKTOP,
-  DISTRIBUTION_DATA_MOBILE
+  ABSOLUTE_MAX,
+  NUMBER_OF_BARS_DESKTOP,
+  NUMBER_OF_BARS_MOBILE
 } from '@/app/[locale]/browse/constants/price-ranges';
 
 export const PriceRange = () => {
@@ -19,18 +20,27 @@ export const PriceRange = () => {
     tempMaximumPrice: maximumPrice,
     setTempMinimumPrice: setMinimumPrice,
     setTempMaximumPrice: setMaximumPrice,
-    priceRange
+    priceRange,
+    priceDistributionDesktop,
+    priceDistributionMobile
   } = useContext(FiltersContext);
   const [tempMinValue, setTempMinValue] = useState(minimumPrice);
   const [tempMaxValue, setTempMaxValue] = useState(maximumPrice);
   const { selectedCurrency } = useContext(LanguageContext);
   const { t } = useTranslation();
   const isMobile = useIsMobile();
+  
+  // Use this flag to prevent multiple rapid updates
+  const [isSliding, setIsSliding] = useState(false);
 
+  // Only update tempMin/tempMax when minimumPrice/maximumPrice change
+  // from outside this component
   useEffect(() => {
-    setTempMinValue(minimumPrice);
-    setTempMaxValue(maximumPrice);
-  }, [minimumPrice, maximumPrice]);
+    if (!isSliding) {
+      setTempMinValue(minimumPrice);
+      setTempMaxValue(maximumPrice);
+    }
+  }, [minimumPrice, maximumPrice, isSliding]);
 
   const placeholderSuffix = t(`common:nav.${selectedCurrency}Value`);
 
@@ -58,7 +68,7 @@ export const PriceRange = () => {
 
   const setMinimumValue = () => {
     let valueToSet = tempMinValue;
-    if (valueToSet > maximumPrice) {
+    if (valueToSet > tempMaxValue) {
       setTempMinValue(minimumPrice);
       return;
     }
@@ -71,44 +81,78 @@ export const PriceRange = () => {
 
   const setMaximumValue = () => {
     let valueToSet = tempMaxValue;
-    if (valueToSet < minimumPrice) {
+    if (valueToSet < tempMinValue) {
       setTempMaxValue(maximumPrice);
       return;
     }
-    if (valueToSet > priceRange.max) {
-      valueToSet = priceRange.max;
-      setTempMaxValue(priceRange.max);
+    if (valueToSet > ABSOLUTE_MAX) {
+      valueToSet = ABSOLUTE_MAX;
+      setTempMaxValue(ABSOLUTE_MAX);
     }
     setMaximumPrice(valueToSet);
   };
 
-  const handleSliderChange = (values: number[] | number) => {
+  // Use useCallback to memoize these handlers
+  const handleSliderChange = useCallback((values: number[] | number) => {
+    if (typeof values === 'number') return;
+    
+    // Set sliding state when change is detected
+    if (!isSliding) {
+      setIsSliding(true);
+    }
+    
+    let [newMin, newMax] = values;
+
+    if (newMin < ABSOLUTE_MIN) newMin = ABSOLUTE_MIN;
+    if (newMax > ABSOLUTE_MAX) newMax = ABSOLUTE_MAX;
+
+    setTempMinValue(newMin);
+    setTempMaxValue(newMax);
+  }, [isSliding]);
+
+  const handleSliderChangeComplete = useCallback((values: number[] | number) => {
     if (typeof values === 'number') return;
     let [newMin, newMax] = values;
 
     if (newMin < ABSOLUTE_MIN) newMin = ABSOLUTE_MIN;
-    if (newMax > priceRange.max) newMax = priceRange.max;
+    if (newMax > ABSOLUTE_MAX) newMax = ABSOLUTE_MAX;
 
+    // Update the context values only after sliding is complete
     setMinimumPrice(newMin);
-    setTempMinValue(newMin);
     setMaximumPrice(newMax);
-    setTempMaxValue(newMax);
-  };
-
-  const getDistribution = () => {
-    const distribution = isMobile ? DISTRIBUTION_DATA_MOBILE : DISTRIBUTION_DATA_DESKTOP;
     
-    return distribution.map((count, index) => {
-      const maxCount = Math.max(...distribution, 1);
+    // Reset sliding flag after a small delay to prevent immediate re-renders
+    setTimeout(() => {
+      setIsSliding(false);
+    }, 100);
+  }, [setMinimumPrice, setMaximumPrice]);
+
+  const getDistribution = useCallback(() => {
+    // Use distribution data based on device
+    const distribution = isMobile ? priceDistributionMobile : priceDistributionDesktop;
+    const numOfBars = isMobile ? NUMBER_OF_BARS_MOBILE : NUMBER_OF_BARS_DESKTOP;
+
+    if (!distribution || !distribution.length) return [];
+
+    // Calculate the step size for each bar
+    const stepSize = (ABSOLUTE_MAX - ABSOLUTE_MIN) / numOfBars;
+
+    // Find the maximum count for calculating percentages
+    const maxCount = Math.max(...distribution.map(item => item.meeting_room_count), 1);
+
+    return distribution.map((item, index) => {
+      const count = item.meeting_room_count;
       const heightPercent = (count / maxCount) * 100;
 
-      const barMin = ABSOLUTE_MIN + (index / distribution.length) * (priceRange.max - ABSOLUTE_MIN);
-      const barMax =
-        index === distribution.length - 1
-          ? priceRange.max
-          : barMin + (1 / distribution.length) * (priceRange.max - ABSOLUTE_MIN);
+      // Calculate bar min and max based on index (evenly distributed)
+      const barMin = ABSOLUTE_MIN + (index * stepSize);
+      const barMax = index === numOfBars - 1 ? ABSOLUTE_MAX : barMin + stepSize;
 
-      const isWithinRange = barMin >= minimumPrice && barMax <= maximumPrice;
+      // Use local tempMin/tempMax values while sliding for smoother UI updates
+      const min = isSliding ? tempMinValue : minimumPrice;
+      const max = isSliding ? tempMaxValue : maximumPrice;
+      
+      const isWithinRange = barMin >= min && barMax <= max;
       const barColor = isWithinRange ? 'bg-nebula' : 'bg-slate-200';
 
       return (
@@ -121,7 +165,16 @@ export const PriceRange = () => {
         ></div>
       );
     });
-  };
+  }, [
+    isMobile, 
+    priceDistributionMobile, 
+    priceDistributionDesktop, 
+    minimumPrice, 
+    maximumPrice,
+    tempMinValue,
+    tempMaxValue,
+    isSliding
+  ]);
 
   return (
     <div className="w-full">
@@ -132,9 +185,10 @@ export const PriceRange = () => {
           range
           allowCross={false}
           min={ABSOLUTE_MIN}
-          max={priceRange.max}
-          value={[minimumPrice, maximumPrice]}
+          max={ABSOLUTE_MAX}
+          value={isSliding ? [tempMinValue, tempMaxValue] : [minimumPrice, maximumPrice]}
           onChange={handleSliderChange}
+          onChangeComplete={handleSliderChangeComplete}
           styles={{
             track: {
               backgroundColor: '#E2E8F0',
@@ -157,6 +211,8 @@ export const PriceRange = () => {
 
       <div className="flex justify-between mt-6">
         <RegularInput
+          id="price-min-input"
+          name="price-min-input"
           label={t('browse:filters.minimum')}
           type="tel"
           prefix={placeholderSuffix}
@@ -168,6 +224,8 @@ export const PriceRange = () => {
         />
 
         <RegularInput
+          id="price-max-input"
+          name="price-max-input"
           label={t('browse:filters.maximum')}
           type="tel"
           prefix={placeholderSuffix}

@@ -1,6 +1,6 @@
 export enum CancellationPoliciesEnum {
-  Flexible = 'flexible',
-  Moderate = 'moderate',
-  Firm = 'firm',
-  Strict = 'strict'
+  Flexible = 'Flexible',
+  Moderate = 'Moderate',
+  Firm = 'Firm',
+  Strict = 'Strict'
 }

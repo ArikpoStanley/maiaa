@@ -10,7 +10,10 @@ import { SearchParams } from '@/app/[locale]/browse/types/search-params';
 import { FilterSectionEnum } from '@/app/[locale]/browse/enums/filter-section.enum';
 import { getSelectedFilterNames } from '@/app/[locale]/browse/utils/get-selected-filter-names';
 import { LanguageContext } from '@/app/[locale]/(shared)/providers/LanguageProvider';
-import { ABSOLUTE_MAX, ABSOLUTE_MIN } from '../../browse/constants/price-ranges';
+import { ABSOLUTE_MAX, ABSOLUTE_MIN, NUMBER_OF_BARS_DESKTOP } from '../../browse/constants/price-ranges';
+import { PriceDistribution } from '@/data/schemas/price-distribution';
+import { convertPriceDistributionForMobile } from '../../browse/utils/convert-price-distribution';
+import { getMeetingRooms } from '../../browse/actions';
 
 interface IFiltersProvider {
   // Confirmed filter values
@@ -26,6 +29,8 @@ interface IFiltersProvider {
     min: number;
     max: number;
   };
+  totalResultsPerCurrentFilters: number;
+  isFetchingTotalResults: boolean;
   // Functions
   resetFilters: () => void;
   confirmFilters: () => void;
@@ -45,11 +50,16 @@ interface IFiltersProvider {
   setTempMaximumPrice: Dispatch<SetStateAction<number>>;
   tempFilterSections: FilterSectionType[];
   setTempFilterSections: Dispatch<SetStateAction<FilterSectionType[]>>;
+  priceDistributionDesktop: PriceDistribution[];
+  priceDistributionMobile: PriceDistribution[];
+  handlePriceDistributionChange: (priceDistribution: PriceDistribution[]) => void;
+  setTotalResultsPerCurrentFilters: Dispatch<SetStateAction<number>>;
 }
 
 const defaultContextValue: IFiltersProvider = {
   isFiltersModalOpen: false,
   isCancellationPolicyModalOpen: false,
+  totalResultsPerCurrentFilters: 0,
   filterKeyword: '',
   venuePricingTabs: VENUE_PRICING,
   lengthTabs: LENGTHS,
@@ -57,7 +67,9 @@ const defaultContextValue: IFiltersProvider = {
   maximumPrice: -1,
   priceRange: { min: -1, max: -1 },
   filterSections: SECTIONS,
+  isFetchingTotalResults: false,
 
+  setTotalResultsPerCurrentFilters: () => {},
   setPriceRange: () => {},
   resetFilters: () => {},
   confirmFilters: () => {},
@@ -75,7 +87,10 @@ const defaultContextValue: IFiltersProvider = {
   setTempLengthTabs: () => {},
   setTempMinimumPrice: () => {},
   setTempMaximumPrice: () => {},
-  setTempFilterSections: () => {}
+  setTempFilterSections: () => {},
+  priceDistributionDesktop: [],
+  priceDistributionMobile: [],
+  handlePriceDistributionChange: () => {}
 };
 
 export const FiltersContext = createContext<IFiltersProvider>(defaultContextValue);
@@ -103,9 +118,31 @@ export const FiltersProvider = ({ children }: { children: ReactElement }) => {
   const [tempMinimumPrice, setTempMinimumPrice] = useState<number>(-1);
   const [tempMaximumPrice, setTempMaximumPrice] = useState<number>(-1);
   const [tempFilterSections, setTempFilterSections] = useState<FilterSectionType[]>(SECTIONS);
+  const [totalResultsPerCurrentFilters, setTotalResultsPerCurrentFilters] = useState<number>(0);
 
   // From backend
   const [priceRange, setPriceRange] = useState<{ min: number; max: number }>({ min: ABSOLUTE_MIN, max: ABSOLUTE_MAX });
+  const [priceDistributionDesktop, setPriceDistributionDesktop] = useState<
+    { meeting_room_count: number; price_bucket: string }[]
+  >([]);
+  const [priceDistributionMobile, setPriceDistributionMobile] = useState<
+    { meeting_room_count: number; price_bucket: string }[]
+  >([]);
+  const [isFetchingTotalResults, setIsFetchingTotalResults] = useState<boolean>(false);
+
+  useEffect(() => {
+    const getTotalNumberOfMeetingRoomsForGivenFilter = async () => {
+      console.log('getTotalNumberOfMeetingRoomsForGivenFilter');
+      setIsFetchingTotalResults(true);
+      const searchParams = getSearchParams();
+      if (!searchParams) return;
+      const { totalCount } = await getMeetingRooms(searchParams);
+      setTotalResultsPerCurrentFilters(totalCount);
+      setIsFetchingTotalResults(false);
+    };
+
+    getTotalNumberOfMeetingRoomsForGivenFilter();
+  }, [searchParams, tempVenuePricingTabs, tempLengthTabs, tempFilterSections, tempMinimumPrice, tempMaximumPrice]);
 
   useEffect(() => {
     if (isFiltersModalOpen) {
@@ -184,18 +221,13 @@ export const FiltersProvider = ({ children }: { children: ReactElement }) => {
   }, [searchParams]);
 
   useEffect(() => {
-    setTempMaximumPrice(priceRange.max);
-    setMaximumPrice(priceRange.max);
+    if (priceRange.max > ABSOLUTE_MAX) {
+      setTempMaximumPrice(ABSOLUTE_MAX);
+      setMaximumPrice(ABSOLUTE_MAX);
+    }
   }, [priceRange]);
 
-  const confirmFilters = () => {
-    setVenuePricingTabs(tempVenuePricingTabs);
-    setLengthTabs(tempLengthTabs);
-    setMinimumPrice(tempMinimumPrice);
-    setMaximumPrice(tempMaximumPrice);
-    setFilterSections(tempFilterSections);
-    setIsFiltersModalOpen(false);
-
+  const getSearchParams = (): SearchParams | undefined => {
     const searchParamsFromQuery = getSearchParamsFromQuery(searchParams);
     if (!searchParamsFromQuery) return;
     const { city, country, neighbourhood, date, numberOfGuests } = searchParamsFromQuery;
@@ -213,7 +245,7 @@ export const FiltersProvider = ({ children }: { children: ReactElement }) => {
     );
     const cancellationPolicies = getSelectedFilterNames(tempFilterSections, FilterSectionEnum.CancellationPolicies);
 
-    const options: SearchParams = {
+    return {
       minimumPrice,
       maximumPrice,
       venuePricing,
@@ -230,14 +262,37 @@ export const FiltersProvider = ({ children }: { children: ReactElement }) => {
       accessibilityAndCertifications: accessibilityAndCertifications?.join(','),
       cancellationPolicies: cancellationPolicies?.join(',')
     };
+  };
 
-    const queryString = makeSearchQueryWithFilters(options);
+  const confirmFilters = () => {
+    setVenuePricingTabs(tempVenuePricingTabs);
+    setLengthTabs(tempLengthTabs);
+    setMinimumPrice(tempMinimumPrice);
+    setMaximumPrice(tempMaximumPrice);
+    setFilterSections(tempFilterSections);
+    setIsFiltersModalOpen(false);
+
+    const searchParams = getSearchParams();
+
+    if (!searchParams) return;
+
+    const queryString = makeSearchQueryWithFilters(searchParams);
 
     router.push(`?${queryString}`);
   };
 
   const cancelFilters = () => {
     setIsFiltersModalOpen(false);
+  };
+
+  const handlePriceDistributionChange = (priceDistribution: PriceDistribution[]) => {
+    if (priceDistribution.length !== NUMBER_OF_BARS_DESKTOP) {
+      return;
+    }
+    setPriceDistributionDesktop(priceDistribution);
+
+    const mobileDistribution = convertPriceDistributionForMobile(priceDistribution);
+    setPriceDistributionMobile(mobileDistribution);
   };
 
   const resetFilters = () => {
@@ -279,7 +334,13 @@ export const FiltersProvider = ({ children }: { children: ReactElement }) => {
         setTempLengthTabs,
         setTempMinimumPrice,
         setTempMaximumPrice,
-        setTempFilterSections
+        setTempFilterSections,
+        priceDistributionDesktop,
+        priceDistributionMobile,
+        handlePriceDistributionChange,
+        totalResultsPerCurrentFilters,
+        isFetchingTotalResults,
+        setTotalResultsPerCurrentFilters
       }}
     >
       {children}

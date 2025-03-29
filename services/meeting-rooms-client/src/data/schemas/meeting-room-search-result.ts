@@ -1,5 +1,7 @@
 import { z } from 'zod';
 import { MeetingRoomSchema } from '@/data/schemas/meeting-room';
+import { PriceDistributionSchema } from '@/data/schemas/price-distribution';
+import { PriceRangeSchema } from './price-range';
 
 export const MeetingRoomSearchResultSchema = z.object({
   meetingRooms: z.array(MeetingRoomSchema),
@@ -8,10 +10,8 @@ export const MeetingRoomSearchResultSchema = z.object({
     pageSize: z.number(),
     hasNext: z.boolean()
   }),
-  priceRange: z.object({
-    min: z.number(),
-    max: z.number()
-  }),
+  priceDistribution: z.array(PriceDistributionSchema),
+  priceRange: PriceRangeSchema,
   totalCount: z.number()
 });
 

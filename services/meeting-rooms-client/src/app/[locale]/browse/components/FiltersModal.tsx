@@ -7,9 +7,17 @@ import { Filters } from '@/app/[locale]/browse/components/Filters';
 import { Button } from '@/app/[locale]/(shared)/components/Button';
 import { useTranslation } from 'react-i18next';
 import { CancellationPolicyModal } from '@/app/[locale]/browse/components/CancellationPolicyModal';
+import { LoadingButton } from '../../(shared)/components/LoadingButton';
 
 export const FiltersModal = () => {
-  const { isFiltersModalOpen, setIsFiltersModalOpen, confirmFilters, resetFilters } = useContext(FiltersContext);
+  const {
+    isFiltersModalOpen,
+    setIsFiltersModalOpen,
+    confirmFilters,
+    resetFilters,
+    totalResultsPerCurrentFilters,
+    isFetchingTotalResults
+  } = useContext(FiltersContext);
   const { t } = useTranslation();
 
   const clearAllHandler = () => {
@@ -36,10 +44,15 @@ export const FiltersModal = () => {
           label={t('common:close')}
           buttonType="secondary"
         />
-        <Button
+        <LoadingButton
           onClick={showSpacesHandler}
           buttonType="primary"
-          label={t('browse:filters:showSpaces', { number: 28 })}
+          label={
+            totalResultsPerCurrentFilters === 1
+              ? t('browse:filters:showSpacesSingular', { number: isFetchingTotalResults ? '...' : totalResultsPerCurrentFilters })
+              : t('browse:filters:showSpacesPlural', { number: isFetchingTotalResults ? '...' : totalResultsPerCurrentFilters })
+          }
+          isLoading={isFetchingTotalResults}
         />
       </div>
     </div>

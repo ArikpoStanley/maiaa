@@ -191,9 +191,11 @@ export class TypeORMMeetingRoomsSearchRepository
       qb.innerJoin(
         'meetingRoom.cancellationPolicy',
         'cancellationPolicy',
-        'cancellationPolicy.name = :cancellationPolicyName',
+        'cancellationPolicy.name IN (:...cancellationPolicyNames)',
         {
-          cancellationPolicyName: filterInput?.cancellationPolicy,
+          cancellationPolicyNames: Array.isArray(filterInput?.cancellationPolicy)
+            ? filterInput.cancellationPolicy
+            : [filterInput.cancellationPolicy],
         },
       );
     }

@@ -27,7 +27,8 @@ export const searchMeetingRooms = async (searchParams: SearchParams): Promise<Me
       meetingRooms: [],
       pagination: { pageNumber: 1, pageSize: 10, hasNext: false },
       priceRange: { min: 0, max: 0 },
-      totalCount: 0
+      totalCount: 0,
+      priceDistribution: []
     };
   }
 

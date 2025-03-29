@@ -2,8 +2,9 @@
   "map": "Map",
   "filter": "Filter",
   "loadMore": "Load more",
-  "weFound": "We found",
-  "locations": "locations",
+  "loading": "Loading...",
+  "weFoundPlural": "We found {{number}} locations",
+  "weFoundSingular": "We found {{number}} location",
   "noResults": "We couldn’t find any spaces",
   "noResultsDescription": "Try changing your search options",
   "meetingRoomCard": {
@@ -45,7 +46,8 @@
   },
   "filters": {
     "clearAll": "Clear all",
-    "showSpaces": "Show {{number}} spaces",
+    "showSpacesPlural": "Show {{number}} spaces",
+    "showSpacesSingular": "Show {{number}} space",
     "title": "Filters",
     "showAll": "Show all",
     "minimum": "Minimum",

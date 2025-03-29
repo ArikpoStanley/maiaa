@@ -25,7 +25,9 @@ export const BrowsePageSubHeader = ({ numberOfResults }: IProps) => {
     <div className={`px-5 max-w-screen-wide mx-auto w-full bg-white ${isModalOpen ? 'z-10' : 'z-30'}`}>
       <div className="flex pb-4 tablet:pb-8 tablet:pt-4 items-center tablet:items-end justify-between">
         <p className="text-default text-label-lg">
-          {t('browse:weFound')} {numberOfResults} {t('browse:locations')}
+          {numberOfResults === 1
+            ? t('browse:weFoundSingular', { number: numberOfResults })
+            : t('browse:weFoundPlural', { number: numberOfResults })}
         </p>
 
         <div className="flex gap-4">

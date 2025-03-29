@@ -10,21 +10,24 @@ import { getMeetingRooms } from '../actions';
 import { useSearchParams } from 'next/navigation';
 import { getSearchParamsFromQuery } from '../../(shared)/utils/get-search-params-from-query';
 import { FiltersContext } from '../../(shared)/providers/FiltersProvider';
+import { PriceDistribution } from '@/data/schemas/price-distribution';
 
 interface IProps {
   meetingRoomsSearchResult: MeetingRoomSearchResult;
+  priceDistribution: PriceDistribution[];
 }
 
-export const MeetingCardsList = ({ meetingRoomsSearchResult }: IProps) => {
+export const MeetingCardsList = ({ meetingRoomsSearchResult, priceDistribution }: IProps) => {
   const { t } = useTranslation();
   const searchParams = useSearchParams();
   const { meetingRooms, pagination, setMeetingRooms, setPagination } = useContext(BrowsePageContext);
-  const { setPriceRange } = useContext(FiltersContext);
+  const { setPriceRange, handlePriceDistributionChange, setTotalResultsPerCurrentFilters } = useContext(FiltersContext);
 
   useEffect(() => {
-    console.log(meetingRoomsSearchResult.priceRange.max)
     setMeetingRooms(meetingRoomsSearchResult.meetingRooms);
     setPriceRange(meetingRoomsSearchResult.priceRange);
+    handlePriceDistributionChange(priceDistribution);
+    setTotalResultsPerCurrentFilters(meetingRoomsSearchResult.totalCount);
     setPagination(meetingRoomsSearchResult.pagination);
   }, [meetingRoomsSearchResult]);
 

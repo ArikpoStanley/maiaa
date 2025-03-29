@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import { getIconFill } from '@/app/[locale]/(shared)/utils/get-icon-fill';
 import { IconProps } from '@/app/[locale]/(shared)/interfaces/IconProps';
 
-interface IButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface IButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   size?: 'sm' | 'regular' | 'lg';
   buttonType?: 'primary' | 'secondary' | 'tertiary' | 'link' | 'opacity' | 'stroke';
   label?: string;
