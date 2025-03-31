@@ -140,7 +140,7 @@ export class MeetingRoomsService {
         newMeetingRoomDTO.accessibiltyAndCertifications,
       );
 
-    const newMeetingRoom: Omit<MeetingRoom, 'host'> = {
+    const newMeetingRoom: Omit<MeetingRoom, 'host' | 'getAvaiablityForDay'> = {
       name: newMeetingRoomDTO.name,
       about: newMeetingRoomDTO.about,
       gallery: newGallery,
@@ -160,6 +160,7 @@ export class MeetingRoomsService {
       cancellationPolicy,
       accessibiltyAndCertifications: accessibiltyAndCertifications,
       venueOffers: venueOffers,
+      paymentDeadlineInSeconds: newMeetingRoomDTO.paymentDeadlineInSeconds,
     };
 
     return this.meetingRoomsRepository.create(newMeetingRoom as MeetingRoom);

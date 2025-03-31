@@ -69,6 +69,14 @@ class EnvironmentVariables {
 
   @IsString()
   STRIPE_API_KEY: string;
+
+  @IsNumber()
+  @Min(0)
+  SUPER_ADMIN_RESPONSE_TIME_FOR_VENDOR_APPROVAL: number;
+
+  @IsNumber()
+  @Min(1)
+  MAX_NUMER_OF_BOOKING_DAYS: number;
 }
 
 const defaultEnvironmentVariables: EnvironmentVariables = {
@@ -86,6 +94,8 @@ const defaultEnvironmentVariables: EnvironmentVariables = {
   IDMS_BASE_URL: 'http://localhost:4000',
   BASE_PLATFORM_CURRENCY: 'DKK',
   STRIPE_API_KEY: 'sandbox_key',
+  SUPER_ADMIN_RESPONSE_TIME_FOR_VENDOR_APPROVAL: 2 * 24 * 60 * 60 * 1000,
+  MAX_NUMER_OF_BOOKING_DAYS: 4,
 };
 
 export function validate(config: Record<string, unknown>) {

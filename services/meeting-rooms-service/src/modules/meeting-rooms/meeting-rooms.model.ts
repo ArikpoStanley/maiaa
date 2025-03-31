@@ -17,8 +17,10 @@ import { PricingPlan } from '../pricing/pricing-plan/pricing-plan.model';
 import { VenueOffer } from '../venue-offer/venue-offer.model';
 import { AccessibiltyAndCertification } from '../accessibilty-and-certification/accessibilty-and-certification.model';
 import { AddOn } from '../add-on/add-on.model';
-import { EventTypesEnum } from 'src/enums/event-types.enum';
-import { StylesEnum } from 'src/enums/styles.enum';
+import { EventTypesEnum } from '../../enums/event-types.enum';
+import { StylesEnum } from '../../enums/styles.enum';
+import { Weekday } from '../../enums/weekday.enum';
+
 @Entity()
 export class MeetingRoom {
   @PrimaryGeneratedColumn('uuid')
@@ -46,7 +48,7 @@ export class MeetingRoom {
 
   @Column('json')
   availability!: Record<
-    string, // replace string with days of week enum
+    Weekday,
     { available: boolean; from: string; to: string }
   >;
 
@@ -117,4 +119,26 @@ export class MeetingRoom {
   @ManyToMany(() => VenueOffer)
   @JoinTable({ name: 'meeting_room_venue_offer' })
   venueOffers: VenueOffer[];
+
+  @Column('integer')
+  paymentDeadlineInSeconds: number;
+  // this is config set by vendor for each meeting room so he can controll how much time client has to pay booking request for this meeting room.
+
+  getAvaiablityForDay(day: string): {
+    available: boolean;
+    from: string;
+    to: string;
+  } {
+    const upperDay = day.toUpperCase() as Weekday;
+
+    if (!(upperDay in Weekday)) {
+      return { available: false, from: '', to: '' };
+    }
+
+    const availability = this.availability[upperDay];
+
+    return availability
+      ? { available: true, from: availability.from, to: availability.to }
+      : { available: false, from: '', to: '' };
+  }
 }

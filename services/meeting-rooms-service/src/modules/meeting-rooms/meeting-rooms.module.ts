@@ -33,7 +33,13 @@ import { HostStatisticsModule } from '../host-statistics/host-statistics.module'
       useClass: TypeORMMeetingRoomRepository,
     },
   ],
-  exports: [MeetingRoomsService],
+  exports: [
+    MeetingRoomsService,
+    {
+      provide: MEETING_ROOMS_REPOSITORY,
+      useClass: TypeORMMeetingRoomRepository,
+    },
+  ],
   controllers: [MeetingRoomController],
 })
 export class MeetingRoomsModule {}

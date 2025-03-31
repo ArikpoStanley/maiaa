@@ -237,7 +237,7 @@ export const seedDatabase = async (
         pricingPlanRepository,
         false,
       );
-      addOn.pricingPlans = pricingPlans;
+      addOn.pricingPlan = pricingPlans[0];
       addonRecords.push(addOn);
     }
     addonRecords = await addOnRepository.save(addonRecords);
@@ -391,7 +391,11 @@ export const seedDatabase = async (
             capacity: Math.floor(Math.random() * 10 + 10), // Random capacity (10 to 20)
             size: Math.floor(Math.random() * 30 + 20), // Random size (20 to 50 m²)
             availability: {
-              '2025-01-24': { available: true, from: '09:00', to: '17:00' },
+              MONDAY: { available: true, from: '09:00', to: '17:00' },
+              TUESDAY: { available: true, from: '10:00', to: '17:00' },
+              WEDNESDAY: { available: true, from: '8:00', to: '16:00' },
+              THURSDAY: { available: true, from: '8:30', to: '16:00' },
+              FRIDAY: { available: true, from: '10:00', to: '17:00' },
             },
             hostId: avaiableHostIds[0],
             pricingPlans,
@@ -407,6 +411,9 @@ export const seedDatabase = async (
                 savedAccessibiltyAndCertification,
               ),
             nearbyLocations: getRandomNearbyLocations(),
+            paymentDeadlineInSeconds: Math.floor(
+              Math.random() * 5 * 3600 + 3600,
+            ), // values are in range from 1hour to 6 hours
           });
 
           await meetingRoomRepository.save(meetingRoom); // Save the meeting room

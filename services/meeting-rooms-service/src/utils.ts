@@ -5,3 +5,39 @@ export const findAllAndDelete = async (repository: any) => {
     await repository.remove(item); // Remove each item individually
   }
 };
+
+export const getDayOfWeek = (date: Date, timeZone: string = 'en-US') => {
+  return date.toLocaleDateString(timeZone, { weekday: 'long' });
+};
+
+export const convertTo24Hour = (timeStr: string): number => {
+  const [time, modifier] = timeStr.split(/(am|pm)/i); // Split into time and AM/PM
+  let [hours, minutes] = time.split(':').map(Number); // Split hours and minutes
+
+  if (!minutes) minutes = 0; // Default to 0 minutes if not provided
+
+  if (modifier.toLowerCase() === 'pm' && hours !== 12) {
+    hours += 12; // Convert PM times except 12 PM
+  } else if (modifier.toLowerCase() === 'am' && hours === 12) {
+    hours = 0; // Convert 12 AM to 00:00
+  }
+
+  return hours * 60 + minutes; // Convert to total minutes
+};
+
+export const createDateObject = (day: string, startTime: string): Date => {
+  const [time, modifier] = startTime.split(/(am|pm)/i); // Extract time and AM/PM
+  let [hours, minutes] = time.split(':').map(Number); // Extract hours and minutes
+
+  if (!minutes) minutes = 0; // Default minutes to 0 if not provided
+
+  if (modifier.toLowerCase() === 'pm' && hours !== 12) {
+    hours += 12; // Convert PM times except 12 PM
+  } else if (modifier.toLowerCase() === 'am' && hours === 12) {
+    hours = 0; // Convert 12 AM to 00:00
+  }
+
+  return new Date(
+    `${day}T${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:00Z`,
+  );
+};

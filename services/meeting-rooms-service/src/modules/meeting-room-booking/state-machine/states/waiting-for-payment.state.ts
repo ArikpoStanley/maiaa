@@ -34,7 +34,6 @@ export class WaitingForPaymentState extends BookingRequestState {
   }) {
     if (payload.initiatePayment) {
       try {
-
         //TODO: I need to check if client has stripe-customer-id, if not we first need to create stripe-customer for this client which will require update user on idms-service..
         // I don't like idea of creating stripe-customer in idms when somebody create account...
 
@@ -52,8 +51,9 @@ export class WaitingForPaymentState extends BookingRequestState {
     } else if (payload.paymentIntentId) {
       try {
         //TODO: add types for StripePaymentIntent
-        const paymentIntent =
-          await this.paymentService.getPaymentIntent(payload as any);
+        const paymentIntent = await this.paymentService.getPaymentIntent(
+          payload as any,
+        );
         if (paymentIntent.status === 'succeeded') {
           this.bookingRequest.status = BookingRequestStatus.CONFIRMED;
         } else {

@@ -6,15 +6,28 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { BookingRequest } from './booking-request.model';
 import { BookingRequestController } from './http/booking-request.controller';
 import { PaymentModule } from '../payment/payment.module';
+import { BOOKING_REQUEST_CANCELLED_BY_PLATFORM_REPOSITORY } from './cron/booking-request-cancelled-by-platform/constants';
+import { TypeOrmBookingRequestCancelledByPlatformResitory } from './cron/booking-request-cancelled-by-platform/repository';
+import { BookingRequestCancelledByPlatformCron } from './cron/booking-request-cancelled-by-platform/cron';
+import { MeetingRoomsModule } from '../meeting-rooms/meeting-rooms.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([BookingRequest]), PaymentModule],
+  imports: [
+    TypeOrmModule.forFeature([BookingRequest]),
+    PaymentModule,
+    MeetingRoomsModule,
+  ],
   providers: [
     {
       provide: BOOKING_REQUEST_REPOSITORY,
       useClass: TypeORMBookingRequestRepository,
     },
+    {
+      provide: BOOKING_REQUEST_CANCELLED_BY_PLATFORM_REPOSITORY,
+      useClass: TypeOrmBookingRequestCancelledByPlatformResitory,
+    },
     BookingRequestService,
+    BookingRequestCancelledByPlatformCron,
   ],
   controllers: [BookingRequestController],
 })

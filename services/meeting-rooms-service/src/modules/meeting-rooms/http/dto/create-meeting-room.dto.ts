@@ -33,37 +33,37 @@ export const CreateMeetingRoomDTOSchema = z.object({
   }),
   capacity: z.number(),
   availability: z.object({
-    monday: z.object({
+    MONDAY: z.object({
       available: z.boolean(),
       from: z.string(),
       to: z.string(),
     }),
-    tuesday: z.object({
+    TUESDAY: z.object({
       available: z.boolean(),
       from: z.string(),
       to: z.string(),
     }),
-    wednesday: z.object({
+    WEDNESDAY: z.object({
       available: z.boolean(),
       from: z.string(),
       to: z.string(),
     }),
-    thursday: z.object({
+    THURSDAY: z.object({
       available: z.boolean(),
       from: z.string(),
       to: z.string(),
     }),
-    friday: z.object({
+    FRIDAY: z.object({
       available: z.boolean(),
       from: z.string(),
       to: z.string(),
     }),
-    saturday: z.object({
+    SATURDAY: z.object({
       available: z.boolean(),
       from: z.string(),
       to: z.string(),
     }),
-    sunday: z.object({
+    SUNDAY: z.object({
       available: z.boolean(),
       from: z.string(),
       to: z.string(),
@@ -170,6 +170,7 @@ export const CreateMeetingRoomDTOSchema = z.object({
       unit: z.enum(['hours', 'days']),
     }),
   }),
+  paymentDeadlineInSeconds: z.number().gt(3600), // it has to give client at least one hour to pay
 });
 
 export type CreateMeetingRoomDTO = z.infer<typeof CreateMeetingRoomDTOSchema>;

@@ -2,8 +2,8 @@ import {
   Entity,
   PrimaryGeneratedColumn,
   Column,
-  ManyToMany,
-  JoinTable,
+  OneToOne,
+  JoinColumn,
 } from 'typeorm';
 import { PricingPlan } from '../pricing/pricing-plan/pricing-plan.model';
 
@@ -21,12 +21,9 @@ export class AddOn {
   @Column()
   image: string;
 
-  @ManyToMany(() => PricingPlan, {
-    cascade: true,
-    eager: true,
-  })
-  @JoinTable({ name: 'add_on_pricing_plan' })
-  pricingPlans: PricingPlan[];
+  @OneToOne(() => PricingPlan, { cascade: true, eager: true })
+  @JoinColumn()
+  pricingPlan: PricingPlan;
 
   @Column({
     type: 'enum',

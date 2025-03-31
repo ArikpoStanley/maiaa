@@ -3,5 +3,5 @@ export enum AccessibilityAndCertificationsEnum {
   CloseToPublicTransportation = 'closeToPublicTransportation',
   GreenKeyCertified = 'greenKeyCertified',
   Iso20121Certified = 'iso20121Certified',
-  WheelchairAccessible = 'wheelchairAccessible'
+  WheelchairAccessible = 'wheelchairAccessible',
 }

@@ -1,4 +1,5 @@
 import {
+  BaseEntity,
   Column,
   Entity,
   JoinColumn,
@@ -10,9 +11,11 @@ import { MeetingRoom } from '../meeting-rooms/meeting-rooms.model';
 import { BookingRequestStatus } from './booking-request-status.enum';
 import { BookingRequestItem } from './booking-request-item.model';
 import { BookingRequestHistoryItem } from './history/booking-request-history.interface';
+import { AuthorshipMixin } from '../../mixin/authorship.mixin';
+import { BookingRequestAdditionalInformations } from './additional-informations/booking-request-additional-informations.interface';
 
 @Entity()
-export class BookingRequest {
+export class BookingRequest extends AuthorshipMixin(BaseEntity) {
   @PrimaryGeneratedColumn()
   id: string;
 
@@ -41,6 +44,12 @@ export class BookingRequest {
 
   @Column('jsonb')
   history: BookingRequestHistoryItem[];
+
+  @Column('jsonb')
+  additionalInformations: BookingRequestAdditionalInformations;
+
+  @Column()
+  commentsAndRequestForEvent: string;
 
   get startDate(): Date | null {
     if (this.items.length) {

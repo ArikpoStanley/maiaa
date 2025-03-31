@@ -8,6 +8,7 @@ import { VenueOffer } from 'src/modules/venue-offer/venue-offer.model';
 import { MeetingRoom } from 'src/modules/meeting-rooms/meeting-rooms.model';
 import { AddOn } from 'src/modules/add-on/add-on.model';
 import { StylesEnum } from 'src/enums/styles.enum';
+import { PricingPlan } from 'src/modules/pricing/pricing-plan/pricing-plan.model';
 export const meetingRoomsImageUrls = [
   'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-1.webp',
   'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/meeting-room-2.webp',
@@ -105,28 +106,28 @@ export const possibleAddOns: AddOn[] = [
     name: 'Coffee',
     descriptions: 'Fresh coffee for guests',
     image: 'coffee_icon.png',
-    pricingPlans: [],
+    pricingPlan: undefined as unknown as PricingPlan,
     type: 'other',
   },
   {
     name: 'Morning breakfast',
     descriptions: 'Fresh coffee for guests',
     image: 'coffee_icon.png',
-    pricingPlans: [],
+    pricingPlan: undefined as unknown as PricingPlan,
     type: 'other',
   },
   {
     name: 'Big breakfast',
     descriptions: 'Perfect breakfast for the hungry person',
     image: 'coffee_icon.png',
-    pricingPlans: [],
+    pricingPlan: undefined as unknown as PricingPlan,
     type: 'other',
   },
   {
     name: 'Fruit',
     descriptions: 'Fresh fruit',
     image: 'coffee_icon.png',
-    pricingPlans: [],
+    pricingPlan: undefined as unknown as PricingPlan,
     type: 'other',
   },
 ];
