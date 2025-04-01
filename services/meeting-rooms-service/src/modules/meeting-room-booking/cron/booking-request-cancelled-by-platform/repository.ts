@@ -12,7 +12,7 @@ export class TypeOrmBookingRequestCancelledByPlatformResitory
     private bookingRequestRepository: Repository<BookingRequest>,
   ) {}
 
-  async findAllWaitingForVendorApprovalStatusAndUpdatedBefore(
+  async cancellBookingRequestInWaitingForVendorApprovalState(
     numberOfHours: number,
   ): Promise<void> {
     const qb = this.bookingRequestRepository
@@ -30,7 +30,7 @@ export class TypeOrmBookingRequestCancelledByPlatformResitory
     await qb.execute();
   }
 
-  async findAllWaitingForPaymentWithExpiredPaymentTime(): Promise<void> {
+  async cancellBookingRequestInWaitingForPaymentState(): Promise<void> {
     const qb = this.bookingRequestRepository
       .createQueryBuilder()
       .update(BookingRequest)

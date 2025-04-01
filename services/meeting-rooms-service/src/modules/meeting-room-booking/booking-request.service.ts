@@ -434,4 +434,10 @@ export class BookingRequestService {
   async findOneById(bookingRequestId: string): Promise<BookingRequest | null> {
     return this.bookingRequestRepository.findOneById(bookingRequestId);
   }
+
+  async findOneByPaymentLinkId(
+    paymentLinkId: string,
+  ): Promise<BookingRequest | null> {
+    return this.bookingRequestRepository.findOneByPaymentLinkId(paymentLinkId);
+  }
 }

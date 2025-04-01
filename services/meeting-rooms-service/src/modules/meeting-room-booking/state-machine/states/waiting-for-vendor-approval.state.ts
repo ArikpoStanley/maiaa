@@ -6,6 +6,8 @@ import { BookingRequestState } from './booking-request.state';
 import { plainToInstance } from 'class-transformer';
 import { IsString, IsBoolean, IsNotEmpty, validateSync } from 'class-validator';
 import { ToBoolean } from '../../../../config/utils';
+import { BookingRequest } from '../../booking-request.model';
+import { StripePaymentService } from '../../../../modules/payment/stripe-payment.service';
 
 export class WaitingForVendorApprovalStateExecute {
   @IsBoolean()
@@ -20,6 +22,15 @@ export class WaitingForVendorApprovalStateExecute {
 export class WaitingForVendorApprovalState extends BookingRequestState {
   public status: BookingRequestStatus =
     BookingRequestStatus.WAITING_FOR_VENDOR_APPROVAL;
+  private paymentService: StripePaymentService;
+
+  constructor(
+    bookingRequest: BookingRequest,
+    paymentService: StripePaymentService,
+  ) {
+    super(bookingRequest);
+    this.paymentService = paymentService;
+  }
 
   isAutomatedState(): boolean {
     return false;
@@ -59,7 +70,19 @@ export class WaitingForVendorApprovalState extends BookingRequestState {
   async onStateExit(
     payload: WaitingForVendorApprovalStateExecute,
   ): Promise<void> {
-    console.log('[WaitingForVendorApprovalState] - onStateExit');
+    if (payload.vendorApproval) {
+      if (this.bookingRequest.stripePaymentLink) {
+        await this.paymentService.archivePaymentLink(
+          this.bookingRequest.stripePaymentLink,
+        );
+      }
+      const paymentLink = await this.paymentService.createPaymentLink(
+        this.bookingRequest.totalPrice,
+      );
+
+      this.bookingRequest.stripePaymentLink = paymentLink.id;
+      //TODO: send event to notificationService in order to send email to client
+    }
   }
 
   async execute(payload: WaitingForVendorApprovalStateExecute): Promise<void> {

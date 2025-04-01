@@ -10,7 +10,7 @@ export type BookingRequestItemPricingPlan = PricingPlan;
 
 @Entity()
 export class BookingRequestItem {
-  @PrimaryGeneratedColumn()
+  @PrimaryGeneratedColumn('uuid')
   id: string;
 
   @ManyToOne(() => MeetingRoom)

@@ -9,16 +9,16 @@ import { ToBoolean } from '../../../../config/utils';
 import { BadRequestException } from '@nestjs/common';
 
 export class WaitingForPaymentStatePayload {
+  @IsString()
+  paymentLinkId?: string;
+
   @IsBoolean()
   @IsNotEmpty()
   @ToBoolean()
-  initiatePayment: boolean;
+  canceledByUser?: boolean;
 
   @IsString()
-  paymentIntentId?: string;
-
-  @IsString()
-  userId: string;
+  userId?: string;
 }
 
 export class WaitingForPaymentState extends BookingRequestState {
@@ -72,42 +72,16 @@ export class WaitingForPaymentState extends BookingRequestState {
   }
 
   async execute(payload: WaitingForPaymentStatePayload) {
-    if (payload.initiatePayment) {
-      try {
-        //TODO: I need to check if client has stripe-customer-id, if not we first need to create stripe-customer for this client which will require update user on idms-service..
-        // I don't like idea of creating stripe-customer in idms when somebody create account...
+    if (payload.paymentLinkId) {
+      this.bookingRequest.status = BookingRequestStatus.CONFIRMED;
+    }
 
-        //TODO: add types for StripePaymentIntent
-        const paymentIntent = await this.paymentService.createPaymentIntent({
-          amount: this.bookingRequest.totalPrice.amount * 100,
-          currency: this.bookingRequest.totalPrice.currency,
-          metadata: { bookingRequestId: this.bookingRequest.id },
-        });
-        // return paymentIntent.client_secret; //TODO: should I store this in database??
-      } catch (error) {
-        console.error('Error creating payment intent:', error);
-        throw new Error('Failed to initiate payment.');
-      }
-    } else if (payload.paymentIntentId) {
-      try {
-        //TODO: add types for StripePaymentIntent
-        const paymentIntent = await this.paymentService.getPaymentIntent(
-          payload as any,
+    if (payload.canceledByUser) {
+      if (this.bookingRequest.stripePaymentLink) {
+        await this.paymentService.archivePaymentLink(
+          this.bookingRequest.stripePaymentLink,
         );
-        if (paymentIntent.status === 'succeeded') {
-          this.bookingRequest.status = BookingRequestStatus.CONFIRMED;
-        } else {
-          console.error(
-            'Payment was not successful. Payment Intent Status:',
-            paymentIntent.status,
-          );
-          throw new Error('Payment was not successful.');
-        }
-      } catch (error) {
-        console.error('Error retrieving payment intent:', error);
-        throw new Error('Failed to verify payment.');
       }
-    } else {
       this.bookingRequest.status = BookingRequestStatus.CANCELED_BY_USER;
     }
   }

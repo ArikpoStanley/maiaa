@@ -9,4 +9,5 @@ export interface BookingRequestRepository {
     meetingRoomId: string,
     status?: BookingRequestStatus,
   ): Promise<BookingRequest[]>;
+  findOneByPaymentLinkId(paymentLinkId: string): Promise<BookingRequest | null>;
 }

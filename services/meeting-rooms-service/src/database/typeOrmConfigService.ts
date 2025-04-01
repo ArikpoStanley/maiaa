@@ -22,6 +22,7 @@ export class TypeOrmConfigService implements TypeOrmOptionsFactory {
 
   createTypeOrmOptions(): TypeOrmModuleOptions {
     const environment = this.configService.get<Environment>('NODE_ENV');
+    const seedDatabase = this.configService.getOrThrow('SEED_DATABASE');
     const isProductionEnv =
       environment === Environment.prod || environment === Environment.staging;
 
@@ -47,6 +48,7 @@ export class TypeOrmConfigService implements TypeOrmOptionsFactory {
         BookingRequest,
         BookingRequestItem,
       ],
+      dropSchema: seedDatabase === 1,
       synchronize: environment !== Environment.prod,
 
       ...(isProductionEnv && {

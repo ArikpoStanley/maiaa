@@ -16,7 +16,7 @@ import { BookingRequestAdditionalInformations } from './additional-informations/
 
 @Entity()
 export class BookingRequest extends AuthorshipMixin(BaseEntity) {
-  @PrimaryGeneratedColumn()
+  @PrimaryGeneratedColumn('uuid')
   id: string;
 
   @ManyToOne(() => MeetingRoom)
@@ -53,6 +53,9 @@ export class BookingRequest extends AuthorshipMixin(BaseEntity) {
 
   @Column({ nullable: true })
   commentsAndRequestForEvent?: string;
+
+  @Column({ nullable: true })
+  stripePaymentLink?: string;
 
   get startDate(): Date | null {
     if (this.items.length) {

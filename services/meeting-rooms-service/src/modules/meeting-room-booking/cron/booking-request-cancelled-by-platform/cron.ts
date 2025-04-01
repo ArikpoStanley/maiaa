@@ -26,12 +26,12 @@ export class BookingRequestCancelledByPlatformCron {
   }
 
   private async cancellBookingRequestInWaitingForVendorApprovalState() {
-    await this.repository.findAllWaitingForVendorApprovalStatusAndUpdatedBefore(
+    await this.repository.cancellBookingRequestInWaitingForVendorApprovalState(
       this.supperAdminResponseTimeForVendorApproval,
     );
   }
 
   private async cancellBookingRequestInWaitingForPaymentState() {
-    await this.repository.findAllWaitingForPaymentWithExpiredPaymentTime();
+    await this.repository.cancellBookingRequestInWaitingForPaymentState();
   }
 }

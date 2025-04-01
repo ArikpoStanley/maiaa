@@ -23,7 +23,10 @@ export class StateMachineManager {
 
     switch (bookingRequest.status) {
       case BookingRequestStatus.WAITING_FOR_VENDOR_APPROVAL: {
-        retVal = new WaitingForVendorApprovalState(bookingRequest);
+        retVal = new WaitingForVendorApprovalState(
+          bookingRequest,
+          this.paymentService,
+        );
         break;
       }
       case BookingRequestStatus.WAITING_FOR_PAYMENT: {

@@ -29,6 +29,7 @@ import { MeetingRoomsModule } from '../meeting-rooms/meeting-rooms.module';
     BookingRequestService,
     BookingRequestCancelledByPlatformCron,
   ],
+  exports: [BookingRequestService],
   controllers: [BookingRequestController],
 })
 export class MeetingRoomBookingModule {}

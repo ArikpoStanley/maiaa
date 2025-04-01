@@ -1,7 +1,7 @@
 export interface BookingRequestCancelledByPlatformResitory {
-  findAllWaitingForVendorApprovalStatusAndUpdatedBefore(
+  cancellBookingRequestInWaitingForVendorApprovalState(
     numberOfDays: number,
   ): Promise<void>;
 
-  findAllWaitingForPaymentWithExpiredPaymentTime(): Promise<void>;
+  cancellBookingRequestInWaitingForPaymentState(): Promise<void>;
 }

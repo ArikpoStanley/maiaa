@@ -44,4 +44,12 @@ export class TypeORMBookingRequestRepository
     }
     return qb.getMany();
   }
+
+  async findOneByPaymentLinkId(
+    paymentLinkId: string,
+  ): Promise<BookingRequest | null> {
+    return this.bookingRequestRepository.findOne({
+      where: { stripePaymentLink: paymentLinkId },
+    });
+  }
 }
