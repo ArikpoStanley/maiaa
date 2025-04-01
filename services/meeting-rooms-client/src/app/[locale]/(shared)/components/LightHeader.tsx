@@ -6,7 +6,6 @@ import { useRouter } from 'next/navigation';
 import { LoggedInDropdown } from '@/app/[locale]/(shared)/components/LoggedInDropdown';
 import { NotLoggedInDropdown } from '@/app/[locale]/(shared)/components/NotLoggedInDropdown';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Button } from '@/app/[locale]/(shared)/components/Button';
 import { IconButton } from '@/app/[locale]/(shared)/components/IconButton';
 import { Avatar } from '@/app/[locale]/(shared)/components/Avatar';

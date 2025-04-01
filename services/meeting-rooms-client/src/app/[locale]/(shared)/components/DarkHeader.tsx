@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { Button } from '@/app/[locale]/(shared)/components/Button';
 import React, { useContext, useState } from 'react';
 import { useTranslation } from 'react-i18next';
