@@ -18,7 +18,6 @@ import { LanguageContext } from '@/app/[locale]/(shared)/providers/LanguageProvi
 
 export const SearchModal = () => {
   const { isSearchModalOpen, location, date, numberOfGuests, setIsSearchModalOpen } = useContext(SearchContext);
-  const ref = React.useRef<HTMLButtonElement>(null);
 
   const { t } = useTranslation();
   const router = useRouter();
@@ -69,7 +68,7 @@ export const SearchModal = () => {
               <MobileWhere />
               <MobileWhen />
               <MobileHowMany />
-              <Button ref={ref} onClick={onSearch} className={'mt-4'} fluid label={t('common:search.search')} />
+              <Button onClick={onSearch} className={'mt-4'} fluid label={t('common:search.search')} />
             </DialogContent>
           </DialogPanel>
         </div>

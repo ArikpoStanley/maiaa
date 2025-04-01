@@ -3,7 +3,6 @@ import { FiltersModal } from '@/app/[locale]/browse/components/FiltersModal';
 import { SearchParams } from '@/app/[locale]/browse/types/search-params';
 import { searchMeetingRooms } from '@/data/apis/search-meeting-rooms';
 import { BrowsePageHeader } from '@/app/[locale]/browse/components/BrowsePageHeader';
-import { BrowsePageSubHeader } from '@/app/[locale]/browse/components/BrowsePageSubHeader';
 import { NoResults } from '@/app/[locale]/browse/components/NoResults';
 import { getPriceDistribution } from '@/data/apis/get-price-distribution';
 

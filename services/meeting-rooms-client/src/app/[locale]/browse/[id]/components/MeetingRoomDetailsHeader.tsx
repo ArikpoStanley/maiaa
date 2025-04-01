@@ -18,7 +18,7 @@ export const MeetingRoomDetailsHeader = ({ title, activeSection, onChangeSection
 
   return (
     <header className="px-10 py-5 flex justify-between text-strong bg-white items-center">
-      <p className="text-display-xs mr-5 truncate">{title}</p>
+      <p className="text-display-xs mr-5 leading-8 truncate">{title}</p>
 
       <div 
         className="flex gap-2 overflow-x-auto flex-shrink flex-grow" 
