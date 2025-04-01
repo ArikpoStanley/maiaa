@@ -33,7 +33,7 @@ export const HeaderDark = () => {
         <div className="flex justify-between items-center">
           <div className="flex items-center">
             <Link href="/" className="mr-10 mb-1.5 focus-visible:outline-nebula-400">
-              <Image src={`/images/logo_dark.svg`} width={98} height={18} alt={'maiaa logo'} />
+              <img src={`/images/logo_dark.svg`} width={98} height={18} alt={'maiaa logo'} />
             </Link>
 
             <DesktopSearch />
