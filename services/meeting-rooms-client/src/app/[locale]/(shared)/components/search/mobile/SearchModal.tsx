@@ -45,7 +45,7 @@ export const SearchModal = () => {
   };
 
   return (
-    <Dialog open={isSearchModalOpen} onClose={closeModal} className="relative z-10 animate-fade-in">
+    <Dialog open={isSearchModalOpen} onClose={closeModal} className="relative z-50 animate-fade-in">
       <DialogBackdrop transition className="fixed inset-0 bg-slate-900 bg-opacity-50" />
       <div className="fixed inset-0 z-10 w-screen overflow-y-auto">
         <div className="flex min-h-full items-end justify-center text-center sm:items-center">
