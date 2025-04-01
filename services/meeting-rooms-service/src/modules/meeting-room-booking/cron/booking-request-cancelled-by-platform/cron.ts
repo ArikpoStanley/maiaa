@@ -15,7 +15,7 @@ export class BookingRequestCancelledByPlatformCron {
   ) {
     this.supperAdminResponseTimeForVendorApproval =
       this.configService.getOrThrow(
-        'SUPER_ADMIN_RESPONSE_TIME_FOR_VENDOR_APPROVAL',
+        'SUPER_ADMIN_RESPONSE_TIME_FOR_VENDOR_APPROVAL_IN_HOURS',
       );
   }
 
@@ -26,12 +26,8 @@ export class BookingRequestCancelledByPlatformCron {
   }
 
   private async cancellBookingRequestInWaitingForVendorApprovalState() {
-    const bookingRequestUpdateDate = new Date(
-      new Date().getTime() - this.supperAdminResponseTimeForVendorApproval,
-    );
-
     await this.repository.findAllWaitingForVendorApprovalStatusAndUpdatedBefore(
-      bookingRequestUpdateDate,
+      this.supperAdminResponseTimeForVendorApproval,
     );
   }
 

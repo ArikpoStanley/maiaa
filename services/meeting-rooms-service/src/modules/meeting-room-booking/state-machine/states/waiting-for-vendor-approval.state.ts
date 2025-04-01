@@ -1,8 +1,26 @@
+import { BadRequestException } from '@nestjs/common';
 import { PricingCalculator } from '../../../pricing/pricing-calculator';
 import { BookingRequestStatus } from '../../booking-request-status.enum';
 import { BookingRequestState } from './booking-request.state';
 
+import { plainToInstance } from 'class-transformer';
+import { IsString, IsBoolean, IsNotEmpty, validateSync } from 'class-validator';
+import { ToBoolean } from '../../../../config/utils';
+
+export class WaitingForVendorApprovalStateExecute {
+  @IsBoolean()
+  @IsNotEmpty()
+  @ToBoolean()
+  vendorApproval: boolean;
+
+  @IsString()
+  userId: string;
+}
+
 export class WaitingForVendorApprovalState extends BookingRequestState {
+  public status: BookingRequestStatus =
+    BookingRequestStatus.WAITING_FOR_VENDOR_APPROVAL;
+
   isAutomatedState(): boolean {
     return false;
   }
@@ -10,14 +28,41 @@ export class WaitingForVendorApprovalState extends BookingRequestState {
     return false;
   }
 
-  onStateEnter(payload: any): Promise<void> {
-    throw new Error('Method not implemented.');
-  }
-  onStateExit(payload: any): Promise<void> {
-    throw new Error('Method not implemented.');
+  async onStateEnter(
+    payload: WaitingForVendorApprovalStateExecute,
+  ): Promise<void> {
+    if (!payload) {
+      throw new BadRequestException(
+        '[WaitingForVendorApprovalState] - onStateEnter - invalid payload',
+      );
+    }
+
+    const parsedPayload = plainToInstance(
+      WaitingForVendorApprovalStateExecute,
+      payload,
+      {
+        enableImplicitConversion: true,
+      },
+    );
+
+    const errors = validateSync(parsedPayload, {
+      skipMissingProperties: false,
+    });
+
+    if (errors.length > 0) {
+      throw new BadRequestException(
+        `[WaitingForVendorApprovalState] - onStateEnter - ${errors.toString()}`,
+      );
+    }
   }
 
-  async execute(payload: { vendorApproval: boolean }): Promise<void> {
+  async onStateExit(
+    payload: WaitingForVendorApprovalStateExecute,
+  ): Promise<void> {
+    console.log('[WaitingForVendorApprovalState] - onStateExit');
+  }
+
+  async execute(payload: WaitingForVendorApprovalStateExecute): Promise<void> {
     if (payload.vendorApproval) {
       const pricingCalculator: PricingCalculator = new PricingCalculator();
       const totalPrice = pricingCalculator.calculatePrice(this.bookingRequest);
@@ -28,7 +73,7 @@ export class WaitingForVendorApprovalState extends BookingRequestState {
     }
   }
 
-  async rollback(payload: any): Promise<void> {
+  async rollback(payload: WaitingForVendorApprovalStateExecute): Promise<void> {
     console.log('[WaitingForVendorApprovalState] - rollback');
   }
 }

@@ -7,7 +7,8 @@ export const findAllAndDelete = async (repository: any) => {
 };
 
 export const getDayOfWeek = (date: Date, timeZone: string = 'en-US') => {
-  return date.toLocaleDateString(timeZone, { weekday: 'long' });
+  const dayOfWeek = date.toLocaleDateString(timeZone, { weekday: 'long' });
+  return dayOfWeek;
 };
 
 export const convertTo24Hour = (timeStr: string): number => {
@@ -16,9 +17,9 @@ export const convertTo24Hour = (timeStr: string): number => {
 
   if (!minutes) minutes = 0; // Default to 0 minutes if not provided
 
-  if (modifier.toLowerCase() === 'pm' && hours !== 12) {
+  if (modifier?.toLowerCase() === 'pm' && hours !== 12) {
     hours += 12; // Convert PM times except 12 PM
-  } else if (modifier.toLowerCase() === 'am' && hours === 12) {
+  } else if (modifier?.toLowerCase() === 'am' && hours === 12) {
     hours = 0; // Convert 12 AM to 00:00
   }
 
@@ -31,13 +32,31 @@ export const createDateObject = (day: string, startTime: string): Date => {
 
   if (!minutes) minutes = 0; // Default minutes to 0 if not provided
 
-  if (modifier.toLowerCase() === 'pm' && hours !== 12) {
+  if (modifier?.toLowerCase() === 'pm' && hours !== 12) {
     hours += 12; // Convert PM times except 12 PM
-  } else if (modifier.toLowerCase() === 'am' && hours === 12) {
+  } else if (modifier?.toLowerCase() === 'am' && hours === 12) {
     hours = 0; // Convert 12 AM to 00:00
   }
 
   return new Date(
     `${day}T${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:00Z`,
   );
+};
+
+export const formatDateToYMD = (date = new Date()) => {
+  const yyyy = date.getFullYear();
+  const mm = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+  const dd = String(date.getDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+};
+
+export const formatTimeTo12Hour = (date = new Date()) => {
+  let hours = date.getHours();
+  const minutes = String(date.getMinutes()).padStart(2, '0');
+  const ampm = hours >= 12 ? 'pm' : 'am';
+
+  hours = hours % 12;
+  hours = hours ? hours : 12; // the hour '0' should be '12'
+
+  return `${hours}:${minutes}${ampm}`;
 };

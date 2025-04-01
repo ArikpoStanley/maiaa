@@ -22,7 +22,10 @@ export class TypeORMBookingRequestRepository
   }
 
   findOneById(bookingRequestId: string): Promise<BookingRequest | null> {
-    return this.bookingRequestRepository.findOneBy({ id: bookingRequestId });
+    return this.bookingRequestRepository.findOne({
+      where: { id: bookingRequestId },
+      relations: ['meetingRoom'],
+    });
   }
 
   async findAllByMeetingRoomIdAndStatus(

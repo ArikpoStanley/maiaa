@@ -1,9 +1,7 @@
-import { BookingRequest } from '../../booking-request.model';
-
 export interface BookingRequestCancelledByPlatformResitory {
   findAllWaitingForVendorApprovalStatusAndUpdatedBefore(
-    updateDate: Date,
-  ): Promise<BookingRequest[]>;
+    numberOfDays: number,
+  ): Promise<void>;
 
   findAllWaitingForPaymentWithExpiredPaymentTime(): Promise<void>;
 }

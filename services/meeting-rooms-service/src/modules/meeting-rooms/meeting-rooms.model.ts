@@ -129,7 +129,7 @@ export class MeetingRoom {
     from: string;
     to: string;
   } {
-    const upperDay = day.toUpperCase() as Weekday;
+    const upperDay = day?.toUpperCase() as Weekday;
 
     if (!(upperDay in Weekday)) {
       return { available: false, from: '', to: '' };

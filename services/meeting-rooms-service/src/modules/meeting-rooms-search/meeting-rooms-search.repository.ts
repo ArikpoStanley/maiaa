@@ -193,7 +193,9 @@ export class TypeORMMeetingRoomsSearchRepository
         'cancellationPolicy',
         'cancellationPolicy.name IN (:...cancellationPolicyNames)',
         {
-          cancellationPolicyNames: Array.isArray(filterInput?.cancellationPolicy)
+          cancellationPolicyNames: Array.isArray(
+            filterInput?.cancellationPolicy,
+          )
             ? filterInput.cancellationPolicy
             : [filterInput.cancellationPolicy],
         },

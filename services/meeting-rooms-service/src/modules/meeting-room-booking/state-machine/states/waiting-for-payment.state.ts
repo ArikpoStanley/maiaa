@@ -3,7 +3,27 @@ import { BookingRequestStatus } from '../../booking-request-status.enum';
 import { BookingRequest } from '../../booking-request.model';
 import { BookingRequestState } from './booking-request.state';
 
+import { plainToInstance } from 'class-transformer';
+import { IsString, IsBoolean, IsNotEmpty, validateSync } from 'class-validator';
+import { ToBoolean } from '../../../../config/utils';
+import { BadRequestException } from '@nestjs/common';
+
+export class WaitingForPaymentStatePayload {
+  @IsBoolean()
+  @IsNotEmpty()
+  @ToBoolean()
+  initiatePayment: boolean;
+
+  @IsString()
+  paymentIntentId?: string;
+
+  @IsString()
+  userId: string;
+}
+
 export class WaitingForPaymentState extends BookingRequestState {
+  public status: BookingRequestStatus =
+    BookingRequestStatus.WAITING_FOR_PAYMENT;
   private paymentService: StripePaymentService;
 
   constructor(
@@ -21,17 +41,37 @@ export class WaitingForPaymentState extends BookingRequestState {
     return false;
   }
 
-  onStateEnter(payload: any): Promise<void> {
-    throw new Error('Method not implemented.');
-  }
-  onStateExit(payload: any): Promise<void> {
-    throw new Error('Method not implemented.');
+  async onStateEnter(payload: WaitingForPaymentStatePayload): Promise<void> {
+    if (!payload) {
+      throw new BadRequestException(
+        '[WaitingForPaymentState] - onStateEnter - invalid payload',
+      );
+    }
+
+    const parsedPayload = plainToInstance(
+      WaitingForPaymentStatePayload,
+      payload,
+      {
+        enableImplicitConversion: true,
+      },
+    );
+
+    const errors = validateSync(parsedPayload, {
+      skipMissingProperties: false,
+    });
+
+    if (errors.length > 0) {
+      throw new BadRequestException(
+        `[WaitingForPaymentState] - onStateEnter - ${errors.toString()}`,
+      );
+    }
   }
 
-  async execute(payload: {
-    initiatePayment: boolean;
-    paymentIntentId?: string;
-  }) {
+  async onStateExit(_payload: WaitingForPaymentStatePayload): Promise<void> {
+    console.log('[WaitingForPaymentState] - onStateExit');
+  }
+
+  async execute(payload: WaitingForPaymentStatePayload) {
     if (payload.initiatePayment) {
       try {
         //TODO: I need to check if client has stripe-customer-id, if not we first need to create stripe-customer for this client which will require update user on idms-service..
@@ -39,8 +79,8 @@ export class WaitingForPaymentState extends BookingRequestState {
 
         //TODO: add types for StripePaymentIntent
         const paymentIntent = await this.paymentService.createPaymentIntent({
-          amount: this.bookingRequest.totalPrice * 100,
-          currency: 'usd',
+          amount: this.bookingRequest.totalPrice.amount * 100,
+          currency: this.bookingRequest.totalPrice.currency,
           metadata: { bookingRequestId: this.bookingRequest.id },
         });
         // return paymentIntent.client_secret; //TODO: should I store this in database??
@@ -72,7 +112,7 @@ export class WaitingForPaymentState extends BookingRequestState {
     }
   }
 
-  async rollback(payload: any): Promise<void> {
-    throw new Error('Method not implemented.');
+  async rollback(_payload: WaitingForPaymentStatePayload): Promise<void> {
+    console.log('[WaitingForPaymentState] - rollback');
   }
 }

@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const CreateBookingRequestDTOSchema = z.object({
   meetingRoomId: z.string(),
-  commentsAndRequestForEvent: z.string(),
+  commentsAndRequestForEvent: z.string().optional(),
 
   // for each day there will be one element in array
   bookingRquestItems: z.array(
@@ -14,7 +14,7 @@ export const CreateBookingRequestDTOSchema = z.object({
       eventType: z.string(),
       pricingPlanId: z.string(), // pricing plan for that day
       pricingPlanConfiguration: z.object({}), //TODO: don't know now how this will be modeled
-      commentsAndSpecialRequests: z.string(),
+      commentsAndSpecialRequests: z.string().optional(),
       addOns: z.array(
         z.object({
           id: z.string(),
@@ -38,7 +38,7 @@ export const CreateBookingRequestDTOSchema = z.object({
         phoneNumber: z.string(),
         email: z.string(),
       })
-      .nullable(),
+      .optional(),
   }),
 });
 

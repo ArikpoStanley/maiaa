@@ -43,7 +43,7 @@ export class BookingRequestItem {
   addOns: BookingRequestItemAddon[];
 
   //TODO: this will be refined as platform progress
-  get price(): number {
+  get price(): { amount: number; currency: string } {
     let retVal = this.pricingPlan.amount; // we will do calculations in payment states of booking flow so we have most accurate conversion
 
     if (this.pricingPlan.type == PricingPlanType.PER_PERSON) {
@@ -58,6 +58,9 @@ export class BookingRequestItem {
       }
       retVal += addOnPrice;
     }
-    return retVal;
+    return {
+      amount: retVal,
+      currency: this.pricingPlan.currency,
+    };
   }
 }

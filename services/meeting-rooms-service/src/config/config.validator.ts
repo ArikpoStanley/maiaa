@@ -72,7 +72,7 @@ class EnvironmentVariables {
 
   @IsNumber()
   @Min(0)
-  SUPER_ADMIN_RESPONSE_TIME_FOR_VENDOR_APPROVAL: number;
+  SUPER_ADMIN_RESPONSE_TIME_FOR_VENDOR_APPROVAL_IN_HOURS: number;
 
   @IsNumber()
   @Min(1)
@@ -94,7 +94,7 @@ const defaultEnvironmentVariables: EnvironmentVariables = {
   IDMS_BASE_URL: 'http://localhost:4000',
   BASE_PLATFORM_CURRENCY: 'DKK',
   STRIPE_API_KEY: 'sandbox_key',
-  SUPER_ADMIN_RESPONSE_TIME_FOR_VENDOR_APPROVAL: 2 * 24 * 60 * 60 * 1000,
+  SUPER_ADMIN_RESPONSE_TIME_FOR_VENDOR_APPROVAL_IN_HOURS: 2 * 24,
   MAX_NUMER_OF_BOOKING_DAYS: 4,
 };
 

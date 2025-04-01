@@ -1,3 +1,4 @@
+import { BadRequestException } from '@nestjs/common';
 import { BookingRequest } from '../../meeting-room-booking/booking-request.model';
 
 //TODO: refine logic in future
@@ -8,23 +9,39 @@ export class PricingCalculator {
     this.rules = rules ?? [];
   }
 
-  calculatePrice(bookingRequest: BookingRequest): number {
-    let basePrice = this.calculateBasePrice(bookingRequest);
+  calculatePrice(bookingRequest: BookingRequest): {
+    amount: number;
+    currency: string;
+  } {
+    let { basePrice, currency } = this.calculateBasePrice(bookingRequest);
 
     for (const rule of this.rules) {
       if (this.isRuleApplicable(rule, bookingRequest)) {
         basePrice = this.applyRule(rule, basePrice, bookingRequest);
       }
     }
-    return basePrice;
+    return {
+      amount: basePrice,
+      currency,
+    };
   }
 
-  private calculateBasePrice(bookingRequest: BookingRequest): number {
+  private calculateBasePrice(bookingRequest: BookingRequest): {
+    basePrice: number;
+    currency: string;
+  } {
     let basePrice = 0;
+    let currency = '';
     for (const bookingRequestItem of bookingRequest.items) {
-      basePrice += bookingRequestItem.price;
+      basePrice += bookingRequestItem.price.amount;
+      if (currency && currency != bookingRequestItem.price.currency) {
+        throw new BadRequestException(
+          '[PricingCalculator] - mixing currencies',
+        );
+      }
+      currency = bookingRequestItem.price.currency;
     }
-    return basePrice;
+    return { basePrice, currency };
   }
 
   private isRuleApplicable(rule: any, bookingRequest: BookingRequest): boolean {

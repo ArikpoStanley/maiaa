@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ForbiddenException,
   Inject,
   Injectable,
   NotFoundException,
@@ -174,10 +175,11 @@ export class BookingRequestService {
       const prevDate = bookingRequestItemDates[i - 1];
       const currentDate = bookingRequestItemDates[i];
 
-      const differenceInDays =
-        (currentDate.getTime() - prevDate.getTime()) / (1000 * 60 * 60 * 24);
+      const differenceInDays = Math.floor(
+        (currentDate.getTime() - prevDate.getTime()) / (1000 * 60 * 60 * 24),
+      );
 
-      if (differenceInDays !== 1) {
+      if (differenceInDays > 1) {
         throw new BadRequestException(
           'Booking request must specify consecutive days for booking',
         );
@@ -236,13 +238,12 @@ export class BookingRequestService {
     newBookingRequestItem: BookingRequestItem,
     bookingRequestItemPayload: CreateBookingRequestDTO['bookingRquestItems'][0],
   ): BookingRequestItem {
-    if (meetingRoom.capacity > bookingRequestItemPayload.guests) {
+    if (meetingRoom.capacity < bookingRequestItemPayload.guests) {
       throw new BadRequestException(
         `[BookingRequestService] number of guests (${bookingRequestItemPayload.guests} can not be larged then meeting room capacity ${meetingRoom.capacity})`,
       );
     }
     newBookingRequestItem.guests = bookingRequestItemPayload.guests;
-
     return newBookingRequestItem;
   }
 
@@ -392,6 +393,7 @@ export class BookingRequestService {
 
   async update(
     bookingRequestId: string,
+    userId: string,
     payload: any,
   ): Promise<BookingRequest> {
     const bookingRequest =
@@ -401,8 +403,18 @@ export class BookingRequestService {
         `[BookingRequestService] - update - booking request with id ${bookingRequestId} not found`,
       );
     }
+
+    const isUserAllowedToEditBookingRequest =
+      bookingRequest.allowedToEdit.includes(userId);
+    if (!isUserAllowedToEditBookingRequest) {
+      throw new ForbiddenException(
+        `[BookingRequestService] - update - user with id ${userId} is not allowed to change booking request with id ${bookingRequestId}`,
+      );
+    }
+
     const currentState = this.stateMachineManager.loadState(bookingRequest);
     const newState = await this.stateMachineManager.execute(
+      userId,
       currentState,
       payload,
     );

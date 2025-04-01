@@ -39,8 +39,11 @@ export class BookingRequest extends AuthorshipMixin(BaseEntity) {
   })
   status: BookingRequestStatus;
 
-  @Column({ type: 'numeric', nullable: true }) //TODO: will be calculated when booking request is created
-  totalPrice: number;
+  @Column({ type: 'jsonb', nullable: true }) //TODO: will be calculated when booking request is created
+  totalPrice: {
+    amount: number;
+    currency: string;
+  };
 
   @Column('jsonb')
   history: BookingRequestHistoryItem[];
@@ -48,8 +51,8 @@ export class BookingRequest extends AuthorshipMixin(BaseEntity) {
   @Column('jsonb')
   additionalInformations: BookingRequestAdditionalInformations;
 
-  @Column()
-  commentsAndRequestForEvent: string;
+  @Column({ nullable: true })
+  commentsAndRequestForEvent?: string;
 
   get startDate(): Date | null {
     if (this.items.length) {

@@ -8,8 +8,9 @@ import { BookingRequestRepository } from '../booking-request.repository.interfac
 import { BookingRequestStatus } from '../booking-request-status.enum';
 import { WaitingForVendorApprovalState } from './states/waiting-for-vendor-approval.state';
 import { WaitingForPaymentState } from './states/waiting-for-payment.state';
-import { BookingRequestHistoryItem } from '../history/booking-request-history.interface';
 import { StripePaymentService } from '../../../modules/payment/stripe-payment.service';
+import { CanceledByPlatformState } from './states/canceled-by-platform.state';
+import { CanceledByVendorState } from './states/canceled-by-vendor.state';
 
 export class StateMachineManager {
   constructor(
@@ -32,6 +33,14 @@ export class StateMachineManager {
         );
         break;
       }
+      case BookingRequestStatus.CANCELED_BY_PLATFORM: {
+        retVal = new CanceledByPlatformState(bookingRequest);
+        break;
+      }
+      case BookingRequestStatus.CANCELED_BY_VENDOR: {
+        retVal = new CanceledByVendorState(bookingRequest);
+        break;
+      }
       default: {
         throw new NotImplementedException('not implemented');
       }
@@ -40,6 +49,7 @@ export class StateMachineManager {
   }
 
   async execute(
+    userId: string,
     startState: BookingRequestState,
     payload: any,
   ): Promise<BookingRequestState> {
@@ -54,29 +64,52 @@ export class StateMachineManager {
       if (currentState.isFinalState()) {
         break;
       }
+      const payloadWithUserId = {
+        userId,
+        ...payload,
+      };
       try {
-        await currentState.execute(payload);
+        await currentState.onStateEnter(payloadWithUserId);
+        await currentState.execute(payloadWithUserId);
+        await currentState.onStateExit(payloadWithUserId);
+
         const updatedBookingRequest = currentState.getBookingRequest();
+        updatedBookingRequest.updatedAt = new Date();
+        updatedBookingRequest.updatedBy = userId;
         const nextState = this.loadState(updatedBookingRequest);
-        //TODO: create history event
+        this.updateBookingRequestHistoryWithStateTransition(
+          userId,
+          currentState.status,
+          nextState.status,
+          updatedBookingRequest,
+          payload,
+        );
         await this.bookingRequestRepository.update(updatedBookingRequest);
+
         shouldExecute = nextState.isAutomatedState();
         currentState = nextState;
       } catch (error) {
         shouldExecute = false;
-        await currentState.rollback(payload);
+        await currentState.rollback(payloadWithUserId);
         throw new InternalServerErrorException(error);
       }
     }
     return currentState;
   }
 
-  private updateBookingRequestHistory(
+  private updateBookingRequestHistoryWithStateTransition(
+    userId: string,
+    currentStateStatus: BookingRequestStatus,
+    nextStateStatus: BookingRequestStatus,
     bookingRequest: BookingRequest,
-    historyEvent: BookingRequestHistoryItem,
+    payload: any,
   ) {
-    throw new NotImplementedException(
-      '[StateMachineManager] - updateBookingRequestHistory',
-    );
+    bookingRequest.history.push({
+      dateTime: new Date(),
+      actorId: userId,
+      oldStatus: currentStateStatus,
+      newStatus: nextStateStatus,
+      actionPayload: { ...payload, message: 'state transition' },
+    });
   }
 }
