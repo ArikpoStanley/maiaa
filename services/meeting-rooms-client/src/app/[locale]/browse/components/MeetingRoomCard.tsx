@@ -34,7 +34,7 @@ export const MeetingRoomCard = ({ meetingRoom, disableArrows = false }: Props) =
       <div className="mt-[18px] flex justify-between items-center">
         <p
           onClick={() => router.push('/browse/' + meetingRoom.id)}
-          className="text-strong hover:cursor-pointer text-display-xs font-medium"
+          className="text-strong leading-8 hover:cursor-pointer text-display-xs font-medium overflow-hidden whitespace-nowrap"
         >
           {meetingRoom.title}
         </p>

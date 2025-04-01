@@ -47,7 +47,7 @@ export const MeetingRoomDetailsMobile = () => {
         <Gallery isOpen={isGalleryOpen} close={() => setIsGalleryOpen(false)} images={GALLERY_IMAGES} />
         <img src="/images/background.webp" alt="map" className="w-full h-[268px]" />
         <IconButton
-          className="absolute right-[159px] bottom-4 border-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-nebula-400"
+          className="absolute right-[146px] px-2 bottom-4 border-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-nebula-400"
           icon={<HeartIcon />}
           fill="white"
           size="lg"
@@ -55,7 +55,7 @@ export const MeetingRoomDetailsMobile = () => {
           buttonType="stroke"
         />
         <Button
-          className="absolute right-5 bottom-4 border-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-nebula-400"
+          className="absolute right-5 bottom-4 border-none pl-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-nebula-400"
           size="lg"
           onClick={() => setIsGalleryOpen(true)}
           buttonType="stroke"

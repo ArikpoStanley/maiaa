@@ -42,7 +42,7 @@ export const SearchModal = () => {
       numberOfGuests: numberOfGuests > 0 ? numberOfGuests.toString() : undefined
     });
 
-    router.push(`browse/?${query}`);
+    router.push(`/browse/?${query}`);
   };
 
   return (
