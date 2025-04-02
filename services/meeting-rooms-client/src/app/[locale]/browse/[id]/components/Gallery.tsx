@@ -11,7 +11,7 @@ import { ChevronLeftIcon } from '@/app/[locale]/(shared)/icons/ChevronLeftIcon';
 import { CloseIcon } from '@/app/[locale]/(shared)/icons/CloseIcon';
 import { useRef, useState } from 'react';
 import { GalleryImage } from '../types/gallery.type';
-
+import { useIsMobile } from '@/app/[locale]/(shared)/hooks/useIsMobile';
 interface IProps {
   isOpen: boolean;
   close: () => void;
@@ -21,6 +21,7 @@ interface IProps {
 export const Gallery = ({ isOpen, close, images }: IProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const ref = useRef<ControllerRef>(null);
+  const isMobile = useIsMobile();
 
   return (
     <Lightbox
@@ -50,10 +51,9 @@ export const Gallery = ({ isOpen, close, images }: IProps) => {
         buttonPrev: () => (
           <IconButton
             onClick={() => ref.current?.prev()}
-            size="lg"
             key={`gallery-button-prev-${currentIndex}`}
             className="absolute top-1/2 left-8"
-            buttonType="opacity"
+            buttonType={isMobile ? 'opacity' : 'homepage'}
             icon={<ChevronLeftIcon />}
             fill="white"
           />
@@ -61,10 +61,9 @@ export const Gallery = ({ isOpen, close, images }: IProps) => {
         buttonNext: () => (
           <IconButton
             onClick={() => ref.current?.next()}
-            size="lg"
             key={`gallery-button-next-${currentIndex}`}
             className="absolute top-1/2 right-8"
-            buttonType="opacity"
+            buttonType={isMobile ? 'opacity' : 'homepage'}
             icon={<ChevronRightIcon />}
             fill="white"
           />
@@ -73,9 +72,8 @@ export const Gallery = ({ isOpen, close, images }: IProps) => {
           <IconButton
             onClick={() => ref.current?.close()}
             key="close-button"
-            size="regular"
             className="mt-6 mr-6"
-            buttonType="homepage"
+            buttonType={isMobile ? 'opacity' : 'homepage'}
             icon={<CloseIcon />}
             fill="white"
           />
