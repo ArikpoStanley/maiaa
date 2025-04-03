@@ -387,10 +387,6 @@ export const MeetingRoomDetailsDesktop = () => {
           <CancellationPolicy cancellationPolicy={CancellationPoliciesEnum.Strict} className="desktop:text-body-md" />
         </div>
 
-        <p className="text-display-lg font-medium mb-8 mt-28 text-strong">
-          {t('browse:details.otherSpacesByThisHost')}
-        </p>
-
         <OtherSpaces />
 
         <div className="mt-28">

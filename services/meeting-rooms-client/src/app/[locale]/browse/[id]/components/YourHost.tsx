@@ -27,16 +27,16 @@ const YourHostDesktop = () => {
         <div className="col-span-1 flex flex-col justify-center">
           <p className="text-display-lg font-medium mb-2 text-strong">{t('browse:details.yourHost')}</p>
           <div className="bg-slate-50 w-[570px]">
-            <p className="text-body-xl text-default">
+            <p className="text-body-xl text-default font-light">
               I’m Jane, and I’m here to ensure that our meeting space is as effective and comfortable as possible. I’ve
               designed this environment to foster creativity, collaboration, and clear communication.
             </p>
-            <p className="text-body-xl text-default my-6">
+            <p className="text-body-xl text-default font-light my-6">
               The layout of this room has been thoughtfully arranged to encourage interaction, with all the tools you
               might need at your fingertips—from state-of-the-art technology to simple, comfortable seating. I believe
               that the right setting can make all the difference, and I’m here to help you make the most of it.
             </p>
-            <p className="text-body-xl text-default">
+            <p className="text-body-xl text-default font-light">
               Whether you’re here for a brainstorming session, a strategic planning meeting, or anything in between, my
               goal is to provide an environment where ideas can flow freely and everyone can contribute effectively. If
               there’s anything you need to enhance your experience in this space, just let me know.
@@ -47,7 +47,7 @@ const YourHostDesktop = () => {
                 {t('browse:details.averageResponseTime', { hours: 6 })}
               </p>
             </div>
-            <Button size="lg" buttonType="primary" label={t('browse:details.messageHost')} />
+            <Button buttonType="primary" label={t('browse:details.messageHost')} />
           </div>
         </div>
       </div>

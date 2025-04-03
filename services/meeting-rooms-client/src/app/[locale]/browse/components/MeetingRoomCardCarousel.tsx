@@ -3,7 +3,6 @@ import { IconButton } from '@/app/[locale]/(shared)/components/IconButton';
 import { ChevronRightIcon } from '@/app/[locale]/(shared)/icons/ChevronRightIcon';
 import { ChevronLeftIcon } from '@/app/[locale]/(shared)/icons/ChevronLeftIcon';
 import { useRef, useState } from 'react';
-import { Button } from '@/app/[locale]/(shared)/components/Button';
 import { useTranslation } from 'react-i18next';
 import { useRouter } from 'next/navigation';
 
@@ -21,26 +20,37 @@ export const MeetingRoomCardCarousel = ({ meetingRoomId, images, disableArrows =
 
   const settings = { draggable: false, arrows: false };
 
+  const handleNavigation = () => {
+    router.push('/browse/' + meetingRoomId);
+  };
+
+  const handlePrev = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    sliderRef.current?.slickPrev();
+  };
+
+  const handleNext = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    sliderRef.current?.slickNext();
+  };
+
   return (
-    <div className="relative" onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
+    <div
+      className="relative cursor-pointer"
+      onClick={handleNavigation}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
       <Slider ref={sliderRef} {...settings}>
         {images.map((image, index) => (
           <img key={index} className="cursor-pointer aspect-[4/5]" src={image} alt="meeting-room-image" />
         ))}
       </Slider>
-      <Button
-        className={`absolute right-6 bottom-6 transition-all duration-300 ease-out backdrop-blur-[2.5px] ${
-          isHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-        }`}
-        size="lg"
-        onClick={() => router.push('/browse/' + meetingRoomId)}
-        buttonType="opacity"
-        label={t('browse:meetingRoomCard.viewLocation')}
-      />
+
       <div className="w-full flex justify-between absolute px-3 bottom-[calc(50%-20px)]">
         <IconButton
           buttonType="secondary"
-          onClick={() => sliderRef.current?.slickPrev()}
+          onClick={handlePrev}
           fill="default"
           icon={<ChevronLeftIcon />}
           className={`transition-all border-none duration-300 ease-out focus-visible:outline focus-visible:outline-2 hover:bg-gray-200 ${
@@ -49,7 +59,7 @@ export const MeetingRoomCardCarousel = ({ meetingRoomId, images, disableArrows =
         />
         <IconButton
           buttonType="secondary"
-          onClick={() => sliderRef.current?.slickNext()}
+          onClick={handleNext}
           fill="default"
           icon={<ChevronRightIcon />}
           className={`transition-all border-none duration-300 ease-out focus-visible:outline focus-visible:outline-2 hover:bg-gray-200 ${

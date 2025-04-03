@@ -21,7 +21,7 @@ export const MeetingRoomDetailsHeader = ({ title, activeSection, onChangeSection
       <p className="text-display-xs mr-5 leading-8 truncate">{title}</p>
 
       <div 
-        className="flex gap-2 overflow-x-auto flex-shrink flex-grow" 
+        className="flex gap-2 overflow-x-auto flex-shrink flex-grow justify-center" 
         style={{ 
           scrollbarWidth: 'none', /* Firefox */
           msOverflowStyle: 'none'  /* IE and Edge */

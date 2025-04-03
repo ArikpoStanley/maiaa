@@ -36,6 +36,9 @@ export const Gallery = ({ isOpen, close, images }: IProps) => {
       styles={{
         root: {
           '--yarl__color_backdrop': 'rgba(0, 0, 0, .9)'
+        },
+        slide: {
+          '--yarl__carousel_padding_px': isMobile ? '0px' : '16'
         }
       }}
       thumbnails={{
@@ -50,22 +53,20 @@ export const Gallery = ({ isOpen, close, images }: IProps) => {
       render={{
         buttonPrev: () => (
           <IconButton
+            buttonType="secondary"
             onClick={() => ref.current?.prev()}
-            key={`gallery-button-prev-${currentIndex}`}
-            className="absolute top-1/2 left-8"
-            buttonType={isMobile ? 'opacity' : 'homepage'}
+            fill="default"
             icon={<ChevronLeftIcon />}
-            fill="white"
+            className={`absolute left-1 tablet:left-12 focus-visible:outline focus-visible:outline-2 hover:bg-gray-200`}
           />
         ),
         buttonNext: () => (
           <IconButton
+            buttonType="secondary"
             onClick={() => ref.current?.next()}
-            key={`gallery-button-next-${currentIndex}`}
-            className="absolute top-1/2 right-8"
-            buttonType={isMobile ? 'opacity' : 'homepage'}
+            fill="default"
             icon={<ChevronRightIcon />}
-            fill="white"
+            className={`absolute right-1 tablet:right-12 focus-visible:outline focus-visible:outline-2 hover:bg-gray-200`}
           />
         ),
         buttonClose: () => (
@@ -73,7 +74,7 @@ export const Gallery = ({ isOpen, close, images }: IProps) => {
             onClick={() => ref.current?.close()}
             key="close-button"
             className="mt-6 mr-6"
-            buttonType={isMobile ? 'opacity' : 'homepage'}
+            buttonType="opacity"
             icon={<CloseIcon />}
             fill="white"
           />

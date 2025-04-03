@@ -17,7 +17,11 @@ import { MessagesIcon } from '@/app/[locale]/(shared)/icons/MessagesIcon';
 import { MenuIcon } from '@/app/[locale]/(shared)/icons/MenuIcon';
 import { LanguageIcon } from '@/app/[locale]/(shared)/icons/LanguageIcon';
 
-export const HeaderDark = () => {
+interface IProps {
+  additionalClasses?: string;
+}
+
+export const HeaderDark = ({ additionalClasses }: IProps) => {
   const { t } = useTranslation();
   const { setAuthModalOpen, isUserLoggedIn, authModalOpen } = useContext(AuthenticationContext);
   const { setIsLanguageModalOpen, isLanguageModalOpen } = useContext(LanguageContext);
@@ -28,7 +32,7 @@ export const HeaderDark = () => {
 
   return (
     <>
-      <header className="p-5 bg-white tablet:py-4 tablet:px-8 desktop:pl-10 desktop:pr-6">
+      <header className={`p-5 bg-white tablet:py-4 tablet:px-8 desktop:pl-10 desktop:pr-6 ${additionalClasses}`}>
         <div className="flex justify-between items-center">
           <div className="flex items-center">
             <Link href="/" className="mr-10 mb-1.5 focus-visible:outline-nebula-400">

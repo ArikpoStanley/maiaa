@@ -35,7 +35,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
 export const OTHER_SPACES_BY_THIS_HOST: MeetingRoomType[] = [
   {
     id: '1',
-    title: 'Nice meeting room in Vesterbro',
+    title: 'Nice meeting room in Vesterbro 1',
     description:
       'This modern but classic space is one of the rare jewels in Vesterbro with stylish furniture and good ambient sound.',
     primaryLocation: {
@@ -76,7 +76,7 @@ export const OTHER_SPACES_BY_THIS_HOST: MeetingRoomType[] = [
   },
   {
     id: '2',
-    title: 'Nice meeting room in Vesterbro',
+    title: 'Nice meeting room in Vesterbro 2',
     description:
       'This modern but classic space is one of the rare jewels in Vesterbro with stylish furniture and good ambient sound.',
     primaryLocation: {
@@ -117,7 +117,7 @@ export const OTHER_SPACES_BY_THIS_HOST: MeetingRoomType[] = [
   },
   {
     id: '3',
-    title: 'Nice meeting room in Vesterbro',
+    title: 'Nice meeting room in Vesterbro 3  ',
     description:
       'This modern but classic space is one of the rare jewels in Vesterbro with stylish furniture and good ambient sound.',
     primaryLocation: {
@@ -158,7 +158,7 @@ export const OTHER_SPACES_BY_THIS_HOST: MeetingRoomType[] = [
   },
   {
     id: '4',
-    title: 'Nice meeting room in Vesterbro',
+    title: 'Nice meeting room in Vesterbro 4',
     description:
       'This modern but classic space is one of the rare jewels in Vesterbro with stylish furniture and good ambient sound.',
     primaryLocation: {
@@ -199,7 +199,7 @@ export const OTHER_SPACES_BY_THIS_HOST: MeetingRoomType[] = [
   },
   {
     id: '5',
-    title: 'Nice meeting room in Vesterbro',
+    title: 'Nice meeting room in Vesterbro 5',
     description:
       'This modern but classic space is one of the rare jewels in Vesterbro with stylish furniture and good ambient sound.',
     primaryLocation: {
