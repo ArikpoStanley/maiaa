@@ -58,13 +58,13 @@ export const SubheaderMobile = ({
             </div>
 
             {isOpen && (
-              <div className="absolute left-0 w-screen bg-white shadow-search" style={{ top: '40px' }}>
+              <div className="absolute left-0 w-screen bg-white shadow-search" style={{ top: '39px' }}>
                 <ul className="max-h-[50vh] overflow-y-auto px-6 py-3">
                   {MEETING_ROOM_DETAILS_SECTIONS.filter(section => section.id !== activeSection).map(
                     (section, index, filteredArray) => (
                       <li
                         key={section.id}
-                        className="cursor-pointer hover:bg-slate-100"
+                        className="cursor-pointer"
                         onClick={() => handleSectionChange(section.id)}
                       >
                         <p className="text-body-sm text-strong">{t(section.label)}</p>

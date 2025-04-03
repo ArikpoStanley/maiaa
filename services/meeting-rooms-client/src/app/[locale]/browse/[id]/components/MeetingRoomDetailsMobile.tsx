@@ -108,50 +108,47 @@ export const MeetingRoomDetailsMobile = () => {
     }
   }, [heroImageRef]);
 
-  // // Add observer to detect which section is in view
-  // useEffect(() => {
-  //   const options = {
-  //     threshold: 0.3 // Trigger when 30% of section is visible
-  //   };
+  useEffect(() => {
+    const options = {
+      threshold: 0.1,
+      rootMargin: '-156px 0px 0px 0px'
+    };
 
-  //   const observerCallback: IntersectionObserverCallback = entries => {
-  //     entries.forEach((entry: IntersectionObserverEntry) => {
-  //       if (entry.isIntersecting) {
-  //         setActiveSection(entry.target.id as MeetingRoomDetailsSectionEnum);
-  //       }
-  //     });
-  //   };
+    const observerCallback: IntersectionObserverCallback = entries => {
+      entries.forEach((entry: IntersectionObserverEntry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id as MeetingRoomDetailsSectionEnum);
+        }
+      });
+    };
 
-  //   const observer = new IntersectionObserver(observerCallback, options);
+    const observer = new IntersectionObserver(observerCallback, options);
+    
+    setTimeout(() => {
+      const elements = [
+        overviewSectionRef.current,
+        detailsSectionRef.current,
+        amenitiesSectionRef.current,
+        yourHostSectionRef.current,
+        addOnsSectionRef.current,
+        locationAndHoursSectionRef.current
+      ];
+      
+      elements.forEach(el => {
+        if (el) {
+          observer.observe(el);
+        }
+      });
+    }, 500);
 
-  //   const elements = [
-  //     overviewSectionRef.current,
-  //     detailsSectionRef.current,
-  //     amenitiesSectionRef.current,
-  //     yourHostSectionRef.current,
-  //     addOnsSectionRef.current,
-  //     locationAndHoursSectionRef.current
-  //   ];
-
-  //   elements.forEach(el => {
-  //     if (el) {
-  //       observer.observe(el);
-  //     }
-  //   });
-
-  //   return () => {
-  //     elements.forEach(el => {
-  //       if (el) {
-  //         observer.unobserve(el);
-  //       }
-  //     });
-  //   };
-  // }, []);
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
 
   const handleSectionChange = (section: MeetingRoomDetailsSectionEnum) => {
     setActiveSection(section);
 
-    // Scroll to the selected section
     const sectionRefs: { [key in MeetingRoomDetailsSectionEnum]?: RefObject<HTMLElement | null> } = {
       [MeetingRoomDetailsSectionEnum.Overview]: overviewSectionRef,
       [MeetingRoomDetailsSectionEnum.Details]: detailsSectionRef,
@@ -163,10 +160,11 @@ export const MeetingRoomDetailsMobile = () => {
 
     const targetRef = sectionRefs[section];
     if (targetRef && targetRef.current) {
+      const offset = 156;
       const elementPosition = targetRef.current.getBoundingClientRect().top + window.scrollY;
 
       window.scrollTo({
-        top: elementPosition,
+        top: elementPosition - offset,
         behavior: 'smooth'
       });
     }
@@ -254,13 +252,14 @@ export const MeetingRoomDetailsMobile = () => {
         </div>
       </section>
 
-      <section id={MeetingRoomDetailsSectionEnum.Details} ref={detailsSectionRef}>
-        <img className="w-full h-[268px] mt-12" src="/images/mocks/details-page-img-1.png" alt="img1" />
+      <img className="w-full h-[268px] mt-12" src="/images/mocks/details-page-img-1.png" alt="img1" />
 
-        <div className="my-12 px-5">
-          <Separator type="horizontal" />
-        </div>
-        <img className="my-12" src="/images/mocks/details-page-img-2.png" alt="img2" />
+      <div className="my-12 px-5">
+        <Separator type="horizontal" />
+      </div>
+      <img className="my-12" src="/images/mocks/details-page-img-2.png" alt="img2" />
+
+      <section id={MeetingRoomDetailsSectionEnum.Details} ref={detailsSectionRef}>
         <div className="px-5 ">
           <DescriptionWithHeadline headline={DETAILS_TITLE_1} subtitle={SUBTITLE_1} description={DESCRIPTION_1} />
           <div className="my-12">
@@ -270,12 +269,12 @@ export const MeetingRoomDetailsMobile = () => {
         </div>
       </section>
 
-      <section id={MeetingRoomDetailsSectionEnum.Amenities} ref={amenitiesSectionRef}>
-        <img className="mt-12" src="/images/mocks/details-page-img-3.png" alt="img3" />
-        <div className="px-5">
-          <div className="my-12">
-            <Separator type="horizontal" />
-          </div>
+      <img className="mt-12" src="/images/mocks/details-page-img-3.png" alt="img3" />
+      <div className="px-5">
+        <div className="my-12">
+          <Separator type="horizontal" />
+        </div>
+        <section id={MeetingRoomDetailsSectionEnum.Amenities} ref={amenitiesSectionRef}>
           <p className="text-display-sm font-medium mb-8">{t('browse:details.amenities')}</p>
           <TextWithHeadline
             text={'Audio equipment, Flip chart, Printer, Projector, Smart board, Video equipment, Whiteboard, Wi-Fi'}
@@ -312,8 +311,8 @@ export const MeetingRoomDetailsMobile = () => {
               headline={t('browse:details.experiences')}
             />
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section id={MeetingRoomDetailsSectionEnum.YourHost} ref={yourHostSectionRef}>
         <div className="mt-12">
@@ -321,7 +320,11 @@ export const MeetingRoomDetailsMobile = () => {
         </div>
       </section>
 
-      <section id={MeetingRoomDetailsSectionEnum.AddOns} ref={addOnsSectionRef}>
+      <section 
+        id={MeetingRoomDetailsSectionEnum.AddOns} 
+        ref={addOnsSectionRef}
+        className="min-h-[300px]"
+      >
         <div className="px-5 mt-12">
           <p className="text-display-sm font-medium text-strong mb-8">{t('browse:details.experiences')}</p>
           <Experiences experiences={EXPERIENCES} />
@@ -333,11 +336,11 @@ export const MeetingRoomDetailsMobile = () => {
         </div>
       </section>
 
-      <section id={MeetingRoomDetailsSectionEnum.LocationAndHours} ref={locationAndHoursSectionRef}>
-        <div className="px-5">
-          <div className="my-12">
-            <Separator type="horizontal" />
-          </div>
+      <div className="px-5">
+        <div className="my-12">
+          <Separator type="horizontal" />
+        </div>
+        <section id={MeetingRoomDetailsSectionEnum.LocationAndHours} ref={locationAndHoursSectionRef}>
           <Availability weeklySchedule={WEEKLY_SCHEDULE} />
           <div className="my-12">
             <Separator type="horizontal" />
@@ -363,11 +366,11 @@ export const MeetingRoomDetailsMobile = () => {
           <p className="text-display-sm font-medium text-strong mt-12 mb-8">
             {t('browse:details.otherSpacesByThisHost')}
           </p>
+        </section>
 
-          <OtherSpaces />
-        </div>
-        <div className="border bg-dawn-200 h-[400px] mt-6 flex items-center justify-center">FOOTER (MILESTONE 5)</div>
-      </section>
+        <OtherSpaces />
+      </div>
+      <div className="border bg-dawn-200 h-[400px] mt-6 flex items-center justify-center">FOOTER (MILESTONE 5)</div>
     </div>
   );
 };
