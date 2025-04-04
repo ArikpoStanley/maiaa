@@ -12,6 +12,8 @@ import { CloseIcon } from '@/app/[locale]/(shared)/icons/CloseIcon';
 import { useRef, useState } from 'react';
 import { GalleryImage } from '../types/gallery.type';
 import { useIsMobile } from '@/app/[locale]/(shared)/hooks/useIsMobile';
+import { useOrientation } from '@/app/[locale]/(shared)/hooks/useOrientation';
+
 interface IProps {
   isOpen: boolean;
   close: () => void;
@@ -22,6 +24,9 @@ export const Gallery = ({ isOpen, close, images }: IProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const ref = useRef<ControllerRef>(null);
   const isMobile = useIsMobile();
+  const orientation = useOrientation();
+
+  const isMobilePortrait = isMobile && orientation === 'portrait';
 
   return (
     <Lightbox
@@ -38,7 +43,7 @@ export const Gallery = ({ isOpen, close, images }: IProps) => {
           '--yarl__color_backdrop': 'rgba(0, 0, 0, .9)'
         },
         slide: {
-          '--yarl__carousel_padding_px': isMobile ? '0px' : '16'
+          '--yarl__carousel_padding_px': isMobilePortrait ? '0px' : '16px'
         }
       }}
       thumbnails={{
@@ -57,7 +62,7 @@ export const Gallery = ({ isOpen, close, images }: IProps) => {
             onClick={() => ref.current?.prev()}
             fill="default"
             icon={<ChevronLeftIcon />}
-            className={`absolute left-1 tablet:left-12 focus-visible:outline focus-visible:outline-2 hover:bg-gray-200`}
+            className={`absolute border-none focus-visible:outline focus-visible:outline-2 hover:bg-gray-200 ${isMobilePortrait ? 'left-0' : 'left-12'}`}
           />
         ),
         buttonNext: () => (
@@ -66,7 +71,7 @@ export const Gallery = ({ isOpen, close, images }: IProps) => {
             onClick={() => ref.current?.next()}
             fill="default"
             icon={<ChevronRightIcon />}
-            className={`absolute right-1 tablet:right-12 focus-visible:outline focus-visible:outline-2 hover:bg-gray-200`}
+            className={`absolute border-none focus-visible:outline focus-visible:outline-2 hover:bg-gray-200 ${isMobilePortrait ? 'right-0' : 'right-12'}`}
           />
         ),
         buttonClose: () => (

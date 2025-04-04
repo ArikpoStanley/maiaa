@@ -201,19 +201,21 @@ const OtherSpacesDesktop = () => {
 
   return (
     <div className="mt-28">
-      <div className="flex items-center justify-between">
-        <p className="text-display-lg font-medium mb-8 text-strong">{t('browse:details.otherSpacesByThisHost')}</p>
+      <div className="flex items-center justify-between mb-8">
+        <p className="text-display-lg font-medium text-strong">{t('browse:details.otherSpacesByThisHost')}</p>
         <div className="flex items-center gap-10">
           <IconButton
             disabled={isLeftArrowDisabled}
             icon={<ChevronLeftIcon />}
             fill="white"
+            size="lg"
             onClick={() => scroll('left')}
           />
           <IconButton
             disabled={isRightArrowDisabled}
             icon={<ChevronRightIcon />}
             fill="white"
+            size="lg"
             onClick={() => scroll('right')}
           />
         </div>

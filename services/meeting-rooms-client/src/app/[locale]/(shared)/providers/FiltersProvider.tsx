@@ -132,11 +132,11 @@ export const FiltersProvider = ({ children }: { children: ReactElement }) => {
 
   useEffect(() => {
     const getTotalNumberOfMeetingRoomsForGivenFilter = async () => {
-      console.log('getTotalNumberOfMeetingRoomsForGivenFilter');
       setIsFetchingTotalResults(true);
       const searchParams = getSearchParams();
       if (!searchParams) return;
       const { totalCount } = await getMeetingRooms(searchParams);
+      console.log('totalCount', totalCount);
       setTotalResultsPerCurrentFilters(totalCount);
       setIsFetchingTotalResults(false);
     };

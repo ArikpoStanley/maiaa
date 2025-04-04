@@ -62,7 +62,7 @@ export const MeetingRoomDetailsMobile = () => {
     if (titleElementRef.current) {
       const handleScroll = () => {
         if (titleElementRef.current) {
-          const headerHeight = !isTitleVisible ? 156 : 112;
+          const headerHeight = !isTitleVisible ? 140 : 96;
 
           const titleRect = titleElementRef.current.getBoundingClientRect();
           const visiblePixels = titleRect.bottom - headerHeight;
@@ -86,7 +86,7 @@ export const MeetingRoomDetailsMobile = () => {
 
   useEffect(() => {
     if (heroImageRef.current) {
-      const headerHeight = 72;
+      const headerHeight = 56;
 
       const handleScroll = () => {
         if (heroImageRef.current) {
@@ -111,7 +111,7 @@ export const MeetingRoomDetailsMobile = () => {
   useEffect(() => {
     const options = {
       threshold: 0.1,
-      rootMargin: '-156px 0px 0px 0px'
+      rootMargin: '-140px 0px 0px 0px'
     };
 
     const observerCallback: IntersectionObserverCallback = entries => {
@@ -123,7 +123,7 @@ export const MeetingRoomDetailsMobile = () => {
     };
 
     const observer = new IntersectionObserver(observerCallback, options);
-    
+
     setTimeout(() => {
       const elements = [
         overviewSectionRef.current,
@@ -133,7 +133,7 @@ export const MeetingRoomDetailsMobile = () => {
         addOnsSectionRef.current,
         locationAndHoursSectionRef.current
       ];
-      
+
       elements.forEach(el => {
         if (el) {
           observer.observe(el);
@@ -160,7 +160,7 @@ export const MeetingRoomDetailsMobile = () => {
 
     const targetRef = sectionRefs[section];
     if (targetRef && targetRef.current) {
-      const offset = 156;
+      const offset = 136;
       const elementPosition = targetRef.current.getBoundingClientRect().top + window.scrollY;
 
       window.scrollTo({
@@ -173,7 +173,7 @@ export const MeetingRoomDetailsMobile = () => {
   return (
     <div>
       <div className="sticky top-0 z-50">
-        <HeaderDark additionalClasses="py-4" />
+        <HeaderDark additionalClassesOuter="py-4" additionalClassesInner="h-[24px]" />
       </div>
 
       <div className="relative" ref={heroImageRef}>
@@ -196,11 +196,12 @@ export const MeetingRoomDetailsMobile = () => {
         />
       </div>
 
-      <div className="bg-white sticky z-40" style={{ top: !isHeroImageVisible ? '72px' : 'auto' }}>
+      <div className="bg-white sticky z-40" style={{ top: !isHeroImageVisible ? '56px' : 'auto' }}>
         <SubheaderMobile
           activeSection={activeSection}
           onSectionChange={handleSectionChange}
           shouldShowTitle={!isTitleVisible}
+          isSticky={!isHeroImageVisible}
         />
       </div>
 
@@ -253,13 +254,12 @@ export const MeetingRoomDetailsMobile = () => {
       </section>
 
       <img className="w-full h-[268px] mt-12" src="/images/mocks/details-page-img-1.png" alt="img1" />
-
-      <div className="my-12 px-5">
-        <Separator type="horizontal" />
-      </div>
-      <img className="my-12" src="/images/mocks/details-page-img-2.png" alt="img2" />
-
       <section id={MeetingRoomDetailsSectionEnum.Details} ref={detailsSectionRef}>
+        <div className="my-12 px-5">
+          <Separator type="horizontal" />
+        </div>
+        <img className="my-12" src="/images/mocks/details-page-img-2.png" alt="img2" />
+
         <div className="px-5 ">
           <DescriptionWithHeadline headline={DETAILS_TITLE_1} subtitle={SUBTITLE_1} description={DESCRIPTION_1} />
           <div className="my-12">
@@ -320,11 +320,7 @@ export const MeetingRoomDetailsMobile = () => {
         </div>
       </section>
 
-      <section 
-        id={MeetingRoomDetailsSectionEnum.AddOns} 
-        ref={addOnsSectionRef}
-        className="min-h-[300px]"
-      >
+      <section id={MeetingRoomDetailsSectionEnum.AddOns} ref={addOnsSectionRef} className="min-h-[300px]">
         <div className="px-5 mt-12">
           <p className="text-display-sm font-medium text-strong mb-8">{t('browse:details.experiences')}</p>
           <Experiences experiences={EXPERIENCES} />

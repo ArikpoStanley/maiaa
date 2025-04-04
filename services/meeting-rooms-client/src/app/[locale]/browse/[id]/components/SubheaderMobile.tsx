@@ -10,12 +10,14 @@ interface IProps {
   onSectionChange?: (section: MeetingRoomDetailsSectionEnum) => void;
   activeSection?: MeetingRoomDetailsSectionEnum;
   shouldShowTitle?: boolean;
+  isSticky?: boolean;
 }
 
 export const SubheaderMobile = ({
   onSectionChange,
   activeSection = MeetingRoomDetailsSectionEnum.Overview,
-  shouldShowTitle = false
+  shouldShowTitle = false,
+  isSticky = true
 }: IProps) => {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
@@ -47,8 +49,8 @@ export const SubheaderMobile = ({
   return (
     <>
       {shouldShowTitle && <p className="text-label-sm py-2.5 px-6 text-strong">Nice meeting room in Vesterbro</p>}
-      <div className="h-10 flex w-full bg-white border-y sticky top-0 z-10">
-        <div className="w-1/2 flex items-center px-6 relative" ref={dropdownRef}>
+      <div className={`h-10 flex w-full bg-white border-b sticky top-0 z-10`}>
+        <div className={`w-1/2 flex items-center px-6 relative ${isSticky ? 'border-t' : ''}`} ref={dropdownRef}>
           <div className="w-full">
             <div className="flex items-center justify-between h-full cursor-pointer" onClick={() => setIsOpen(!isOpen)}>
               <span className="text-label-sm text-strong font-medium">{t(activeSectionLabel)}</span>
@@ -62,11 +64,7 @@ export const SubheaderMobile = ({
                 <ul className="max-h-[50vh] overflow-y-auto px-6 py-3">
                   {MEETING_ROOM_DETAILS_SECTIONS.filter(section => section.id !== activeSection).map(
                     (section, index, filteredArray) => (
-                      <li
-                        key={section.id}
-                        className="cursor-pointer"
-                        onClick={() => handleSectionChange(section.id)}
-                      >
+                      <li key={section.id} className="cursor-pointer" onClick={() => handleSectionChange(section.id)}>
                         <p className="text-body-sm text-strong">{t(section.label)}</p>
                         {index < filteredArray.length - 1 && (
                           <div className="my-3">
@@ -82,7 +80,7 @@ export const SubheaderMobile = ({
           </div>
         </div>
         <div className="w-1/2">
-          <Button size="sm" fluid className="rounded-none h-full" label={t('browse:details.sendRequest')} />
+          <Button size="sm" fluid className="rounded-none h-[40px]" label={t('browse:details.sendRequest')} />
         </div>
       </div>
     </>

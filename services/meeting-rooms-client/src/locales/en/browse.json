@@ -6,6 +6,7 @@
   "weFoundPlural": "We found {{number}} locations",
   "weFoundSingular": "We found {{number}} location",
   "noResults": "We couldn’t find any spaces",
+  "noSpacesFound": "No spaces found",
   "noResultsDescription": "Try changing your search options",
   "meetingRoomCard": {
     "from": "From",

@@ -3,7 +3,7 @@ import { Button } from '@/app/[locale]/(shared)/components/Button';
 import { useTranslation } from 'react-i18next';
 import { IconButton } from '@/app/[locale]/(shared)/components/IconButton';
 import { FiltersContext } from '@/app/[locale]/(shared)/providers/FiltersProvider';
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useContext } from 'react';
 import { SearchContext } from '@/app/[locale]/(shared)/providers/SearchProvider';
 import { AuthenticationContext, AuthModalType } from '@/app/[locale]/(shared)/providers/AuthenticationProvider';
 import { MapIcon } from '@/app/[locale]/(shared)/icons/MapIcon';
@@ -23,7 +23,7 @@ export const BrowsePageSubHeader = ({ numberOfResults }: IProps) => {
 
   return (
     <div className={`px-5 max-w-screen-wide mx-auto w-full bg-white ${isModalOpen ? 'z-10' : 'z-30'}`}>
-      <div className="flex pb-4 tablet:pb-7 tablet:pt-3 items-center tablet:items-end justify-between">
+      <div className="flex pb-4 tablet:pb-5 tablet:pt-1 items-center tablet:items-end justify-between">
         <p className="text-default text-label-lg">
           {numberOfResults === 1
             ? t('browse:weFoundSingular', { number: numberOfResults })

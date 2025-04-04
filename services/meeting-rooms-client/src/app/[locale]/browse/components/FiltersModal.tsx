@@ -29,6 +29,23 @@ export const FiltersModal = () => {
     confirmFilters();
   };
 
+  const getLoadingButtonLabel = () => {
+    console.log('totalResultsPerCurrentFilters', totalResultsPerCurrentFilters);
+    if (totalResultsPerCurrentFilters === 0) {
+      return t('browse:noSpacesFound');
+    }
+
+    return totalResultsPerCurrentFilters === 1
+      ? t('browse:filters:showSpacesSingular', {
+          number: isFetchingTotalResults ? '...' : totalResultsPerCurrentFilters
+        })
+      : t('browse:filters:showSpacesPlural', {
+          number: isFetchingTotalResults ? '...' : totalResultsPerCurrentFilters
+        });
+  };
+
+  const loadingButtonLabel = getLoadingButtonLabel();
+
   const filterFooter = (
     <div className="py-4 pl-6 pr-4 border-t flex gap-4 justify-between items-center">
       <p
@@ -47,11 +64,8 @@ export const FiltersModal = () => {
         <LoadingButton
           onClick={showSpacesHandler}
           buttonType="primary"
-          label={
-            totalResultsPerCurrentFilters === 1
-              ? t('browse:filters:showSpacesSingular', { number: isFetchingTotalResults ? '...' : totalResultsPerCurrentFilters })
-              : t('browse:filters:showSpacesPlural', { number: isFetchingTotalResults ? '...' : totalResultsPerCurrentFilters })
-          }
+          disabled={totalResultsPerCurrentFilters === 0}
+          label={loadingButtonLabel}
           isLoading={isFetchingTotalResults}
         />
       </div>
