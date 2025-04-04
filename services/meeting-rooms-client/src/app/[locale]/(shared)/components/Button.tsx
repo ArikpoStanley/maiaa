@@ -24,6 +24,7 @@ export const Button = forwardRef<HTMLButtonElement, IButtonProps>(
       label,
       fluid,
       className,
+      disabled,
       ...rest
     },
     ref
@@ -53,11 +54,16 @@ export const Button = forwardRef<HTMLButtonElement, IButtonProps>(
       }
     });
 
-    const styles = classNames(buttonStyles({ size, buttonType, fluid }), className);
+    let styles = classNames(buttonStyles({ size, buttonType, fluid }), className);
+
+    if (disabled) {
+      styles = classNames(styles, 'pointer-events-none');
+    }
+
     const strokeFill = getIconFill(iconFill);
 
     return (
-      <button {...rest} type={type} className={styles} ref={ref}>
+      <button {...rest} type={type} className={styles} disabled={disabled} ref={ref}>
         {icon && cloneElement(icon as ReactElement<IconProps>, { fill: strokeFill.fill })}
         {label && <span className={`ml-${icon ? '2' : '0'}`}>{label}</span>}
       </button>
