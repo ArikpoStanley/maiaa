@@ -62,7 +62,7 @@ export const Gallery = ({ isOpen, close, images }: IProps) => {
             onClick={() => ref.current?.prev()}
             fill="default"
             icon={<ChevronLeftIcon />}
-            className={`absolute border-none focus-visible:outline focus-visible:outline-2 hover:bg-gray-200 ${isMobilePortrait ? 'left-0' : 'left-12'}`}
+            className={`absolute border-none focus-visible:outline focus-visible:outline-2 hover:bg-gray-200 ${isMobilePortrait ? 'left-1' : 'left-12'}`}
           />
         ),
         buttonNext: () => (
@@ -71,7 +71,7 @@ export const Gallery = ({ isOpen, close, images }: IProps) => {
             onClick={() => ref.current?.next()}
             fill="default"
             icon={<ChevronRightIcon />}
-            className={`absolute border-none focus-visible:outline focus-visible:outline-2 hover:bg-gray-200 ${isMobilePortrait ? 'right-0' : 'right-12'}`}
+            className={`absolute border-none focus-visible:outline focus-visible:outline-2 hover:bg-gray-200 ${isMobilePortrait ? 'right-1' : 'right-12'}`}
           />
         ),
         buttonClose: () => (

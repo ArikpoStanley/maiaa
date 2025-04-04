@@ -159,21 +159,21 @@ export const MeetingRoomDetailsMobile = () => {
     };
 
     const targetRef = sectionRefs[section];
-    if (targetRef && targetRef.current) {
-      const offset = 136;
-      const elementPosition = targetRef.current.getBoundingClientRect().top + window.scrollY;
+    if (!targetRef || !targetRef.current) return;
 
-      window.scrollTo({
-        top: elementPosition - offset,
-        behavior: 'smooth'
-      });
-    }
+    const offset = !isTitleVisible ? 137 : 97;
+    const targetPosition = targetRef.current.getBoundingClientRect().top + window.scrollY;
+
+    window.scrollTo({
+      top: targetPosition - offset,
+      behavior: 'smooth'
+    });
   };
 
   return (
     <div>
       <div className="sticky top-0 z-50">
-        <HeaderDark additionalClassesOuter="py-4" additionalClassesInner="h-[24px]" />
+        <HeaderDark />
       </div>
 
       <div className="relative" ref={heroImageRef}>

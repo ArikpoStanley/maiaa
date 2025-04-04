@@ -115,8 +115,8 @@ export const FiltersProvider = ({ children }: { children: ReactElement }) => {
   // Temporary filter state (used while the filter modal is open)
   const [tempVenuePricingTabs, setTempVenuePricingTabs] = useState<FilterTabType[]>(VENUE_PRICING);
   const [tempLengthTabs, setTempLengthTabs] = useState<FilterTabType[]>(LENGTHS);
-  const [tempMinimumPrice, setTempMinimumPrice] = useState<number>(-1);
-  const [tempMaximumPrice, setTempMaximumPrice] = useState<number>(-1);
+  const [tempMinimumPrice, setTempMinimumPrice] = useState<number>(ABSOLUTE_MIN);
+  const [tempMaximumPrice, setTempMaximumPrice] = useState<number>(ABSOLUTE_MAX);
   const [tempFilterSections, setTempFilterSections] = useState<FilterSectionType[]>(SECTIONS);
   const [totalResultsPerCurrentFilters, setTotalResultsPerCurrentFilters] = useState<number>(0);
 
@@ -136,7 +136,6 @@ export const FiltersProvider = ({ children }: { children: ReactElement }) => {
       const searchParams = getSearchParams();
       if (!searchParams) return;
       const { totalCount } = await getMeetingRooms(searchParams);
-      console.log('totalCount', totalCount);
       setTotalResultsPerCurrentFilters(totalCount);
       setIsFetchingTotalResults(false);
     };
@@ -298,12 +297,19 @@ export const FiltersProvider = ({ children }: { children: ReactElement }) => {
   const resetFilters = () => {
     setFilterKeyword('');
     setVenuePricingTabs(VENUE_PRICING);
+    setTempVenuePricingTabs(VENUE_PRICING);
     setLengthTabs(LENGTHS);
+    setTempLengthTabs(LENGTHS);
     setFilterSections(SECTIONS);
-    setMinimumPrice(priceRange.min);
-    setMaximumPrice(priceRange.max);
-    setTempMinimumPrice(priceRange.min);
-    setTempMaximumPrice(priceRange.max);
+    setTempFilterSections(SECTIONS);
+    setMinimumPrice(ABSOLUTE_MIN);
+    setMaximumPrice(ABSOLUTE_MAX);
+    setTempMinimumPrice(ABSOLUTE_MIN);
+    setTempMaximumPrice(ABSOLUTE_MAX);
+    if (priceRange.max > ABSOLUTE_MAX) {
+      setTempMaximumPrice(ABSOLUTE_MAX);
+      setMaximumPrice(ABSOLUTE_MAX);
+    }
   };
 
   return (

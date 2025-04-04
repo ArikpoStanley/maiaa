@@ -17,12 +17,7 @@ import { MessagesIcon } from '@/app/[locale]/(shared)/icons/MessagesIcon';
 import { MenuIcon } from '@/app/[locale]/(shared)/icons/MenuIcon';
 import { LanguageIcon } from '@/app/[locale]/(shared)/icons/LanguageIcon';
 
-interface IProps {
-  additionalClassesOuter?: string;
-  additionalClassesInner?: string;
-}
-
-export const HeaderDark = ({ additionalClassesOuter, additionalClassesInner }: IProps) => {
+export const HeaderDark = () => {
   const { t } = useTranslation();
   const { setAuthModalOpen, isUserLoggedIn, authModalOpen } = useContext(AuthenticationContext);
   const { setIsLanguageModalOpen, isLanguageModalOpen } = useContext(LanguageContext);
@@ -33,8 +28,8 @@ export const HeaderDark = ({ additionalClassesOuter, additionalClassesInner }: I
 
   return (
     <>
-      <header className={`p-5 bg-white tablet:py-4 tablet:px-8 desktop:pl-10 desktop:pr-6 ${additionalClassesOuter}`}>
-        <div className={`flex justify-between items-center  ${additionalClassesInner}`}>
+      <header className="px-5 py-4 bg-white tablet:pxl-8 desktop:pl-10 desktop:pr-6">
+        <div className="flex justify-between items-center h-6 tablet:h-fit">
           <div className="flex items-center">
             <Link href="/" className="mr-10 mb-1.5 focus-visible:outline-nebula-400">
               <img src={`/images/logo_dark.svg`} width={98} height={18} alt={'maiaa logo'} />

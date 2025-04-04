@@ -30,7 +30,6 @@ export const FiltersModal = () => {
   };
 
   const getLoadingButtonLabel = () => {
-    console.log('totalResultsPerCurrentFilters', totalResultsPerCurrentFilters);
     if (totalResultsPerCurrentFilters === 0) {
       return t('browse:noSpacesFound');
     }
