@@ -79,7 +79,7 @@ export const Gallery = ({ isOpen, close, images }: IProps) => {
             onClick={() => ref.current?.close()}
             key="close-button"
             className="mt-6 mr-6"
-            buttonType="opacity"
+            buttonType="homepage"
             icon={<CloseIcon />}
             fill="white"
           />
