@@ -161,7 +161,18 @@ export const MeetingRoomDetailsMobile = () => {
     const targetRef = sectionRefs[section];
     if (!targetRef || !targetRef.current) return;
 
-    const offset = !isTitleVisible ? 137 : 97;
+    let offset = !isTitleVisible ? 137 : 97;
+
+    const sectionsWithMoreOffset = [
+      MeetingRoomDetailsSectionEnum.Amenities,
+      MeetingRoomDetailsSectionEnum.AddOns,
+      MeetingRoomDetailsSectionEnum.LocationAndHours
+    ];
+
+    if (sectionsWithMoreOffset.includes(section)) {
+      offset += 20;
+    }
+
     const targetPosition = targetRef.current.getBoundingClientRect().top + window.scrollY;
 
     window.scrollTo({
@@ -254,10 +265,11 @@ export const MeetingRoomDetailsMobile = () => {
       </section>
 
       <img className="w-full h-[268px] mt-12" src="/images/mocks/details-page-img-1.png" alt="img1" />
+
+      <div className="my-12 px-5">
+        <Separator type="horizontal" />
+      </div>
       <section id={MeetingRoomDetailsSectionEnum.Details} ref={detailsSectionRef}>
-        <div className="my-12 px-5">
-          <Separator type="horizontal" />
-        </div>
         <img className="my-12" src="/images/mocks/details-page-img-2.png" alt="img2" />
 
         <div className="px-5 ">

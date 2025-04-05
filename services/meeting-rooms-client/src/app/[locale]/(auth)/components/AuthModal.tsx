@@ -27,7 +27,7 @@ export const AuthModal = ({
   showCloseButton
 }: IProps) => {
   return (
-    <Dialog open={isOpen} onClose={onClose} className="relative z-10 animate-fade-in">
+    <Dialog open={isOpen} onClose={onClose} className="relative z-50 animate-fade-in">
       <DialogBackdrop transition className="fixed inset-0 bg-slate-900 bg-opacity-50" />
 
       <div className="fixed inset-0 z-10 w-screen overflow-y-auto">

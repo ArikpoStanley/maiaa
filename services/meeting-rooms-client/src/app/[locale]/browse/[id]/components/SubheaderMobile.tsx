@@ -48,9 +48,9 @@ export const SubheaderMobile = ({
 
   return (
     <>
-      {shouldShowTitle && <p className="text-label-sm py-2.5 px-6 text-strong">Nice meeting room in Vesterbro</p>}
+      {shouldShowTitle && <p className="text-label-sm py-2.5 px-5 text-strong">Nice meeting room in Vesterbro</p>}
       <div className={`h-10 flex w-full bg-white border-b sticky top-0 z-10`}>
-        <div className={`w-1/2 flex items-center px-6 relative ${isSticky ? 'border-t' : ''}`} ref={dropdownRef}>
+        <div className={`w-1/2 flex items-center px-5 relative ${isSticky ? 'border-t' : ''}`} ref={dropdownRef}>
           <div className="w-full">
             <div className="flex items-center justify-between h-full cursor-pointer" onClick={() => setIsOpen(!isOpen)}>
               <span className="text-label-sm text-strong font-medium">{t(activeSectionLabel)}</span>
