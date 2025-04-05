@@ -11,6 +11,7 @@ import { WaitingForPaymentState } from './states/waiting-for-payment.state';
 import { StripePaymentService } from '../../../modules/payment/stripe-payment.service';
 import { CanceledByPlatformState } from './states/canceled-by-platform.state';
 import { CanceledByVendorState } from './states/canceled-by-vendor.state';
+import { ConfirmedState } from './states/confirmed.state';
 
 export class StateMachineManager {
   constructor(
@@ -34,6 +35,10 @@ export class StateMachineManager {
           bookingRequest,
           this.paymentService,
         );
+        break;
+      }
+      case BookingRequestStatus.CONFIRMED: {
+        retVal = new ConfirmedState(bookingRequest);
         break;
       }
       case BookingRequestStatus.CANCELED_BY_PLATFORM: {

@@ -330,6 +330,50 @@ export class TypeORMMeetingRoomsSearchRepository
     return { qb };
   }
 
+  // we are removing meeting rooms from result set if they have
+  // bookingRequestItem with full-day reservation for that day
+  // or if there are 2 bookingRequestItem with half-day reserervations for that day
+  private searchByDate(
+    qb: SelectQueryBuilder<MeetingRoom>,
+    date?: string,
+  ): { qb: SelectQueryBuilder<MeetingRoom> } {
+    if (date) {
+      qb.andWhere(
+        `meetingRoom.id NOT IN (
+      WITH booking_requests_with_full_day_or_two_half_day_booking_request_items_for_day AS (
+        SELECT
+          DISTINCT br.id,
+          br."meetingRoomId" as meetingRoomId,
+          COUNT(*) FILTER (WHERE bri."pricingPlan" ->> 'reservationType' = 'half-day') AS half_day_booking_request_items_count,
+          COUNT(*) FILTER (WHERE bri."pricingPlan" ->> 'reservationType' = 'full-day') AS full_day_booking_request_items_count
+        FROM booking_request br
+        INNER JOIN booking_request_item bri ON br.id = bri."bookingRequestId"
+        WHERE bri."startDateAndTime"::date = :startDate::date
+          AND br."status" NOT IN (
+            'waiting_for_vendor_approval',
+            'waiting_for_payment',
+            'canceled_by_vendor',
+            'canceled_by_user',
+            'canceled_by_platform'
+          )
+        GROUP BY br."id",  br."meetingRoomId"
+      ),
+      meeting_room_ids_to_exclude AS (
+        SELECT meetingRoomId
+        FROM booking_requests_with_full_day_or_two_half_day_booking_request_items_for_day
+        WHERE full_day_booking_request_items_count > 0
+          OR (full_day_booking_request_items_count = 0 AND half_day_booking_request_items_count > 1)
+      )
+
+      SELECT meetingRoomId
+      FROM meeting_room_ids_to_exclude e
+    )`,
+        { startDate: date },
+      );
+    }
+    return { qb };
+  }
+
   private initSearchQueryBuilder(
     searchInput: MeetingRoomsSearchInput,
   ): SelectQueryBuilder<any> {
@@ -352,9 +396,11 @@ export class TypeORMMeetingRoomsSearchRepository
       searchSubQueryBuilder,
       searchInput.location,
     ));
-    // TODO: date is not important for now since we don't have reservations so all meeting rooms are avaiable by date
-    if (searchInput.date) {
-    }
+
+    ({ qb: searchSubQueryBuilder } = this.searchByDate(
+      searchSubQueryBuilder,
+      searchInput.date,
+    ));
 
     ({ qb: searchSubQueryBuilder } = this.filter(
       searchSubQueryBuilder,

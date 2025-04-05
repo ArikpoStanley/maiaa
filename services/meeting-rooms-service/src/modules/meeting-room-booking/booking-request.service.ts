@@ -186,6 +186,21 @@ export class BookingRequestService {
       }
     }
 
+    for (let bookingRequestItem of bookingRequestItems) {
+      const hasOverlapintForThisBookingRequestItem =
+        await this.bookingRequestRepository.hasOverlapingForMeetingRoomIdAndApprovedByVendor(
+          bookingRequestItem.meetingRoom.id as string,
+          bookingRequestItem.startDateAndTime,
+          bookingRequestItem.endDateAndTime,
+        );
+
+      if (hasOverlapintForThisBookingRequestItem) {
+        throw new BadRequestException(
+          `Booking request with ${bookingRequestItem.startDateAndTime} nad ${bookingRequestItem.endDateAndTime} has overlaping with other booking request item for same meeting room`,
+        );
+      }
+    }
+
     return bookingRequestItems;
   }
 
@@ -435,9 +450,11 @@ export class BookingRequestService {
     return this.bookingRequestRepository.findOneById(bookingRequestId);
   }
 
-  async findOneByPaymentLinkId(
-    paymentLinkId: string,
+  async findOneByPaymentIntentId(
+    paymentIntentId: string,
   ): Promise<BookingRequest | null> {
-    return this.bookingRequestRepository.findOneByPaymentLinkId(paymentLinkId);
+    return this.bookingRequestRepository.findOneByPaymentIntentId(
+      paymentIntentId,
+    );
   }
 }

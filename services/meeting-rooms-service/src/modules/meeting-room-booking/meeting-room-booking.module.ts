@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { forwardRef, Module } from '@nestjs/common';
 import { TypeORMBookingRequestRepository } from './booking-request.repository';
 import { BOOKING_REQUEST_REPOSITORY } from './booking-request.constants';
 import { BookingRequestService } from './booking-request.service';
@@ -14,7 +14,7 @@ import { MeetingRoomsModule } from '../meeting-rooms/meeting-rooms.module';
 @Module({
   imports: [
     TypeOrmModule.forFeature([BookingRequest]),
-    PaymentModule,
+    forwardRef(() => PaymentModule),
     MeetingRoomsModule,
   ],
   providers: [

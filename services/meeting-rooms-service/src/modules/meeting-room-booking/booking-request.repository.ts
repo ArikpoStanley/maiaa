@@ -3,7 +3,8 @@ import { BookingRequestStatus } from './booking-request-status.enum';
 import { BookingRequest } from './booking-request.model';
 import { BookingRequestRepository } from './booking-request.repository.interface';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { DataSource, Repository } from 'typeorm';
+import { BookingRequestItem } from './booking-request-item.model';
 
 @Injectable()
 export class TypeORMBookingRequestRepository
@@ -12,6 +13,7 @@ export class TypeORMBookingRequestRepository
   constructor(
     @InjectRepository(BookingRequest)
     private bookingRequestRepository: Repository<BookingRequest>,
+    private dataSource: DataSource,
   ) {}
 
   create(bookingRequest: Omit<BookingRequest, 'id'>): Promise<BookingRequest> {
@@ -45,11 +47,36 @@ export class TypeORMBookingRequestRepository
     return qb.getMany();
   }
 
-  async findOneByPaymentLinkId(
-    paymentLinkId: string,
+  async findOneByPaymentIntentId(
+    paymentIntentId: string,
   ): Promise<BookingRequest | null> {
     return this.bookingRequestRepository.findOne({
-      where: { stripePaymentLink: paymentLinkId },
+      where: { stripePaymentIntentId: paymentIntentId },
     });
+  }
+
+  async hasOverlapingForMeetingRoomIdAndApprovedByVendor(
+    meetingRoomId: string,
+    startTimestamp: Date,
+    endTimestamp: Date,
+  ): Promise<boolean> {
+    const [_results, count] = await this.dataSource
+      .getRepository(BookingRequestItem)
+      .createQueryBuilder('bri')
+      .select('DISTINCT br.id', 'id')
+      .innerJoin('bri.bookingRequest', 'br')
+      .where('bri.meetingRoomId = :meetingRoomId', { meetingRoomId })
+      .andWhere('bri.startDateAndTime <= :endTimestamp', {
+        endTimestamp: endTimestamp.toISOString(),
+      })
+      .andWhere('bri.endDateAndTime >= :startTimestamp', {
+        startTimestamp: startTimestamp.toISOString(),
+      })
+      .andWhere('br.status != :waitingStatus', {
+        waitingStatus: BookingRequestStatus.WAITING_FOR_VENDOR_APPROVAL,
+      })
+      .getManyAndCount();
+
+    return count > 0;
   }
 }

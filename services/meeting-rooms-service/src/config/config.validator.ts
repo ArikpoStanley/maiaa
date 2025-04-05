@@ -77,6 +77,12 @@ class EnvironmentVariables {
   @IsNumber()
   @Min(1)
   MAX_NUMER_OF_BOOKING_DAYS: number;
+
+  @IsString()
+  CLIENT_FRONTEND_URL: string;
+
+  @IsString()
+  STRIPE_WEBHOOK_SIGNING_SECRET: string;
 }
 
 const defaultEnvironmentVariables: EnvironmentVariables = {
@@ -96,6 +102,8 @@ const defaultEnvironmentVariables: EnvironmentVariables = {
   STRIPE_API_KEY: 'sandbox_key',
   SUPER_ADMIN_RESPONSE_TIME_FOR_VENDOR_APPROVAL_IN_HOURS: 5 * 24,
   MAX_NUMER_OF_BOOKING_DAYS: 4,
+  CLIENT_FRONTEND_URL: 'http://localhost:3002',
+  STRIPE_WEBHOOK_SIGNING_SECRET: '',
 };
 
 export function validate(config: Record<string, unknown>) {

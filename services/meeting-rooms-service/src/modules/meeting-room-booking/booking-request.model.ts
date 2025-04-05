@@ -55,7 +55,7 @@ export class BookingRequest extends AuthorshipMixin(BaseEntity) {
   commentsAndRequestForEvent?: string;
 
   @Column({ nullable: true })
-  stripePaymentLink?: string;
+  stripePaymentIntentId?: string;
 
   get startDate(): Date | null {
     if (this.items.length) {

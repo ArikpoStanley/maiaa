@@ -71,17 +71,21 @@ export class WaitingForVendorApprovalState extends BookingRequestState {
     payload: WaitingForVendorApprovalStateExecute,
   ): Promise<void> {
     if (payload.vendorApproval) {
-      if (this.bookingRequest.stripePaymentLink) {
-        await this.paymentService.archivePaymentLink(
-          this.bookingRequest.stripePaymentLink,
+      if (this.bookingRequest.stripePaymentIntentId) {
+        await this.paymentService.cancelPaymentIntent(
+          this.bookingRequest.stripePaymentIntentId,
         );
       }
-      const paymentLink = await this.paymentService.createPaymentLink(
-        this.bookingRequest.totalPrice,
-      );
-
-      this.bookingRequest.stripePaymentLink = paymentLink.id;
+      const paymentLinkResponse =
+        await this.paymentService.createOrUpdatePaymentLink(
+          this.bookingRequest.totalPrice,
+        );
+      this.bookingRequest.stripePaymentIntentId =
+        paymentLinkResponse.paymentIntentId;
       //TODO: send event to notificationService in order to send email to client
+      console.log(
+        `[WaitingForVendorApprovalState] - onStateExit - paymentLink: ${paymentLinkResponse.paymentLink}`,
+      );
     }
   }
 

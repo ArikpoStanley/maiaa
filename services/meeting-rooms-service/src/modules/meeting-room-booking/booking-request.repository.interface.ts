@@ -9,5 +9,13 @@ export interface BookingRequestRepository {
     meetingRoomId: string,
     status?: BookingRequestStatus,
   ): Promise<BookingRequest[]>;
-  findOneByPaymentLinkId(paymentLinkId: string): Promise<BookingRequest | null>;
+  findOneByPaymentIntentId(
+    paymentIntentId: string,
+  ): Promise<BookingRequest | null>;
+
+  hasOverlapingForMeetingRoomIdAndApprovedByVendor(
+    meetingRoomId: string,
+    startTimestamp: Date,
+    endTimestamp: Date,
+  ): Promise<boolean>;
 }

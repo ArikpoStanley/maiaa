@@ -13,6 +13,8 @@ import { StripePaymentService } from '../stripe-payment.service';
 import { BookingRequestService } from '../../meeting-room-booking/booking-request.service';
 import { PAYMENT_SERVICE } from '../payment.constants';
 import { WaitingForPaymentStatePayload } from '../../meeting-room-booking/state-machine/states/waiting-for-payment.state';
+import Stripe from 'stripe';
+import { Public } from '../../../auth/public.decorator';
 
 @Controller('/api/v1/stripe')
 export class StripePaymentController {
@@ -23,38 +25,76 @@ export class StripePaymentController {
     private bookingRequestService: BookingRequestService,
   ) {}
 
-  @Post('/payment-link/webhook')
+  @Post('/webhook')
+  @Public()
   async paymentLinkWebhook(
     @Req() req: Request,
     @Res() res: Response,
     @Headers('stripe-signature') signature: string,
   ) {
-    const { isStripePaymentLinkValid, event } =
-      await this.stripePaymentService.validatePaymentLink(req, signature);
-    if (!isStripePaymentLinkValid || !event) {
-      throw new InternalServerErrorException(
-        '[StripePaymentController] - paymentLinkWebhook - validatePaymentLink failed',
-      );
-    }
-
-    const paymentLinkId = (event.data.object as unknown as any).id;
-    const bookingRequest =
-      await this.bookingRequestService.findOneByPaymentLinkId(paymentLinkId);
-
-    if (!bookingRequest) {
-      throw new BadRequestException(
-        `[StripePaymentController] - paymentLinkWebhook - booking request not found for paymentLinkId ${paymentLinkId}`,
-      );
-    }
-
-    await this.bookingRequestService.update(
-      bookingRequest.id,
-      bookingRequest.createdBy,
-      {
-        paymentLinkId,
-      } as WaitingForPaymentStatePayload,
+    // TODO: events should be putted in queue/event streaming (in Milestone 5 we will have kafka in infrastructure so we can do that)
+    const { event } = await this.stripePaymentService.validatePaymentEvent(
+      req.body,
+      signature,
     );
+    if (!event) {
+      throw new InternalServerErrorException(
+        '[StripePaymentController] - webhook - event validation failed',
+      );
+    }
 
+    switch (event.type) {
+      case 'checkout.session.expired': {
+        const session = event.data.object as Stripe.Checkout.Session;
+
+        if (session.payment_intent) {
+          const paymentIntentId = session.payment_intent.toString();
+          const bookingRequest =
+            await this.bookingRequestService.findOneByPaymentIntentId(
+              paymentIntentId,
+            );
+          if (!bookingRequest) {
+            throw new BadRequestException(
+              `[StripePaymentController] - paymentLinkWebhook - booking request not found for paymentIntentId ${paymentIntentId}`,
+            );
+          }
+          const paymentLinkResponse =
+            await this.stripePaymentService.createOrUpdatePaymentLink(
+              bookingRequest.totalPrice,
+              paymentIntentId,
+            );
+          //todo: send new email
+          console.log(
+            `[StripePaymentController] - webhook - updated paymentLink: ${paymentLinkResponse.paymentLink}`,
+          );
+        } else {
+          throw new InternalServerErrorException(
+            '[StripePaymentController] - webhook - paymentIntentId not included',
+          );
+        }
+        break;
+      }
+      case 'payment_intent.succeeded': {
+        const paymentIntentId = (event.data.object as Stripe.PaymentIntent).id;
+        const bookingRequest =
+          await this.bookingRequestService.findOneByPaymentIntentId(
+            paymentIntentId,
+          );
+        if (!bookingRequest) {
+          throw new BadRequestException(
+            `[StripePaymentController] - paymentLinkWebhook - booking request not found for paymentIntentId ${paymentIntentId}`,
+          );
+        }
+        await this.bookingRequestService.update(
+          bookingRequest.id,
+          bookingRequest.createdBy,
+          {
+            paymentIntentId,
+          } as WaitingForPaymentStatePayload,
+        );
+        break;
+      }
+    }
     res.json({ received: true });
   }
 }

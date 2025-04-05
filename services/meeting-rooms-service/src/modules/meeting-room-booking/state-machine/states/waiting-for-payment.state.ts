@@ -4,14 +4,22 @@ import { BookingRequest } from '../../booking-request.model';
 import { BookingRequestState } from './booking-request.state';
 
 import { plainToInstance } from 'class-transformer';
-import { IsString, IsBoolean, IsNotEmpty, validateSync } from 'class-validator';
+import {
+  IsString,
+  IsBoolean,
+  IsNotEmpty,
+  validateSync,
+  IsOptional,
+} from 'class-validator';
 import { ToBoolean } from '../../../../config/utils';
 import { BadRequestException } from '@nestjs/common';
 
 export class WaitingForPaymentStatePayload {
+  @IsOptional()
   @IsString()
-  paymentLinkId?: string;
+  paymentIntentId?: string;
 
+  @IsOptional()
   @IsBoolean()
   @IsNotEmpty()
   @ToBoolean()
@@ -72,14 +80,14 @@ export class WaitingForPaymentState extends BookingRequestState {
   }
 
   async execute(payload: WaitingForPaymentStatePayload) {
-    if (payload.paymentLinkId) {
+    if (payload.paymentIntentId) {
       this.bookingRequest.status = BookingRequestStatus.CONFIRMED;
     }
 
     if (payload.canceledByUser) {
-      if (this.bookingRequest.stripePaymentLink) {
-        await this.paymentService.archivePaymentLink(
-          this.bookingRequest.stripePaymentLink,
+      if (this.bookingRequest.stripePaymentIntentId) {
+        await this.paymentService.cancelPaymentIntent(
+          this.bookingRequest.stripePaymentIntentId,
         );
       }
       this.bookingRequest.status = BookingRequestStatus.CANCELED_BY_USER;
