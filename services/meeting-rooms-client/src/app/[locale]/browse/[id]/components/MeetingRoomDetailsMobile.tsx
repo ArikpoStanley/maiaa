@@ -161,7 +161,7 @@ export const MeetingRoomDetailsMobile = () => {
     const targetRef = sectionRefs[section];
     if (!targetRef || !targetRef.current) return;
 
-    let offset = !isTitleVisible ? 137 : 97;
+    let offset = !isTitleVisible ? 136 : 96;
 
     const sectionsWithMoreOffset = [
       MeetingRoomDetailsSectionEnum.Amenities,
