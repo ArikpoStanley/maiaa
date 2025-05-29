@@ -15,7 +15,7 @@ export const searchMeetingRooms = async (searchParams: SearchParams): Promise<Me
   try {
     const body = mapSearchParamsToRequestBody(searchParams);
 
-    console.log('body', body);
+    // TODO: Remove in production. Use a standardized logger if needed for debugging.
 
     const response = await fetch(`${URL}/meeting-rooms-search`, {
       headers: {
@@ -27,7 +27,7 @@ export const searchMeetingRooms = async (searchParams: SearchParams): Promise<Me
 
     // Check if the response is OK before proceeding
     if (!response.ok) {
-      console.error(`API error: ${response.status} ${response.statusText}`);
+      // TODO: Replace with standardized error handler (e.g., Log.error) and user notification
       return emptyResult;
     }
 
@@ -36,7 +36,7 @@ export const searchMeetingRooms = async (searchParams: SearchParams): Promise<Me
     try {
       json = await response.json();
     } catch (err) {
-      console.error('Failed to parse JSON response:', err);
+      // TODO: Replace with standardized error handler (e.g., Log.error) and user notification
       return emptyResult;
     }
 
@@ -44,14 +44,13 @@ export const searchMeetingRooms = async (searchParams: SearchParams): Promise<Me
     const parsed = MeetingRoomSearchResultSchema.safeParse(json);
 
     if (!parsed.success) {
-      console.log('Received invalid data:', json);
-      console.error('Response validation failed', parsed.error);
+      // TODO: Replace with standardized error handler (e.g., Log.error) and user notification
       return emptyResult;
     }
 
     return parsed.data;
   } catch (error) {
-    console.error('Error in searchMeetingRooms:', error);
+    // TODO: Replace with standardized error handler (e.g., Log.error) and user notification
     return emptyResult;
   }
 };

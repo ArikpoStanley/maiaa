@@ -2,6 +2,7 @@
 
 import { MeetingRoomType } from '@/data/schemas/meeting-room';
 import { useTranslation } from 'react-i18next';
+import { formatCurrency } from '@/data/utils/format-currency';
 import { IconButton } from '@/app/[locale]/(shared)/components/IconButton';
 import { HeartIcon } from '@/app/[locale]/(shared)/icons/HeartIcon';
 import { VenuePricingEnum } from '@/app/[locale]/browse/enums/venue-pricing.enum';
@@ -59,7 +60,7 @@ export const MeetingRoomCard = ({ meetingRoom, disableArrows = false }: Props) =
       <p className="flex justify-end mt-1 text-default text-label-xs">
         <span>{t('browse:meetingRoomCard.from')}</span>
         <span className="font-semibold ml-1">
-          {Math.floor(meetingRoom.pricingPlans[0].amount)} {meetingRoom.pricingPlans[0].currency}
+          {formatCurrency(meetingRoom.pricingPlans[0].amount, meetingRoom.pricingPlans[0].currency, 'en-US')}
         </span>
         <span className="ml-1">
           {meetingRoom.pricingPlans[0].type === VenuePricingEnum.PerPerson
