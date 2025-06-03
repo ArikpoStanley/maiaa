@@ -1,13 +1,38 @@
 'use client';
 
-import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react';
-import { useContext } from 'react';
+import { Dialog, DialogBackdrop, DialogPanel } from '@headlessui/react';
+
+import { useContext, useState } from 'react';
 import { BookingContext } from '@/app/[locale]/(shared)/providers/BookingProvider';
+import { IconButton } from './IconButton';
+import { CloseIcon } from '../icons/CloseIcon';
+import { Button } from './Button';
+import { LoadingButton } from './LoadingButton';
+import { ArrowRightIcon } from '../icons/ArrowRightIcon';
+import { useTranslation } from 'react-i18next';
+import StepIndicator from '../../browse/[id]/components/booking/StepIndicator';
+import BookingStepOne from '../../browse/[id]/components/booking/BookingStepOne';
+import BookingAddOns from '../../browse/[id]/components/booking/BookingAddOns';
+import BookingReview from '../../browse/[id]/components/booking/BookingReview';
+import { useIsMobile } from '../hooks/useIsMobile';
+import PricingSummaryMobile from '../../browse/[id]/components/booking/mobile/PricingSummaryMobile';
+import BookingMobileHeader from '../../browse/[id]/components/booking/mobile/BookingMobileHeader';
+import BookingMobileFooter from '../../browse/[id]/components/booking/mobile/BookingMobileFooter';
 
 export const Drawer = () => {
   const { isBookingModalOpen, setIsBookingModalOpen } = useContext(BookingContext);
+  const [bookingFormStep, setBookingFormStep] = useState<number>(1);
+  const { t } = useTranslation();
+  const isMobile = useIsMobile();
+
+  const submitForm = () => {
+    setBookingFormStep(bookingFormStep + 1);
+  };
+
+  const closeModal = () => setIsBookingModalOpen(false);
+
   return (
-    <Dialog open={isBookingModalOpen} onClose={() => setIsBookingModalOpen(false)} className="relative z-10">
+    <Dialog open={isBookingModalOpen} onClose={closeModal} className="relative z-[99]">
       <DialogBackdrop
         transition
         className="fixed inset-0 bg-gray-500/75 transition-opacity duration-500 ease-in-out data-[closed]:opacity-0"
@@ -18,26 +43,120 @@ export const Drawer = () => {
           <div className="pointer-events-none fixed inset-y-0 right-0 flex pl-10">
             <DialogPanel
               transition
-              className="pointer-events-auto w-screen max-w-3xl transform transition duration-500 ease-in-out data-[closed]:translate-x-full sm:duration-700"
+              className="pointer-events-auto w-screen max-w-[946px] transform transition duration-500 ease-in-out data-[closed]:translate-x-full sm:duration-700"
             >
-              <div className="flex h-full flex-col overflow-y-scroll bg-white py-6 shadow-xl">
-                <div className="px-4 sm:px-6">
-                  <div className="flex items-start justify-between">
-                    <DialogTitle className="text-base font-semibold text-gray-900">Panel title</DialogTitle>
-                    <div className="ml-3 flex h-7 items-center">
-                      <button
-                        type="button"
-                        className="relative rounded-md bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
-                      >
-                        <span className="absolute -inset-2.5" />
-                        CLOSE
-                        <span className="sr-only">Close panel</span>
-                      </button>
+              {bookingFormStep === 3 ? (
+                <div className="flex h-full flex-col overflow-y-auto bg-white shadow-xl relative">
+                  {isMobile ? (
+                    <BookingMobileHeader closeModal={closeModal} bookingFormStep={bookingFormStep} />
+                  ) : (
+                    <div className=" px-4 sm:px-6 absolute inset-x-0 pt-10 ">
+                      <div className="flex justify-between items-center mb-[46px] ">
+                        <div className="hidden tablet:block ">
+                          <IconButton
+                            className=""
+                            onClick={closeModal}
+                            icon={<CloseIcon />}
+                            size="regular"
+                            buttonType="link"
+                          />
+                        </div>
+                        <h5 className="font-semibold text-[20px] text-strong leading-[24px] tablet:hidden ">
+                          {t('browse:booking.reviewAndConfirm')}
+                        </h5>
+
+                        <StepIndicator bookingStep={bookingFormStep} />
+                      </div>
+                    </div>
+                  )}
+                  <BookingReview />
+
+                  <div className="fixed bottom-0 z-30 inset-x-0">
+                    {isMobile && (
+                      <div className="">
+                        <PricingSummaryMobile />
+                      </div>
+                    )}
+                    {isMobile ? (
+                      <BookingMobileFooter closeModal={closeModal} submitForm={submitForm} />
+                    ) : (
+                      <div className="py-4 pl-6 pr-4 border-t  bg-white">
+                        <div className="flex justify-between  items-center gap-4">
+                          <Button
+                            className=" tablet:flex"
+                            onClick={closeModal}
+                            label={t('browse:booking.goBack')}
+                            buttonType="secondary"
+                          />
+                          <LoadingButton
+                            onClick={submitForm}
+                            buttonType="primary"
+                            label={t('browse:details.sendRequest')}
+                            iconSuffix
+                            isLoading={false}
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <div className="flex h-full flex-col overflow-y-auto bg-white shadow-xl relative">
+                  <div className=" px-4 sm:px-6 absolute inset-x-0 pt-10">
+                    <div className="flex justify-between items-center mb-[46px] ">
+                      <div className="hidden tablet:block ">
+                        <IconButton
+                          className=""
+                          onClick={closeModal}
+                          icon={<CloseIcon />}
+                          size="regular"
+                          buttonType="link"
+                        />
+                      </div>
+                      <h5 className="font-semibold text-[20px] text-strong leading-[24px] tablet:hidden ">
+                        {bookingFormStep == 1
+                          ? t('browse:booking.planYourBooking')
+                          : bookingFormStep == 2
+                            ? t('browse:booking.addExtras')
+                            : null}
+                      </h5>
+
+                      <StepIndicator bookingStep={bookingFormStep} />
+                    </div>
+                  </div>
+
+                  <div className="px-6 tablet:px-[80px] space-y-4 pb-24 pt-[106px] ">
+                    <h5 className="font-semibold text-[20px] text-strong leading-[24px] hidden tablet:block ">
+                      {bookingFormStep == 1
+                        ? t('browse:booking.planYourBooking')
+                        : bookingFormStep == 2
+                          ? t('browse:booking.addExtras')
+                          : ''}
+                    </h5>
+
+                    {bookingFormStep == 1 ? <BookingStepOne /> : bookingFormStep == 2 ? <BookingAddOns /> : null}
+                  </div>
+
+                  <div className="py-4 pl-6 pr-4 border-t fixed bottom-0 z-30 inset-x-0 bg-white">
+                    <div className="flex justify-between  items-center gap-4">
+                      <Button
+                        className=" tablet:flex"
+                        onClick={closeModal}
+                        label={t('browse:booking.cancelRequest')}
+                        buttonType="secondary"
+                      />
+                      <LoadingButton
+                        onClick={submitForm}
+                        buttonType="primary"
+                        label={t('browse:booking.next')}
+                        icon={<ArrowRightIcon className=" ml-2 size-4" strokeWidth={2} />}
+                        iconSuffix
+                        isLoading={false}
+                      />
                     </div>
                   </div>
                 </div>
-                <div className="relative mt-6 flex-1 px-4 flex items-center justify-center text-display-md sm:px-6">BOOKING FLOW (MILESTONE 5)</div>
-              </div>
+              )}
             </DialogPanel>
           </div>
         </div>

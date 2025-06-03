@@ -1,0 +1,44 @@
+{
+  "form": {
+    "yourAccount": "Your account",
+    "basicInformation": {
+      "title": "Basic Information",
+      "nameAndNumber": "Name and number",
+      "uploadNewPicture": "Upload new picture",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "company": "Company",
+      "position": "Position",
+      "about": "About",
+      "saveProfile": "Save Profile"
+    },
+    "loginAndSecurity": {
+      "title": "Login & Security",
+      "email": "Email",
+      "oldPassword": "Old password",
+      "newPassword": "New password",
+      "deleteAccountHeader": "Delete acount",
+      "deleteAccountContent": "If you wish to delete and remove your account from the maiaa platform you can delete it here. By deleting your account you remove your self as well as all profiles and hosted rooms associated with this account.",
+      "confirmAccountDeletion": "Yes, delete my account"
+    },
+    "billingAndPayments": {
+      "title": "Billing & Payments",
+      "creditCards": "Credit Cards",
+      "cardholdersName": "Card holders name",
+      "cardNumber": "Card number",
+      "addPaymentMethod": "Add payment method",
+      "billingAddress": "Billing Address",
+      "country": "Country",
+      "city": "City",
+      "vat": "VAT",
+      "save": "Save"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "productAnnouncements": {
+        "label": "Product Announcements",
+        "hint": "Helpful tips, tricks and news about feature releases and updates"
+      }
+    }
+  }
+}
