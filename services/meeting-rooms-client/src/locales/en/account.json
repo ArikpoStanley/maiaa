@@ -15,6 +15,7 @@
     "loginAndSecurity": {
       "title": "Login & Security",
       "email": "Email",
+      "password": "Password",
       "oldPassword": "Old password",
       "newPassword": "New password",
       "deleteAccountHeader": "Delete acount",

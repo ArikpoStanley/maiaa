@@ -14,6 +14,16 @@ export const WEEKLY_SCHEDULE = [
   { day: 'sunday', hours: { open: '10:00 AM', close: '9:00 PM' } }
 ];
 
+export const WEEKLY_SCHEDULE_24h = [
+  { day: 'monday', hours: { open: '8:00', close: '17:30' } },
+  { day: 'tuesday', hours: { open: '8:00', close: '17:30' } },
+  { day: 'wednesday', hours: { open: '8:00', close: '17:30' } },
+  { day: 'thursday', hours: { open: '8:00', close: '17:30' } },
+  { day: 'friday', hours: { open: '8:00', close: '17:30' } },
+  { day: 'saturday', hours: { open: '8:00', close: '17:30' } },
+  { day: 'sunday', hours: { open: '8:00', close: '17:30' } }
+];
+
 export const GALLERY_IMAGES: GalleryImage[] = [
   {
     src: 'https://maiaa-public.s3.eu-central-1.amazonaws.com/meeting-rooms-images/dev/gallery/1.webp'

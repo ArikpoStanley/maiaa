@@ -19,7 +19,13 @@ const BookingMobileHeader = ({ closeModal, bookingFormStep }: BookingMobileHeade
           <IconButton className="" onClick={closeModal} icon={<CloseIcon />} size="regular" buttonType="link" />
         </div>
         <h5 className="font-semibold text-body-lg text-strong tablet:hidden ">
-          {t('browse:booking.reviewAndConfirm')}
+          {bookingFormStep == 1
+            ? t('browse:booking.planYourBooking')
+            : bookingFormStep == 2
+              ? t('browse:booking.addExtras')
+              : bookingFormStep == 3
+                ? t('browse:booking.reviewAndConfirm')
+                : ''}
         </h5>
 
         <StepIndicator bookingStep={bookingFormStep} />

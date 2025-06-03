@@ -49,7 +49,7 @@ export const DailyBookingDetails: React.FC<DailyBookingDetailsProps> = ({
             />
           </div>
         </div>
-        <div className="grid grid-cols-1 tablet:grid-cols-2">
+        <div className="grid grid-cols-1 tablet:grid-cols-2 gap-6">
           <div className="mt-2">
             <BookingAvailability 
             // forDate={date} 
