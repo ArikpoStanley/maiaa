@@ -89,7 +89,7 @@ const BookingStepOne = () => {
 
               <div className="grow w-full text-body-sm text-strong flex-1">
                 {t('browse:booking.hostedBy')}
-                Jane Austin
+                {' '}Jane Austin
               </div>
             </div>
           </div>

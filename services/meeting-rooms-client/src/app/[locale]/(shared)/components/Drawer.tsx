@@ -18,6 +18,7 @@ import { useIsMobile } from '../hooks/useIsMobile';
 import PricingSummaryMobile from '../../browse/[id]/components/booking/mobile/PricingSummaryMobile';
 import BookingMobileHeader from '../../browse/[id]/components/booking/mobile/BookingMobileHeader';
 import BookingMobileFooter from '../../browse/[id]/components/booking/mobile/BookingMobileFooter';
+import { AltButton } from './AltButton';
 
 export const Drawer = () => {
   const { isBookingModalOpen, setIsBookingModalOpen } = useContext(BookingContext);
@@ -50,7 +51,7 @@ export const Drawer = () => {
                   {isMobile ? (
                     <BookingMobileHeader closeModal={closeModal} bookingFormStep={bookingFormStep} />
                   ) : (
-                    <div className=" px-4 sm:px-6 absolute inset-x-0 pt-10 ">
+                    <div className=" px-4 sm:px-6  absolute inset-x-0 pt-10 ">
                       <div className="flex justify-between items-center mb-[46px] ">
                         <div className="hidden tablet:block ">
                           <IconButton
@@ -88,7 +89,7 @@ export const Drawer = () => {
                             label={t('browse:booking.goBack')}
                             buttonType="secondary"
                           />
-                          <LoadingButton
+                          <AltButton
                             onClick={submitForm}
                             buttonType="primary"
                             label={t('browse:details.sendRequest')}
@@ -102,30 +103,34 @@ export const Drawer = () => {
                 </div>
               ) : (
                 <div className="flex h-full flex-col overflow-y-auto bg-white shadow-xl relative">
-                  <div className=" px-4 sm:px-6 absolute inset-x-0 pt-10">
-                    <div className="flex justify-between items-center mb-[46px] ">
-                      <div className="hidden tablet:block ">
-                        <IconButton
-                          className=""
-                          onClick={closeModal}
-                          icon={<CloseIcon />}
-                          size="regular"
-                          buttonType="link"
-                        />
+                  {isMobile ? (
+                    <BookingMobileHeader closeModal={closeModal} bookingFormStep={bookingFormStep} />
+                  ) : (
+                    <div className=" px-4 sm:px-6 h-[72px] absolute inset-x-0 pt-10">
+                      <div className="flex justify-between items-center mb-[46px] ">
+                        <div className="hidden tablet:block ">
+                          <IconButton
+                            className=""
+                            onClick={closeModal}
+                            icon={<CloseIcon />}
+                            size="regular"
+                            buttonType="link"
+                          />
+                        </div>
+                        <h5 className="font-semibold text-[20px] text-strong leading-[24px] tablet:hidden ">
+                          {bookingFormStep == 1
+                            ? t('browse:booking.planYourBooking')
+                            : bookingFormStep == 2
+                              ? t('browse:booking.addExtras')
+                              : null}
+                        </h5>
+
+                        <StepIndicator bookingStep={bookingFormStep} />
                       </div>
-                      <h5 className="font-semibold text-[20px] text-strong leading-[24px] tablet:hidden ">
-                        {bookingFormStep == 1
-                          ? t('browse:booking.planYourBooking')
-                          : bookingFormStep == 2
-                            ? t('browse:booking.addExtras')
-                            : null}
-                      </h5>
-
-                      <StepIndicator bookingStep={bookingFormStep} />
                     </div>
-                  </div>
+                  )}
 
-                  <div className="px-6 tablet:px-[80px] space-y-4 pb-24 pt-[106px] ">
+                  <div className="px-6 tablet:px-[80px] space-y-8 pb-24 pt-[70px] tablet:pt-[106px] ">
                     <h5 className="font-semibold text-[20px] text-strong leading-[24px] hidden tablet:block ">
                       {bookingFormStep == 1
                         ? t('browse:booking.planYourBooking')
@@ -136,8 +141,9 @@ export const Drawer = () => {
 
                     {bookingFormStep == 1 ? <BookingStepOne /> : bookingFormStep == 2 ? <BookingAddOns /> : null}
                   </div>
+                  
 
-                  <div className="py-4 pl-6 pr-4 border-t fixed bottom-0 z-30 inset-x-0 bg-white">
+                  <div className="py-4 pl-6 pr-4 border-t h-[72px] fixed bottom-0 z-30 inset-x-0 bg-white">
                     <div className="flex justify-between  items-center gap-4">
                       <Button
                         className=" tablet:flex"
@@ -145,9 +151,10 @@ export const Drawer = () => {
                         label={t('browse:booking.cancelRequest')}
                         buttonType="secondary"
                       />
-                      <LoadingButton
+                      <AltButton
                         onClick={submitForm}
                         buttonType="primary"
+                        className="!w-[103px]"
                         label={t('browse:booking.next')}
                         icon={<ArrowRightIcon className=" ml-2 size-4" strokeWidth={2} />}
                         iconSuffix
