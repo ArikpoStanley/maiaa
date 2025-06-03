@@ -11,6 +11,7 @@ export interface IButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   icon?: ReactElement;
   iconFill?: 'strong' | 'default' | 'red' | 'green' | 'white';
   fluid?: boolean;
+  iconSuffix?: boolean
 }
 
 export const Button = forwardRef<HTMLButtonElement, IButtonProps>(
@@ -25,11 +26,12 @@ export const Button = forwardRef<HTMLButtonElement, IButtonProps>(
       fluid,
       className,
       disabled,
+      iconSuffix = false,
       ...rest
     },
     ref
   ) => {
-    const buttonStyles = cva([`rounded-full flex items-center justify-center font-medium focus:outline-nebula-400`], {
+    const buttonStyles = cva([`rounded-full flex ${iconSuffix && 'flex-row-reverse'} items-center justify-center font-medium focus:outline-nebula-400`], {
       variants: {
         size: {
           sm: 'py-2 px-3 text-label-xs h-[34px]',

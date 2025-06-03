@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority';
 import classNames from 'classnames';
 
 interface IAvatarProps {
-  size?: 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+  size?: 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '4xl';
   src?: string;
   alt?: string;
   initials?: string;
@@ -21,7 +21,8 @@ export const Avatar = ({ size = 'md', src, alt, initials = '', className, onClic
         'md': 'w-10 h-10 text-base',
         'lg': 'w-12 h-12 text-lg',
         'xl': 'w-14 h-14 text-xl',
-        '2xl': 'w-16 h-16 text-2xl'
+        '2xl': 'w-16 h-16 text-2xl',
+        '4xl': 'w-20 h-20 text-4xl'
       }
     }
   });

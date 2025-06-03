@@ -1,13 +1,15 @@
 import React, { ChangeEvent, InputHTMLAttributes, useRef } from 'react';
 import classNames from 'classnames';
 import { ErrorMessage } from '@/app/[locale]/(shared)/components/ErrorMessage';
+import { HintMessage } from './HintMessage';
 
 interface IProps extends InputHTMLAttributes<HTMLInputElement> {
   errorMessage?: string;
   label?: string;
+  hintMessage?: string
 }
 
-export const Input = ({ id, label, errorMessage, onChange, ...rest }: IProps) => {
+export const Input = ({ id, label, errorMessage, hintMessage, onChange, ...rest }: IProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const filterInput = (event: ChangeEvent<HTMLInputElement>) => {
@@ -53,6 +55,7 @@ export const Input = ({ id, label, errorMessage, onChange, ...rest }: IProps) =>
         </label>
       </div>
       {errorMessage && <ErrorMessage msg={errorMessage} />}
+      {hintMessage && <HintMessage msg={hintMessage} />}
     </>
   );
 };
