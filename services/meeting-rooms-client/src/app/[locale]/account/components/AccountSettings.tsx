@@ -41,7 +41,7 @@ const AccountSettings = () => {
 
   return (
     <div className="flex gap-6 justify-between items-start">
-      <div className="w-[272px] space-y-6">
+      <div className="w-[272px] shrink-0 space-y-6">
         {settingsMenu.map(setting => (
           <div
             key={setting.type}
@@ -53,7 +53,7 @@ const AccountSettings = () => {
         ))}
       </div>
 
-      <div className="w-full">{currentMenu.content}</div>
+      <div className='flex-1'>{currentMenu.content}</div>
     </div>
   );
 };
