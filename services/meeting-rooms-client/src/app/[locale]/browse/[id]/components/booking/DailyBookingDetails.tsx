@@ -1,5 +1,3 @@
-
-
 'use client';
 
 import React from 'react';
@@ -18,14 +16,14 @@ interface DailyBookingDetailsProps {
 export const DailyBookingDetails: React.FC<DailyBookingDetailsProps> = ({
   date,
   numberOfGuests,
-  onNumberOfGuestsChange,
+  onNumberOfGuestsChange
 }) => {
   const { t } = useTranslation();
 
-  const dateId = date.toISOString().split('T')[0]; 
+  const dateId = date.toISOString().split('T')[0];
 
   return (
-    <div className="space-y-6 pt-4">
+    <div className="space-y-4 pt-4">
       <div>
         <NumberOfGuestsInput
           label={t('browse:booking.guests')}
@@ -51,8 +49,8 @@ export const DailyBookingDetails: React.FC<DailyBookingDetailsProps> = ({
         </div>
         <div className="grid grid-cols-1 tablet:grid-cols-2 gap-6">
           <div className="mt-2">
-            <BookingAvailability 
-            // forDate={date} 
+            <BookingAvailability
+            // forDate={date}
             />
           </div>
         </div>
@@ -70,8 +68,8 @@ export const DailyBookingDetails: React.FC<DailyBookingDetailsProps> = ({
           label={t('browse:booking.comments.label')}
           hintMessage={t('browse:booking.comments.hint')}
           type={'text'}
-          name={`comments-${dateId}`} 
-          id={`comments-${dateId}`}   
+          name={`comments-${dateId}`}
+          id={`comments-${dateId}`}
         />
       </div>
     </div>

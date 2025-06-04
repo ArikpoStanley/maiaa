@@ -121,16 +121,17 @@ const BookingStepOne = () => {
             )}
           </div>
         </div>
+
         <DailyBookingDetails
           date={activeDetailedDate}
           numberOfGuests={numberOfGuests}
           onNumberOfGuestsChange={setNumberOfGuests}
         />
 
-        <div>
-          <h6 className="text-body-md font-semibold text-strong my-6">{t('browse:booking.additionalInfo')}</h6>
+        <div className='my-8'>
+          <h6 className="text-body-md font-semibold text-strong mb-6">{t('browse:booking.additionalInfo')}</h6>
 
-          <div className="grid grid-cols-2 gap-6 mb-6">
+          <div className="grid grid-cols-2 gap-6">
             <div>
               <Input label={t('browse:booking.company')} type={'text'} name={'company'} id={'company'} />
             </div>

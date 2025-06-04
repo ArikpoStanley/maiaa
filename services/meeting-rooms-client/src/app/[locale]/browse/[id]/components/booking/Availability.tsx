@@ -15,10 +15,14 @@ const BookingAvailability: React.FC<AvailabilityProps> = ({ selectedDay }) => {
   return (
     <div>
       {!showAll ? (
-        <div>
+        <div className='flex justify-between items-center gap-2 '>
           <div className="flex items-center gap-2 cursor-pointer" onClick={() => setShowAll(true)}>
             <div className="text-strong text-body-sm">{t('browse:details.availability')}</div>
-            <ChevronUpIcon className="size-5 cursor-pointer self-center justify-self-end text-slate-900 sm:size-4 rotate-180" />
+            <ChevronUpIcon className="cursor-pointer self-center justify-self-end text-slate-900 size-4 rotate-180" />
+          </div>
+
+          <div className='text-body-sm text-default'>
+            Thursday, 8:00 - 17:00
           </div>
         </div>
       ) : (
@@ -28,7 +32,7 @@ const BookingAvailability: React.FC<AvailabilityProps> = ({ selectedDay }) => {
               <div className="flex items-center gap-2 mb-2 cursor-pointer" onClick={() => setShowAll(false)}>
                 <p className="text-strong text-body-sm ">{t('browse:details.availability')}</p>
                 <div className="text-strong ">
-                  <ChevronUpIcon className="size-5 cursor-pointer self-center justify-self-end text-slate-900 sm:size-4" />
+                  <ChevronUpIcon className="cursor-pointer self-center justify-self-end text-slate-900 size-4" />
                 </div>
               </div>
             </div>

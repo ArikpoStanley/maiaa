@@ -1,7 +1,7 @@
 import { ButtonHTMLAttributes } from 'react';
 
 interface IProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  label?: string;
+  label?: string | React.ReactNode;
 }
 
 export const OutlineButton = ({ label, className, ...rest }: IProps) => {
