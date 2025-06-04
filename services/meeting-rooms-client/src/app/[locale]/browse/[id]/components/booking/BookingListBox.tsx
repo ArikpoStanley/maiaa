@@ -14,6 +14,8 @@ interface BookingListBoxProps {
 export default function BookingListBox({ label, defaultText }: BookingListBoxProps) {
   const [selected, setSelected] = useState<string | null>(null);
 
+  console.log(selected)
+
   return (
     <Listbox value={selected} onChange={setSelected}>
       {label && (
@@ -36,11 +38,11 @@ export default function BookingListBox({ label, defaultText }: BookingListBoxPro
 
         <ListboxOptions
           transition
-          className="absolute z-10 mt-1 max-h-56 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black/5 focus:outline-hidden data-leave:transition data-leave:duration-100 data-leave:ease-in data-closed:data-leave:opacity-0 sm:text-sm"
+          className="absolute z-10 mt-1 max-h-56 w-full overflow-auto rounded-xl bg-white py-4 text-base shadow-lg ring-1 ring-black/5 focus:outline-hidden data-leave:transition data-leave:duration-100 data-leave:ease-in data-closed:data-leave:opacity-0 sm:text-sm"
         >
-          {HOURLY_TIMES_FULL_DAY_24H.map(hr => (
+          {HOURLY_TIMES_FULL_DAY_24H.slice(0, 2).map(hr => (
             <ListboxOption
-              className="group relative cursor-default py-2 pr-9 pl-3 text-gray-900 select-none data-focus:bg-indigo-600 data-focus:text-white data-focus:outline-hidden"
+              className={`${hr == selected && 'bg-slate-100 font-medium'} px-4 cursor-pointer text-body-md tablet:text-body-sm group relative  py-2 text-strong select-none hover:bg-slate-100`}
               key={hr}
               value={hr}
             >

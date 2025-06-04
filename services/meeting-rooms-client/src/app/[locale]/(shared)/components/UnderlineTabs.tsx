@@ -212,7 +212,7 @@ export const UnderlineTabs: React.FC<UnderlineTabsProps> = ({
                 'pt-4 pb-2 pr-6 text-body-sm focus:outline-none focus:z-10 transition-colors shrink-0',
                 tabButtonClassName,
                 activeIndex === index
-                  ? classNames('text-strong', activeTabButtonClassName)
+                  ? classNames('text-strong font-medium', activeTabButtonClassName)
                   : classNames('text-default hover:text-strong', inactiveTabButtonClassName)
               )}
             >

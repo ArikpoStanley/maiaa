@@ -64,6 +64,7 @@ const BookingAddOns = () => {
             price="25 DKK"
             img="/add-on-3.png"
           />
+          
           <ExtrasCard
             title="Afternoon coffee"
             description="Lorem ipsum dolor sit amet consectetur. Ut velit tortor adipiscing ullamcorper condimentum convallis tristique"

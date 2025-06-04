@@ -4,10 +4,7 @@ import { Dialog, DialogBackdrop, DialogPanel } from '@headlessui/react';
 
 import { useContext, useState } from 'react';
 import { BookingContext } from '@/app/[locale]/(shared)/providers/BookingProvider';
-import { IconButton } from './IconButton';
-import { CloseIcon } from '../icons/CloseIcon';
 import { Button } from './Button';
-import { LoadingButton } from './LoadingButton';
 import { ArrowRightIcon } from '../icons/ArrowRightIcon';
 import { useTranslation } from 'react-i18next';
 import StepIndicator from '../../browse/[id]/components/booking/StepIndicator';
@@ -19,6 +16,7 @@ import PricingSummaryMobile from '../../browse/[id]/components/booking/mobile/Pr
 import BookingMobileHeader from '../../browse/[id]/components/booking/mobile/BookingMobileHeader';
 import BookingMobileFooter from '../../browse/[id]/components/booking/mobile/BookingMobileFooter';
 import { AltButton } from './AltButton';
+import CloseButton from './CloseButton';
 
 export const Drawer = () => {
   const { isBookingModalOpen, setIsBookingModalOpen } = useContext(BookingContext);
@@ -54,13 +52,7 @@ export const Drawer = () => {
                     <div className=" px-4 sm:px-6  absolute inset-x-0 pt-10 ">
                       <div className="flex justify-between items-center mb-[46px] ">
                         <div className="hidden tablet:block ">
-                          <IconButton
-                            className=""
-                            onClick={closeModal}
-                            icon={<CloseIcon />}
-                            size="regular"
-                            buttonType="link"
-                          />
+                          <CloseButton onClick={closeModal} />
                         </div>
                         <h5 className="font-semibold text-[20px] text-strong leading-[24px] tablet:hidden ">
                           {t('browse:booking.reviewAndConfirm')}
@@ -81,11 +73,11 @@ export const Drawer = () => {
                     {isMobile ? (
                       <BookingMobileFooter closeModal={closeModal} submitForm={submitForm} />
                     ) : (
-                      <div className="py-4 pl-6 pr-4 border-t  bg-white">
+                      <div className="py-4 pl-6 pr-4 border-t h-[72px] bg-white">
                         <div className="flex justify-between  items-center gap-4">
                           <Button
                             className=" tablet:flex"
-                            onClick={closeModal}
+                            onClick={() => setBookingFormStep(2)}
                             label={t('browse:booking.goBack')}
                             buttonType="secondary"
                           />
@@ -106,16 +98,10 @@ export const Drawer = () => {
                   {isMobile ? (
                     <BookingMobileHeader closeModal={closeModal} bookingFormStep={bookingFormStep} />
                   ) : (
-                    <div className=" px-4 sm:px-6 h-[72px] absolute inset-x-0 pt-10">
+                    <div className=" px-4 sm:px-6 absolute inset-x-0 pt-10">
                       <div className="flex justify-between items-center mb-[46px] ">
                         <div className="hidden tablet:block ">
-                          <IconButton
-                            className=""
-                            onClick={closeModal}
-                            icon={<CloseIcon />}
-                            size="regular"
-                            buttonType="link"
-                          />
+                          <CloseButton onClick={closeModal} />
                         </div>
                         <h5 className="font-semibold text-[20px] text-strong leading-[24px] tablet:hidden ">
                           {bookingFormStep == 1
@@ -141,7 +127,6 @@ export const Drawer = () => {
 
                     {bookingFormStep == 1 ? <BookingStepOne /> : bookingFormStep == 2 ? <BookingAddOns /> : null}
                   </div>
-                  
 
                   <div className="py-4 pl-6 pr-4 border-t h-[72px] fixed bottom-0 z-30 inset-x-0 bg-white">
                     <div className="flex justify-between  items-center gap-4">
