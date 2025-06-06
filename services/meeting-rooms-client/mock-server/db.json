@@ -7927,6 +7927,171 @@
         "responseTime": 23,
         "joinedDate": "2024-10-31T06:31:41.122Z"
       }
+    },
+    {
+      "filter": {},
+      "pagination": {
+        "pageNumber": 0,
+        "pageSize": 9
+      },
+      "id": "PNo_s29"
+    },
+    {
+      "filter": {},
+      "pagination": {
+        "pageNumber": 0,
+        "pageSize": 9
+      },
+      "id": "-E93utR"
+    },
+    {
+      "filter": {},
+      "pagination": {
+        "pageNumber": 0,
+        "pageSize": 9
+      },
+      "id": "Ml74qdb"
+    },
+    {
+      "filter": {
+        "pricing": {
+          "isFullDay": false,
+          "min": 50,
+          "max": 10000,
+          "currency": "DKK"
+        }
+      },
+      "pagination": {
+        "pageNumber": 0,
+        "pageSize": 9
+      },
+      "id": "tmSdVur"
+    },
+    {
+      "filter": {},
+      "pagination": {
+        "pageNumber": 0,
+        "pageSize": 9
+      },
+      "id": "bAwmUld"
+    },
+    {
+      "filter": {
+        "pricing": {
+          "isFullDay": false,
+          "min": 50,
+          "max": 10000,
+          "currency": "DKK"
+        }
+      },
+      "pagination": {
+        "pageNumber": 0,
+        "pageSize": 9
+      },
+      "id": "FebUPIk"
+    },
+    {
+      "filter": {},
+      "pagination": {
+        "pageNumber": 0,
+        "pageSize": 9
+      },
+      "id": "EFrq75l"
+    },
+    {
+      "filter": {},
+      "pagination": {
+        "pageNumber": 0,
+        "pageSize": 9
+      },
+      "id": "o6FUagx"
+    },
+    {
+      "filter": {},
+      "pagination": {
+        "pageNumber": 0,
+        "pageSize": 9
+      },
+      "id": "AxKZgiB"
+    },
+    {
+      "filter": {
+        "pricing": {
+          "isFullDay": false,
+          "min": 50,
+          "max": 10000,
+          "currency": "DKK"
+        }
+      },
+      "pagination": {
+        "pageNumber": 0,
+        "pageSize": 9
+      },
+      "id": "GMWFtwV"
+    },
+    {
+      "filter": {},
+      "pagination": {
+        "pageNumber": 0,
+        "pageSize": 9
+      },
+      "id": "PKXRp5T"
+    },
+    {
+      "filter": {},
+      "pagination": {
+        "pageNumber": 0,
+        "pageSize": 9
+      },
+      "id": "MTLZmV5"
+    },
+    {
+      "filter": {},
+      "pagination": {
+        "pageNumber": 0,
+        "pageSize": 9
+      },
+      "id": "IVQ7cP9"
+    },
+    {
+      "filter": {},
+      "pagination": {
+        "pageNumber": 0,
+        "pageSize": 9
+      },
+      "id": "8FC4I_F"
+    },
+    {
+      "filter": {},
+      "pagination": {
+        "pageNumber": 0,
+        "pageSize": 9
+      },
+      "id": "npREY8V"
+    },
+    {
+      "filter": {},
+      "pagination": {
+        "pageNumber": 0,
+        "pageSize": 9
+      },
+      "id": "uZAtTmi"
+    },
+    {
+      "filter": {},
+      "pagination": {
+        "pageNumber": 0,
+        "pageSize": 9
+      },
+      "id": "bonghJ5"
+    },
+    {
+      "filter": {},
+      "pagination": {
+        "pageNumber": 0,
+        "pageSize": 9
+      },
+      "id": "ObRS1Mr"
     }
   ],
   "amenities": [
