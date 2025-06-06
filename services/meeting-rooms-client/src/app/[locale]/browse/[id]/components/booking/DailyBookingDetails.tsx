@@ -10,25 +10,30 @@ import { Input } from '@/app/[locale]/(shared)/components/Input';
 interface DailyBookingDetailsProps {
   date: Date;
   numberOfGuests: number;
+  isMultiDaySelection: boolean;
   onNumberOfGuestsChange: (value: number) => void;
 }
 
 export const DailyBookingDetails: React.FC<DailyBookingDetailsProps> = ({
   date,
   numberOfGuests,
-  onNumberOfGuestsChange
+  onNumberOfGuestsChange,
+  isMultiDaySelection
 }) => {
   const { t } = useTranslation();
 
   const dateId = date.toISOString().split('T')[0];
 
+  const lessThanMinimumCharge = numberOfGuests < 3
+
   return (
-    <div className="space-y-4 pt-4">
+    <div className={`space-y-4 ${isMultiDaySelection && 'pt-4'}`}>
       <div>
         <NumberOfGuestsInput
           label={t('browse:booking.guests')}
           value={numberOfGuests}
           onChange={onNumberOfGuestsChange}
+          hintMessage={lessThanMinimumCharge ? t('browse:booking.minimumChargeApplied') : ''}
         />
       </div>
 
@@ -39,18 +44,16 @@ export const DailyBookingDetails: React.FC<DailyBookingDetailsProps> = ({
               defaultText={t('browse:booking.startTime.placeholder')}
               label={t('browse:booking.startTime.label')}
             />
+            <div className="mt-2">
+              <BookingAvailability
+              // forDate={date}
+              />
+            </div>
           </div>
           <div>
             <BookingListBox
               defaultText={t('browse:booking.endTime.placeholder')}
               label={t('browse:booking.endTime.label')}
-            />
-          </div>
-        </div>
-        <div className="grid grid-cols-1 tablet:grid-cols-2 gap-6">
-          <div className="mt-2">
-            <BookingAvailability
-            // forDate={date}
             />
           </div>
         </div>

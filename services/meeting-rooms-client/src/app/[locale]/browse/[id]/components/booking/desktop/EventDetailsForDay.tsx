@@ -48,7 +48,7 @@ const EventDetailsForDay = ({
           <InfoLabelAndValue label={t('browse:booking.startTime.label')} value={'09:00'} />
           <InfoLabelAndValue label={t('browse:booking.endTime.label')} value={'13:00'} />
         </div>
-        <InfoLabelAndValue label={t('browse:booking.totalTime')} value={'4 hours (half-day)'} />
+        <InfoLabelAndValue label={t('browse:booking.bookingDuration')} value={'4 hours (half-day)'} />
         <InfoLabelAndValue label={t('browse:booking.eventType.label')} value={eventType} />
         {experiences.length > 0 && (
           <div>

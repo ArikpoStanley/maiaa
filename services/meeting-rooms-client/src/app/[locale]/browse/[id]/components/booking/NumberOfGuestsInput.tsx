@@ -4,15 +4,17 @@ import { ErrorMessage } from '@/app/[locale]/(shared)/components/ErrorMessage';
 import { MinusIcon } from '@/app/[locale]/(shared)/icons/MinusIcon';
 import { IconButton } from '@/app/[locale]/(shared)/components/IconButton';
 import { PlusIcon } from '@/app/[locale]/(shared)/icons/PlusIcon';
+import { HintMessage } from '@/app/[locale]/(shared)/components/HintMessage';
 
 interface IProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange'> {
   errorMessage?: string;
   label?: string;
   value: number;
   onChange: (newValue: number) => void;
+  hintMessage?: string;
 }
 
-export const NumberOfGuestsInput = ({ id, label, errorMessage, onChange, value, ...rest }: IProps) => {
+export const NumberOfGuestsInput = ({ id, label, errorMessage, onChange, hintMessage, value, ...rest }: IProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const currentMin = 0;
@@ -61,12 +63,10 @@ export const NumberOfGuestsInput = ({ id, label, errorMessage, onChange, value, 
             }
           )}
         />
-        <div
-          className="absolute inset-y-0 right-0 flex items-center gap-2"
-        >
+        <div className="absolute inset-y-0 right-0 flex items-center gap-2">
           <IconButton
             buttonType="tertiary"
-            size='tiny'
+            size="tiny"
             icon={<MinusIcon />}
             onClick={handleDecrement}
             disabled={isDecrementDisabled}
@@ -74,7 +74,7 @@ export const NumberOfGuestsInput = ({ id, label, errorMessage, onChange, value, 
           />
           <IconButton
             buttonType="tertiary"
-            size='tiny'
+            size="tiny"
             icon={<PlusIcon />}
             onClick={handleIncrement}
             disabled={isDisabled}
@@ -95,6 +95,12 @@ export const NumberOfGuestsInput = ({ id, label, errorMessage, onChange, value, 
         </label>
       </div>
       {errorMessage && <ErrorMessage msg={errorMessage} />}
+
+      {hintMessage && (
+        <div className="!text-body-xs">
+          <p className="mt-2 text-default">{hintMessage}</p>
+        </div>
+      )}
     </div>
   );
 };

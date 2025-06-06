@@ -67,7 +67,7 @@ const BookingStepOne = () => {
   return (
     <>
       <div className="flex flex-col tablet:flex-row gap-4 items-start self-stretch ">
-        <div className="h-[230px] w-full tablet:w-[185px] tablet:h-[104px] rounded-sm ">
+        <div className="h-[228.53px] w-full tablet:w-[157px] tablet:h-[104px] rounded-sm ">
           {/*  eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/background.webp" alt="map" className="w-full rounded-sm h-full object-cover" />
         </div>
@@ -125,6 +125,7 @@ const BookingStepOne = () => {
         <DailyBookingDetails
           date={activeDetailedDate}
           numberOfGuests={numberOfGuests}
+          isMultiDaySelection={isMultiDaySelection}
           onNumberOfGuestsChange={setNumberOfGuests}
         />
 

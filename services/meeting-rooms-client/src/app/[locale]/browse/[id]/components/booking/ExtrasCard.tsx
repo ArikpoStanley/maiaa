@@ -27,7 +27,7 @@ const ExtrasCard: React.FC<ExtrasCardProps> = ({ title, description, img, price 
       <div className="flex-1 grow">
         <h6 className="text-strong text-body-sm font-medium">{title}</h6>
         <div className="text-default text-body-sm my-2">{description}</div>
-        <div className="flex gap-2 items-center tablet:block">
+        <div className="flex gap-4 items-center tablet:block">
           <div className="tablet:hidden">
             <Checkbox
               id={`extras-${title}`}

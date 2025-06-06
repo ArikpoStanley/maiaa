@@ -63,7 +63,7 @@ const ReviewAndConfirmDesktop = () => {
     <div>
       {isMobile ? (
         <div className="flex flex-col gap-4 items-start self-stretch mb-8 ">
-          <div className="h-[230px] w-full tablet:w-[185px] tablet:h-[104px] rounded-sm ">
+          <div className="h-[228.535px] w-full tablet:w-[185px] tablet:h-[104px] rounded-sm ">
             {/*  eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/background.webp" alt="map" className="w-full rounded-sm h-full object-cover" />
           </div>

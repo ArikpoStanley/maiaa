@@ -17,6 +17,7 @@ import BookingMobileHeader from '../../browse/[id]/components/booking/mobile/Boo
 import BookingMobileFooter from '../../browse/[id]/components/booking/mobile/BookingMobileFooter';
 import { AltButton } from './AltButton';
 import CloseButton from './CloseButton';
+import SuccessfulBookingRequest from '../../browse/[id]/components/booking/SuccessfulBookingRequest';
 
 export const Drawer = () => {
   const { isBookingModalOpen, setIsBookingModalOpen } = useContext(BookingContext);
@@ -91,6 +92,44 @@ export const Drawer = () => {
                         </div>
                       </div>
                     )}
+                  </div>
+                </div>
+              ) : bookingFormStep === 4 ? (
+                <div className="flex h-full flex-col overflow-y-auto bg-white shadow-xl relative">
+                  <div className=" px-4 sm:px-6 absolute inset-x-0 pt-10">
+                    <div className="flex justify-between items-center mb-[46px] ">
+                      <div className="hidden tablet:block ">
+                        <CloseButton onClick={closeModal} />
+                      </div>
+
+                      <div />
+                    </div>
+                  </div>
+
+                  <div className="px-6 tablet:px-[80px]  pb-24 pt-[70px] tablet:pt-[106px] ">
+                    <h5 className="font-semibold text-[20px] mb-4 text-strong leading-[24px] hidden tablet:block ">
+                      {t('browse:booking.requestSent')}
+                    </h5>
+
+                    <SuccessfulBookingRequest />
+
+                    <div className="py-4 pl-6 pr-4 border-t h-[72px] fixed bottom-0 z-30 inset-x-0 bg-white">
+                    <div className="flex justify-between  items-center gap-4">
+                      <Button
+                        className=" tablet:flex"
+                        onClick={closeModal}
+                        label={t('browse:booking.backToSpace')}
+                        buttonType="secondary"
+                      />
+                      <AltButton
+                        buttonType="primary"
+                        className="!w-[103px]"
+                        label={t('browse:booking.viewMyBookings')}
+                        iconSuffix
+                        isLoading={false}
+                      />
+                    </div>
+                  </div>
                   </div>
                 </div>
               ) : (
