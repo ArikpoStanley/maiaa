@@ -8,7 +8,11 @@
     "start": "next start",
     "lint": "next lint",
     "format": "prettier --write \"**/*.{js,jsx,ts,tsx,css,scss,md,json}\"",
-    "format-check": "prettier --check \"**/*.{js,jsx,ts,tsx,css,scss,md,json}\""
+    "format-check": "prettier --check \"**/*.{js,jsx,ts,tsx,css,scss,md,json}\"",
+    "mock-server": "node mock-server/server.js",
+    "mock-server:generate": "node mock-server/generate-data.js",
+    "mock-server:dev": "concurrently \"npm run mock-server:generate\" \"nodemon mock-server/server.js\"",
+    "dev:with-mock": "concurrently \"npm run mock-server:dev\" \"npm run dev\""
   },
   "dependencies": {
     "@headlessui/react": "^2.1.1",
@@ -35,6 +39,11 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
+    "@babel/core": "^7.27.4",
+    "@babel/preset-env": "^7.27.2",
+    "@babel/preset-react": "^7.27.1",
+    "@babel/preset-typescript": "^7.27.1",
+    "@faker-js/faker": "^9.8.0",
     "@tailwindcss/aspect-ratio": "^0.4.2",
     "@tailwindcss/forms": "^0.5.7",
     "@types/lodash-es": "^4.17.12",
@@ -45,15 +54,21 @@
     "@types/react-slick": "^0.23.13",
     "@typescript-eslint/eslint-plugin": "^8.33.0",
     "@typescript-eslint/parser": "^8.33.0",
+    "babel-plugin-macros": "^3.1.0",
+    "babel-plugin-transform-export-extensions": "^6.22.0",
+    "concurrently": "^9.1.2",
     "cross-env": "^7.0.3",
     "eslint": "^8.57.1",
     "eslint-config-next": "15.1.4",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-react": "^7.34.3",
+    "json-server": "^0.17.4",
+    "nodemon": "^3.1.10",
     "postcss": "^8",
     "prettier": "^3.3.2",
     "tailwindcss": "^3.4.4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "uuid": "^11.1.0"
   },
   "overrides": {
     "@types/react": "19.0.4",
