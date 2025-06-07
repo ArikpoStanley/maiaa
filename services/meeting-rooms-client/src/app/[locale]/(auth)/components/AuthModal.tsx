@@ -41,11 +41,11 @@ export const AuthModal = ({
               }
             )}
           >
-            {showBackButton && (
+            {/* {showBackButton && (
               <div className="absolute left-0 top-0 pl-4 pt-4">
                 <IconButton onClick={() => onGoBack && onGoBack()} icon={<ChevronLeftIcon />} size="regular" buttonType="link" />
               </div>
-            )}
+            )} */}
             {showCloseButton && (
               <div className="absolute right-0 top-0 pr-4 pt-4">
                 <IconButton onClick={onClose} icon={<CloseIcon />} size="regular" buttonType="link" />

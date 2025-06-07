@@ -17,7 +17,11 @@ import { MessagesIcon } from '@/app/[locale]/(shared)/icons/MessagesIcon';
 import { MenuIcon } from '@/app/[locale]/(shared)/icons/MenuIcon';
 import { LanguageIcon } from '@/app/[locale]/(shared)/icons/LanguageIcon';
 
-export const HeaderDark = () => {
+interface HeaderDarkProps {
+  hideSearch?: boolean;
+}
+
+export const HeaderDark = ({ hideSearch = false }: HeaderDarkProps) => {
   const { t } = useTranslation();
   const { setAuthModalOpen, isUserLoggedIn, authModalOpen } = useContext(AuthenticationContext);
   const { setIsLanguageModalOpen, isLanguageModalOpen } = useContext(LanguageContext);
@@ -35,7 +39,7 @@ export const HeaderDark = () => {
               <img src={`/images/logo_dark.svg`} width={98} height={18} alt={'maiaa logo'} />
             </Link>
 
-            <DesktopSearch />
+            {!hideSearch && <DesktopSearch />}
           </div>
 
           <div className="flex gap-2 items-center">
@@ -47,13 +51,15 @@ export const HeaderDark = () => {
               />
             </div>
 
-            <IconButton
-              onClick={() => setIsSearchModalOpen(true)}
-              buttonType="link"
-              className="tablet:hidden"
-              size="regular"
-              icon={<SearchIcon />}
-            />
+            {!hideSearch && (
+              <IconButton
+                onClick={() => setIsSearchModalOpen(true)}
+                buttonType="link"
+                className="tablet:hidden"
+                size="regular"
+                icon={<SearchIcon />}
+              />
+            )}
 
             <IconButton
               onClick={() => setIsLanguageModalOpen(true)}

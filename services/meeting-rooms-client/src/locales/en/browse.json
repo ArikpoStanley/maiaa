@@ -187,5 +187,66 @@
     "showAllAddOns": "Show all add-ons",
     "showLessAddOns": "Show less add-ons",
     "messageHost": "Message host"
+  },
+  "booking": {
+    "when": "When",
+    "planYourBooking": "Plan your booking",
+    "hostedBy": "Hosted by",
+    "eventDetails": "Event details",
+    "change": "Change",
+    "day": "Day",
+    "days": "Days",
+    "guests": "Guests",
+    "startTime": {
+      "label": "Start time",
+      "placeholder": "Select start time"
+    },
+    "endTime": {
+      "label": "End time",
+      "placeholder": "Select end time"
+    },
+    "availability": "Availability",
+    "eventType": {
+      "label": "Event type",
+      "placeholder": "Select event type"
+    },
+    "comments": {
+      "label": "Comments or requests for the event",
+      "hint": "Share what you want out of your experience"
+    },
+    "additionalInfo": "Additional information",
+    "company": "Company",
+    "contactNo": "Contact number",
+    "bookingOnBehalf": "I am booking on behalf of someone else",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "name": "Name",
+    "phoneNo": "Phone number",
+    "email": "Email",
+    "cancelRequest": "Cancel request",
+    "next": "Next",
+    "addExtras": "Add extras",
+    "experiences": "Experiences",
+    "venue": "Venue",
+    "minimumChargeApplied": "Minimum charge applied",
+    "perPerson": "per person",
+    "addOns": "Add-ons",
+    "goBack": "Go back",
+    "commentsOrSpecialRequests": "Comments or special requests",
+    "pricingSummary": "Pricing summary",
+    "bookingFor": "Booking for",
+    "bookingSubtotal": "Booking Subtotal",
+    "subtotal": "Subtotal",
+    "requestSent": "Booking request sent!",
+    "reviewAndConfirm": "Review and confirm",
+    "viewMyBookings": "View my bookings",
+    "backToSpace": "Back to space",
+    "date": "Date",
+    "totalTime": "Total time",
+    "bookingDuration": "Booking duration",
+    "amount": "Amount",
+    "cancellationPolicy": "Cancellation policy",
+    "freeCancellationBefore": "Cancellation policy",
+    "learnMore": "Learn More"
   }
 }

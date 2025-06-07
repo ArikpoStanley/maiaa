@@ -20,6 +20,8 @@ export const MeetingRoomCard = ({ meetingRoom, disableArrows = false }: Props) =
   const { t } = useTranslation();
   const router = useRouter();
 
+  const maxLength = 75;
+
   const isAvailableForHalfDay = meetingRoom.pricingPlans.some(plan => plan.reservationType === 'half-day');
   const isAvailableForFullDay = meetingRoom.pricingPlans.some(plan => plan.reservationType === 'full-day');
   const isAvailableForHalfAndFullDay = isAvailableForHalfDay && isAvailableForFullDay;
@@ -44,7 +46,11 @@ export const MeetingRoomCard = ({ meetingRoom, disableArrows = false }: Props) =
       <p className="text-strong text-label-xs font-medium leading-[14px]">
         {meetingRoom.primaryLocation.neighborhood}, {meetingRoom.primaryLocation.city}
       </p>
-      <p className="mt-[14px] mb-4 text-body-sm text-default font-light">{meetingRoom.description}</p>
+      <p className="mt-[14px] mb-4 text-body-sm text-default font-light">
+        {meetingRoom.description.length > maxLength
+          ? `${meetingRoom.description.substring(0, maxLength)}...`
+          : meetingRoom.description}
+      </p>
       <div className="flex justify-between text-label-xs text-default">
         <p>
           {1} - {meetingRoom.numberOfGuests} {t('browse:meetingRoomCard.guests')}
