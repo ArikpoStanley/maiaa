@@ -75,12 +75,21 @@ export const BookingEventDateInput = ({
     };
   }, [showCalendar]);
 
-  const handleDateSelectFromCalendar = (date: Date | undefined) => {
+   const handleDateSelectFromCalendar = (date: Date | undefined) => {
     if (date) {
-      const displayValue = formatDateToDisplay(date);
+      const preservedOffset = currentOffset;
+      let displayValue = '';
+
+      if (preservedOffset !== null && preservedOffset > 0) {
+        const endDate = addDays(date, preservedOffset);
+        displayValue = `${formatDateToDisplay(date)} - ${formatDateToDisplay(endDate)}`;
+      } else {
+        displayValue = formatDateToDisplay(date);
+      }
+
       onDateChange({
         baseDate: date,
-        offset: null,
+        offset: preservedOffset,
         displayValue: displayValue,
       });
       setShowCalendar(false);

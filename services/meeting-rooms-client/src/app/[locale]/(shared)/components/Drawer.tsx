@@ -106,7 +106,7 @@ export const Drawer = () => {
                     </div>
                   </div>
 
-                  <div className="px-6 tablet:px-[80px]  pb-24 pt-[70px] tablet:pt-[106px] ">
+                  <div className="px-6 tablet:px-[80px]  pb-24 tablet:pt-[106px] ">
                     <h5 className="font-semibold text-[20px] mb-4 text-strong leading-[24px] hidden tablet:block ">
                       {t('browse:booking.requestSent')}
                     </h5>

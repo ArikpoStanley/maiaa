@@ -241,6 +241,8 @@
     "reviewAndConfirm": "Review and confirm",
     "viewMyBookings": "View my bookings",
     "backToSpace": "Back to space",
+    "vatExemptAmount": "VAT-exempt Amount",
+    "vatLiableAmount": "VAT-liable Amount",
     "date": "Date",
     "totalTime": "Total time",
     "bookingDuration": "Booking duration",

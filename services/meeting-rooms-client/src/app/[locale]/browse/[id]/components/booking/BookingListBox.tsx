@@ -14,8 +14,6 @@ interface BookingListBoxProps {
 export default function BookingListBox({ label, defaultText }: BookingListBoxProps) {
   const [selected, setSelected] = useState<string | null>(null);
 
-  console.log(selected)
-
   return (
     <Listbox value={selected} onChange={setSelected}>
       {label && (

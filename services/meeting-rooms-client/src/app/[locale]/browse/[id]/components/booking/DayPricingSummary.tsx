@@ -107,7 +107,7 @@ const DayPricingSummary = ({
 
       {totalDays > 1 && (
         <>
-          <div className={`my-2 h-px bg-nebula-100 `} />
+          <div className={`my-3 h-px bg-nebula-100 `} />
 
           <div className="flex justify-between text-body-sm font-medium text-strong">
             <div>

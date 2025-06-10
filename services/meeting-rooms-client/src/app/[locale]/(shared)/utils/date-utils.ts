@@ -11,6 +11,15 @@ export const formatDateToDisplay = (date: Date): string => {
   });
 };
 
+
+export const formatDateToISO = (date: Date): string => {
+  if (!date || isNaN(date.getTime())) {
+    // console.error("formatDateToISO received an invalid date.");
+    return 'invalid-date'; 
+  }
+  return date.toISOString().split('T')[0];
+};
+
 export const addDays = (date: Date, days: number): Date => {
   const result = new Date(date);
   result.setDate(result.getDate() + days);
