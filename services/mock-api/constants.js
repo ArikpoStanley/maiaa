@@ -9,6 +9,7 @@ export const possibleVenueOffers =
       { name: 'GroupActivities', category: 'EXPERIENCES' },
       { name: 'Excursions', category: 'EXPERIENCES' }
     ];
+    
 export const possibleAccessibiltyAndCertification = [
       { name: 'EasyToPark', type: 'ACCESSIBILITY' },
       { name: 'CloseToPublicTransportation', type: 'ACCESSIBILITY' },
