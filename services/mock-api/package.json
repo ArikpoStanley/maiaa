@@ -1,0 +1,20 @@
+{
+    "name": "mock-meeting-room-api",
+    "version": "1.0.0",
+    "type": "module",
+    "description": "Dockerised json-server with custom search/filter routes",
+    "scripts": {
+      "seed": "node seed.js",
+      "dev": "nodemon server.js",
+      "start": "node server.js"
+    },
+    "dependencies": {
+      "@faker-js/faker": "^9.8.0",
+      "json-server": "^0.17.4",
+      "uuid": "^11.1.0"
+    },
+    "devDependencies": {
+      "nodemon": "^3.1.10"
+    }
+  }
+  
