@@ -1,26 +1,24 @@
-# Use a full Node.js image for better memory handling in staging
 FROM node:18
 
-# Set the working directory
 WORKDIR /app
 
-# Copy dependency files first (to leverage Docker cache)
+# 1️⃣ install ALL deps (dev + prod)
 COPY package*.json ./
+RUN npm install         
 
-# Install dependencies
-RUN npm install
-
-# Copy the rest of the application
 COPY . .
 
-# Set environment variables for staging
-ENV NODE_ENV=staging
-ENV NEXT_PRIVATE_USE_TURBOPACK=0
+# 3️⃣ build Next.js & generate mock data once
+ENV NODE_ENV=production \
+    NEXT_PUBLIC_STAGE=staging
+RUN npm run build
+RUN npm run mock-server:generate
 
-# Expose ports:
-# - 3000 for Next.js frontend
-# - 3020 for the mock server
+# 4️⃣ expose ports
 EXPOSE 3000 3020
 
-# Run both the Next.js app and mock server
-CMD ["npm", "run", "staging:with-mock"]
+# 5️⃣ launch mock API + Next.js with concurrently
+CMD ["npm", "run", "staging:start"]
+
+    
+    
