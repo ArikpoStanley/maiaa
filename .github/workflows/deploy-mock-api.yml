@@ -2,49 +2,62 @@ name: Deploy Mock API Service
 
 on:
   push:
-    branches:
-      - staging
+    branches: [staging]            
     paths:
-      - "services/mock-api/**"
+      - "services/mock-api/**"    
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
     name: Deploy Mock API to EC2
+    runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+    # 1) Get the code
+    - name: Checkout repository
+      uses: actions/checkout@v4
 
-      - name: Copy files to EC2
-        uses: appleboy/scp-action@master
-        with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ec2-user
-          key: ${{ secrets.EC2_SSH_KEY }}
-          source: "services/mock-api/*"
-          target: "/home/ec2-user/maiaa-staging/mock-api"
+    # 2) Copy only the *contents* of services/mock-api to the host folder
+    - name: Copy files to EC2
+      uses: appleboy/scp-action@v0.1.7       
+      with:
+        host:      ${{ secrets.EC2_HOST }}
+        username:  ec2-user
+        key:       ${{ secrets.EC2_SSH_KEY }}
 
-      - name: SSH and Deploy
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ec2-user
-          key: ${{ secrets.EC2_SSH_KEY }}
-          script: |
-            set -e # Exit on error
+        source: "services/mock-api/**"       
+        target: "/home/ec2-user/maiaa-staging/mock-api"
 
-            echo "Navigating to mock-api service directory..."
-            cd /home/ec2-user/maiaa-staging/mock-api
+      
+        strip_components: 2
 
-            echo "Stopping and removing old container if it exists..."
-            docker stop mock-api-container || true
-            docker rm mock-api-container || true
+        rm: true              
+        overwrite: true       
 
-            echo "Building new Docker image..."
-            docker build -t mock-api-image:latest .
+    # 3) Build & run the container on the EC2 box
+    - name: SSH and deploy
+      uses: appleboy/ssh-action@v0.1.7
+      with:
+        host:      ${{ secrets.EC2_HOST }}
+        username:  ec2-user
+        key:       ${{ secrets.EC2_SSH_KEY }}
+        script: |
+          set -e
 
-            echo "Running new container..."
-            docker run -d --name mock-api-container -p 3020:3020 --restart always mock-api-image:latest
+          cd /home/ec2-user/maiaa-staging/mock-api
 
-            echo "Deployment of mock-api service completed successfully!!"
+          # Stop + remove previous container if any
+          docker stop mock-api-container || true
+          docker rm   mock-api-container || true
+
+          # Build the image (use cache when possible)
+          docker build -t mock-api-image:latest .
+
+          # Launch (persists db.json in a named volume)
+          docker run -d \
+            --name mock-api-container \
+            -p 3020:3020 \
+            --restart always \
+            -v mock_api_data:/data \
+            mock-api-image:latest
+
+          echo "✅  Mock-API deployed!"
