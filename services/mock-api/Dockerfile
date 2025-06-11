@@ -10,7 +10,7 @@
     COPY server.js seed.js constants.js ./
     COPY entrypoint.sh /usr/local/bin/entrypoint.sh
     
-    # Where json-server will read/write data
+    # Where json-server will read/write dataa
     VOLUME ["/data"]
     ENV PORT=3020
     
