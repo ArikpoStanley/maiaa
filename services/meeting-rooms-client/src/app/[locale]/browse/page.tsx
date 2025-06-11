@@ -23,7 +23,7 @@ function BrowsePage(props: IProps) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   useEffect(() => {
-    fetch('http://localhost:3020/meetingRooms')
+    fetch('https://mock-api.maiaa.app/meetingRooms')
       .then(res => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();

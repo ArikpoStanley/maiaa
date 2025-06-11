@@ -18,7 +18,7 @@ function DetailsPage() {
   useEffect(() => {
     if (!id) return;
 
-    fetch(`http://localhost:3020/meetingRooms/${id}`)
+    fetch(`https://mock-api.maiaa.app/meetingRooms/${id}`)
       .then(res => {
         if (!res.ok) {
           throw new Error(`Failed to fetch: ${res.status} ${res.statusText}`);
