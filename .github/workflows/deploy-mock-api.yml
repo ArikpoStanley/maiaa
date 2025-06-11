@@ -47,4 +47,4 @@ jobs:
             echo "Running new container..."
             docker run -d --name mock-api-container -p 3020:3020 --restart always mock-api-image:latest
 
-            echo "Deployment of mock-api service completed successfully!"
+            echo "Deployment of mock-api service completed successfully!!"
