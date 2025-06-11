@@ -194,8 +194,8 @@
     "hostedBy": "Hosted by",
     "eventDetails": "Event details",
     "change": "Change",
-    "day": "Day",
-    "days": "Days",
+    "day": "day",
+    "days": "days",
     "guests": "Guests",
     "startTime": {
       "label": "Start time",

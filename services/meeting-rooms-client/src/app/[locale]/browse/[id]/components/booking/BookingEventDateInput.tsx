@@ -47,9 +47,9 @@ export const BookingEventDateInput = ({
 
     if (currentOffset !== null && currentOffset > 0) {
       const endDate = addDays(baseDate, currentOffset);
-      newDisplayValue = `${formatDateToDisplay(baseDate)} - ${formatDateToDisplay(endDate)}`;
+      newDisplayValue = `${formatDateToDisplay(baseDate, true)} - ${formatDateToDisplay(endDate, true)}`;
     } else {
-      newDisplayValue = formatDateToDisplay(baseDate);
+      newDisplayValue = formatDateToDisplay(baseDate, true);
     }
     setInputDisplayValue(newDisplayValue);
   }, [baseDate, currentOffset]);
@@ -146,7 +146,10 @@ export const BookingEventDateInput = ({
           />
           <div
             ref={toggleButtonRef}
-            className="absolute inset-y-0 right-0 flex items-center cursor-pointer" 
+            className={classNames(
+              'absolute inset-y-0 right-0 flex items-center cursor-pointer p-2', // Added padding for the focus ring to have space
+              'focus:outline-none focus-visible:ring-2 focus-visible:ring-nebula-400 focus-visible:ring-offset-2 rounded-md'
+            )} 
             onClick={toggleCalendar}
             role="button"
             tabIndex={0}
@@ -155,7 +158,7 @@ export const BookingEventDateInput = ({
             aria-expanded={showCalendar}
             aria-label="Toggle calendar"
           >
-            <span className="text-link text-body-sm font-semibold" aria-hidden="true">
+            <span className="text-link text-body-sm font-semibold " aria-hidden="true">
               Change
             </span>
           </div>

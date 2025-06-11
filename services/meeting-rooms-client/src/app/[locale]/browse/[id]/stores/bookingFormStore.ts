@@ -6,6 +6,9 @@ export interface DailyBookingData {
   endTime: string | null;
   eventType: string | null;
   comments: string;
+  selectedAddOns: Record<string, number>;
+  selectedExperiences: Record<string, number>;
+  specialRequests: string;
 }
 
 export interface AdditionalInfoData {
@@ -25,18 +28,22 @@ interface BookingFormState {
 }
 
 interface BookingFormActions {
-  initializeDays: (dates: string[]) => void;
+  initializeDays: (dates: string[], initialGuestCount?: number | null) => void;
   updateDailyDetail: (date: string, field: keyof DailyBookingData, value: any) => void;
   getDayData: (date: string) => DailyBookingData;
   updateAdditionalInfo: (field: keyof AdditionalInfoData, value: any) => void;
+  setExtraQuantity: (date: string, extraType: 'addOn' | 'experience', extraId: string, quantity: number) => void;
 }
 
 const defaultDailyState: DailyBookingData = {
   numberOfGuests: 1,
-  startTime: '',
+  startTime: '08:00',
   endTime: null,
   eventType: null,
-  comments: ''
+  comments: '',
+  selectedAddOns: {},
+  selectedExperiences: {},
+  specialRequests: ''
 };
 
 const defaultAdditionalInfoState: AdditionalInfoData = {
@@ -53,13 +60,16 @@ const defaultAdditionalInfoState: AdditionalInfoData = {
 export const useBookingFormStore = create<BookingFormState & BookingFormActions>((set, get) => ({
   dailyData: {},
   additionalInfo: defaultAdditionalInfoState,
-  initializeDays: (dates: string[]) => {
+  initializeDays: (dates: string[], initialGuestCount?: number | null) => {
     set(state => {
       const newDailyData = { ...state.dailyData };
       let needsUpdate = false;
       dates.forEach(date => {
         if (!newDailyData[date]) {
-          newDailyData[date] = { ...defaultDailyState };
+          newDailyData[date] = {
+            ...defaultDailyState,
+            numberOfGuests: initialGuestCount ?? defaultDailyState.numberOfGuests
+          };
           needsUpdate = true;
         }
       });
@@ -90,5 +100,31 @@ export const useBookingFormStore = create<BookingFormState & BookingFormActions>
         [field]: value
       }
     }));
+  },
+
+  setExtraQuantity: (date, extraType, extraId, quantity) => {
+    set(state => {
+      const dayData = state.dailyData[date];
+      if (!dayData) return {};
+
+      const recordKey = extraType === 'addOn' ? 'selectedAddOns' : 'selectedExperiences';
+      const newRecord = { ...dayData[recordKey] };
+
+      if (quantity > 0) {
+        newRecord[extraId] = quantity;
+      } else {
+        delete newRecord[extraId];
+      }
+
+      return {
+        dailyData: {
+          ...state.dailyData,
+          [date]: {
+            ...dayData,
+            [recordKey]: newRecord
+          }
+        }
+      };
+    });
   }
 }));

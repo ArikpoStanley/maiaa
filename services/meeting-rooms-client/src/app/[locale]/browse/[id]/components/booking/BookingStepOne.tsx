@@ -23,15 +23,9 @@ const BookingStepOne = () => {
   const initializeDays = useBookingFormStore(state => state.initializeDays);
   const meetingRoom = useMeetingRoomStore(state => state.meetingRoom);
 
-  console.log(additionalInfo)
-
   const {
-    location,
-    searchLocationInput,
-    activeColumn,
-    availableNeighborhoods,
     date: dateFromSearch,
-    numberOfGuests: numberOfGuestsFromSearch
+      numberOfGuests: numberOfGuestsFromSearch
   } = useContext(SearchContext);
 
   const [currentBaseDate, setCurrentBaseDate] = useState<Date>(dateFromSearch ?? new Date());
@@ -56,8 +50,8 @@ const BookingStepOne = () => {
 
   useEffect(() => {
     const dateStrings = allSelectedDates.map(date => formatDateToISO(date));
-    initializeDays(dateStrings);
-  }, [allSelectedDates, initializeDays]);
+    initializeDays(dateStrings, numberOfGuestsFromSearch);
+  }, [allSelectedDates, initializeDays, numberOfGuestsFromSearch]);
 
   const generatedTabs = useMemo((): UnderlineTabItem[] => {
     if (!isMultiDaySelection) {

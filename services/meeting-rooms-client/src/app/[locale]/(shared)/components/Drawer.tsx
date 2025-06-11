@@ -74,7 +74,7 @@ export const Drawer = () => {
                     {isMobile ? (
                       <BookingMobileFooter closeModal={closeModal} submitForm={submitForm} />
                     ) : (
-                      <div className="py-4 pl-6 pr-4 border-t h-[72px] bg-white">
+                      <div className="py-4 pl-6 pr-4 border-t h-[80px] bg-white">
                         <div className="flex justify-between  items-center gap-4">
                           <Button
                             className=" tablet:flex"
@@ -113,7 +113,7 @@ export const Drawer = () => {
 
                     <SuccessfulBookingRequest />
 
-                    <div className="py-4 pl-6 pr-4 border-t h-[72px] fixed bottom-0 z-30 inset-x-0 bg-white">
+                    <div className="py-4 pl-6 pr-4 border-t h-[80px] fixed bottom-0 z-30 inset-x-0 bg-white">
                     <div className="flex justify-between  items-center gap-4">
                       <Button
                         className=" tablet:flex"
@@ -167,7 +167,7 @@ export const Drawer = () => {
                     {bookingFormStep == 1 ? <BookingStepOne /> : bookingFormStep == 2 ? <BookingAddOns /> : null}
                   </div>
 
-                  <div className="py-4 pl-6 pr-4 border-t h-[72px] fixed bottom-0 z-30 inset-x-0 bg-white">
+                  <div className="py-4 pl-6 pr-4 border-t h-[80px] fixed bottom-0 z-30 inset-x-0 bg-white">
                     <div className="flex justify-between  items-center gap-4">
                       <Button
                         className=" tablet:flex"

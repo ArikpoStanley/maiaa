@@ -209,7 +209,7 @@ export const UnderlineTabs: React.FC<UnderlineTabsProps> = ({
               tabIndex={activeIndex === index ? 0 : -1}
               onClick={() => handleTabClick(index)}
               className={classNames(
-                'pt-4 pb-2 pr-6 text-body-sm focus:outline-none focus:z-10 transition-colors shrink-0',
+                'pt-4 pb-2 pr-6 text-body-sm focus:outline-none focus:z-10 transition-colors shrink-0 border-b-2 border-transparent',
                 tabButtonClassName,
                 activeIndex === index
                   ? classNames('text-strong font-medium', activeTabButtonClassName)
@@ -221,7 +221,7 @@ export const UnderlineTabs: React.FC<UnderlineTabsProps> = ({
           ))}
           <div
             className={classNames(
-              'absolute bottom-[-1px] h-0.5 transition-all duration-300 ease-in-out pointer-events-none',
+              'absolute bottom-0 h-0.5 transition-all duration-300 ease-in-out pointer-events-none',
               animatedUnderlineClassName
             )}
             style={underlineStyle}

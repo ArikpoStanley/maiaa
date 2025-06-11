@@ -2,7 +2,7 @@ import React from 'react'
 
 const NotificationsSettings = () => {
   return (
-    <div>NotificationsSettings</div>
+    <div></div>
   )
 }
 

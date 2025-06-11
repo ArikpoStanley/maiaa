@@ -12,7 +12,7 @@ const AccountPage = () => {
     <div>
       <HeaderDark hideSearch />
 
-      <div className='max-w-[864px] mx-auto pt-12 pb-[126px] '>
+      <div className='px-5 desktop:px-0 tablet:max-w-[864px] mx-auto pt-12 pb-[126px] '>
         <h6 className='text-display-sm leading-7 font-normal mb-8 '>
            {t('account:form.yourAccount')}
         </h6>

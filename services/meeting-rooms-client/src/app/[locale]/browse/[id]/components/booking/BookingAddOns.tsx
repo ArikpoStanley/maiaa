@@ -1,81 +1,81 @@
-import { UnderlineTabs } from '@/app/[locale]/(shared)/components/UnderlineTabs';
-import React from 'react';
-import { useTranslation } from 'react-i18next';
-import ExtrasCard from './ExtrasCard';
-import Textarea from '@/app/[locale]/(shared)/components/Textarea';
-import { useMeetingRoomStore } from '../../../stores/useMeetingRoomStore';
+// app/[locale]/browse/[id]/components/booking/BookingAddOns.tsx
+'use client';
 
-const exampleDays = [
-  {
-    id: '1',
-    label: 'Saturday, May 31',
-    content: <></>
-  },
-  {
-    id: '2',
-    label: 'Sunday, June 1',
-    content: <></>
-  }
-];
+import { UnderlineTabs, Tab as UnderlineTabItem } from '@/app/[locale]/(shared)/components/UnderlineTabs';
+import React, { useMemo, useState, useEffect } from 'react';
+import { useBookingFormStore } from '../../stores/bookingFormStore';
+import { formatDateToDisplay, formatDateToISO } from '@/app/[locale]/(shared)/utils/date-utils';
+import { DailyAddOns } from './DailyAddOns';
 
 const BookingAddOns = () => {
-  const { t } = useTranslation();
+  // --- State and Store Hooks ---
 
-  const meetingRoom = useMeetingRoomStore(state => state.meetingRoom);
+  // Get the entire map of day-specific data from the store.
+  // This will trigger re-renders if days are added or removed.
+  const dailyData = useBookingFormStore(state => state.dailyData);
+  
+  // Local state to manage which tab is currently active.
+  const [activeTabId, setActiveTabId] = useState<string | null>(null);
 
-  if (!meetingRoom) {
-    return <></>;
+  // --- Memoized Tab Generation ---
+
+  const generatedTabs = useMemo((): UnderlineTabItem[] => {
+    // Get the dates (keys of the dailyData object), sort them, and map to tab objects.
+    return Object.keys(dailyData)
+      .sort((a, b) => new Date(a).getTime() - new Date(b).getTime())
+      .map(dateStr => {
+        const date = new Date(dateStr);
+        return {
+          id: dateStr,
+          label: formatDateToDisplay(date),
+          // The content for each tab is our smart DailyAddOns component.
+          // We pass it the specific date it needs to render.
+          content: <DailyAddOns date={date} />,
+        };
+      });
+  }, [dailyData]);
+
+  // --- Effect to set the initial active tab ---
+
+  useEffect(() => {
+    if (!activeTabId && generatedTabs.length > 0) {
+      setActiveTabId(generatedTabs[0].id);
+    }
+  }, [generatedTabs, activeTabId]);
+
+  const activeTabIndex = useMemo(() => {
+    if (!activeTabId) return 0;
+    const index = generatedTabs.findIndex(tab => tab.id === activeTabId);
+    return index >= 0 ? index : 0;
+  }, [activeTabId, generatedTabs]);
+
+  // --- Event Handler ---
+
+  const handleTabChange = (index: number, tabId: string) => {
+    setActiveTabId(tabId);
+  };
+
+  // --- Render Logic ---
+
+  if (generatedTabs.length === 0) {
+    return <div>Please select a date in the previous step to add extras.</div>;
   }
 
+  // If there's only one day selected, we don't need tabs.
+  // Just render the DailyAddOns component directly for a cleaner UI.
+  if (generatedTabs.length === 1) {
+    const singleDate = new Date(generatedTabs[0].id);
+    return <DailyAddOns date={singleDate} />;
+  }
+
+  // If there are multiple days, render the full tabbed interface.
   return (
     <div>
       <UnderlineTabs
-        tabs={exampleDays}
-        activeIndex={0}
-        // activeIndex={activeTabIndexForTabs}
-        // onTabChange={handleTabSelectionChange}
+        tabs={generatedTabs}
+        activeIndex={activeTabIndex}
+        onTabChange={handleTabChange}
       />
-
-      {meetingRoom.venueOffers.length && (
-        <div className="mt-8">
-          <h6 className="text-strong text-body-md font-semibold mb-4">{t('browse:booking.experiences')}</h6>
-
-          <div className="space-y-4">
-            {meetingRoom.venueOffers.map(offer => (
-              <ExtrasCard
-                key={offer.id}
-                title={offer.name}
-                description="Lorem ipsum dolor sit amet consectetur. Ut velit tortor adipiscing ullamcorper condimentum convallis tristique. Laoreet massa urna dui leo curabitur pharetra sit mauris."
-                price="220 DKK"
-                img="/experience-1.png"
-              />
-            ))}
-          </div>
-        </div>
-      )}
-
-      {meetingRoom.addOns.length && (
-        <div className="mt-8">
-          <h6 className="text-strong text-body-md font-semibold mb-4">{t('browse:booking.addOns')}</h6>
-
-          <div className="space-y-4">
-            {meetingRoom.addOns.map(addOn => (
-              <div className="" key={addOn.id}>
-                <ExtrasCard
-                  title={addOn.name}
-                  description="Lorem ipsum dolor sit amet consectetur. Ut velit tortor adipiscing ullamcorper condimentum convallis tristique"
-                  price={`${addOn.pricingPlan.amount} ${addOn.pricingPlan.currency}`}
-                  img={'/add-on-1.png'}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      <div className="mt-8">
-        <Textarea placeholder={t('browse:booking.commentsOrSpecialRequests')} />
-      </div>
     </div>
   );
 };

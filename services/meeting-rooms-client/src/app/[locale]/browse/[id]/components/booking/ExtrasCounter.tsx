@@ -5,8 +5,12 @@ import { useIsMobile } from '@/app/[locale]/(shared)/hooks/useIsMobile';
 import { MinusIcon } from '@/app/[locale]/(shared)/icons/MinusIcon';
 import { PlusIcon } from '@/app/[locale]/(shared)/icons/PlusIcon';
 
-export const ExtrasCounter = () => {
-  const [amount, setAmount] = useState<number>(1);
+interface ExtrasCounterProps {
+  value: number;
+  onChange: (newValue: number) => void;
+}
+
+export const ExtrasCounter = ({ value, onChange }: ExtrasCounterProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [wasInputFocused, setWasInputFocused] = useState(false);
@@ -15,24 +19,26 @@ export const ExtrasCounter = () => {
   useClickOutside(wrapperRef, () => setWasInputFocused(false));
 
   const decreaseamount = () => {
-    if (amount > 0) {
-      setAmount(prevState => prevState - 1);
-    }
+    const newValue = Math.max(0, value - 1);
+    onChange(newValue);
     if (wasInputFocused && isMobile) {
       inputRef.current?.focus();
     }
   };
 
   const increaseamount = () => {
-    setAmount(prevState => prevState + 1);
+    onChange(value + 1);
     if (wasInputFocused && isMobile) {
       inputRef.current?.focus();
     }
   };
 
-  const handleGuestsNumberInputChange = (value: string) => {
-    if (!isNaN(Number(value)) && Number(value) <= 150) {
-      setAmount(Number(value));
+  const handleInputChange = (inputValue: string) => {
+    const numValue = parseInt(inputValue, 10);
+    if (inputValue === '') {
+      onChange(0);
+    } else if (!isNaN(numValue) && numValue >= 0) {
+      onChange(numValue);
     }
   };
 
@@ -44,12 +50,11 @@ export const ExtrasCounter = () => {
       <IconButton buttonType="tertiary" onClick={decreaseamount} icon={<MinusIcon />} />
 
       <input
-        value={amount}
+        value={String(value)}
         ref={inputRef}
-        onFocus={() => setWasInputFocused(true)}
         type="tel"
         className={` ${isMobile && 'w-full flex-1'} py-2 mx-2 border rounded-full w-[64px] border-nebula-100 text-body-md text-strong text-center focus:ring-nebula focus:border-nebula`}
-        onChange={event => handleGuestsNumberInputChange(event.target.value)}
+        onChange={event => handleInputChange(event.target.value)}
       />
 
       <IconButton buttonType="tertiary" onClick={increaseamount} icon={<PlusIcon />} />

@@ -19,7 +19,7 @@ const BookingStartTime = ({ label, defaultText }: BookingListBoxProps) => {
             </label>
           )}
           <div className="relative mt-2">
-            <ListboxButton className="grid w-full cursor-default grid-cols-1 bg-white py-1.5 pr-1 text-left text-gray-900 outline-1 -outline-offset-1 outline-gray-300 focus:outline-2 focus:-outline-offset-2 sm:text-sm/6 border-0 border-b border-nebula-200 appearance-none focus:outline-none focus:ring-0 peer ">
+            <ListboxButton className="grid w-full cursor-pointer grid-cols-1 bg-white py-1.5 pr-1 text-left text-gray-900 outline-1 -outline-offset-1 outline-gray-300 focus:outline-2 focus:-outline-offset-2 sm:text-sm/6 border-0 border-b border-nebula-200 appearance-none focus:outline-none focus:ring-0 peer ">
               <span className="col-start-1 row-start-1 flex items-center gap-3 pr-6">
                 <span className={`block truncate`}>
                     {defaultText}
