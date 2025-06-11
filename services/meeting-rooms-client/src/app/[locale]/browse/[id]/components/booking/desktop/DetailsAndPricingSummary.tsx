@@ -2,6 +2,7 @@ import { Avatar } from '@/app/[locale]/(shared)/components/Avatar';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import DayPricingSummary from '../DayPricingSummary';
+import { useMeetingRoomStore } from '@/app/[locale]/browse/stores/useMeetingRoomStore';
 
 const dummySummary = [
   {
@@ -22,16 +23,6 @@ const dummySummary = [
         addOnName: 'Morning breakfast',
         frequency: 8,
         cost: 300
-      },
-      {
-        addOnName: 'Fruit',
-        frequency: 8,
-        cost: 300
-      },
-      {
-        addOnName: 'Afternoon coffee',
-        frequency: 8,
-        cost: 220
       }
     ]
   },
@@ -48,39 +39,63 @@ const dummySummary = [
         cost: 240
       }
     ],
-    addOns: [
-      {
-        addOnName: 'Morning breakfast',
-        frequency: 8,
-        cost: 300
-      },
-      {
-        addOnName: 'Fruit',
-        frequency: 8,
-        cost: 300
-      },
-      {
-        addOnName: 'Afternoon coffee',
-        frequency: 8,
-        cost: 220
-      }
-    ]
+    addOns: []
   }
 ];
 
 const DetailsAndPricingSummary = ({ isMobile = false }: { isMobile?: boolean }) => {
   const { t } = useTranslation();
 
-  const vatRate = 0.25;
+  const meetingRoom = useMeetingRoomStore(state => state.meetingRoom);
 
-  const bookingSubtotal = dummySummary.reduce((acc, day) => {
+  const vatRate = meetingRoom?.vatInfo?.vatRate ?? 0;
+  const vatAppliesTo = meetingRoom?.vatInfo?.vatAppliesTo ?? 'none';
+
+  const bookingSubtotal = dummySummary.reduce((total, day) => {
     const dayVenueCost = day.venue.cost;
-    const dayExperiencesCost = day.experiences ? day.experiences.reduce((expAcc, exp) => expAcc + exp.cost, 0) : 0;
-    const dayAddOnsCost = day.addOns ? day.addOns.reduce((addOnAcc, addOn) => addOnAcc + addOn.cost, 0) : 0;
-    return acc + dayVenueCost + dayExperiencesCost + dayAddOnsCost;
+    const dayExperiencesCost = day.experiences?.reduce((acc, exp) => acc + exp.cost, 0) ?? 0;
+    const dayAddOnsCost = day.addOns?.reduce((acc, addOn) => acc + addOn.cost, 0) ?? 0;
+    return total + dayVenueCost + dayExperiencesCost + dayAddOnsCost;
   }, 0);
 
-  const calculatedVatAmount = bookingSubtotal * vatRate;
+  let vatLiableAmount = 0;
+  let vatExemptAmount = 0;
+
+  switch (vatAppliesTo) {
+    case 'all':
+      vatLiableAmount = bookingSubtotal;
+      vatExemptAmount = 0;
+      break;
+
+    case 'required':
+      const { liable, exempt } = dummySummary.reduce(
+        (totals, day) => {
+          const totalCostForDay =
+            day.venue.cost +
+            (day.experiences?.reduce((acc, exp) => acc + exp.cost, 0) ?? 0) +
+            (day.addOns?.reduce((acc, addOn) => acc + addOn.cost, 0) ?? 0);
+
+          if (day.addOns && day.addOns.length > 0) {
+            totals.liable += totalCostForDay;
+          } else {
+            totals.exempt += totalCostForDay;
+          }
+          return totals;
+        },
+        { liable: 0, exempt: 0 }
+      );
+      vatLiableAmount = liable;
+      vatExemptAmount = exempt;
+      break;
+
+    case 'none':
+    default:
+      vatLiableAmount = 0;
+      vatExemptAmount = bookingSubtotal;
+      break;
+  }
+
+  const calculatedVatAmount = vatLiableAmount * vatRate;
   const totalAmount = bookingSubtotal + calculatedVatAmount;
 
   const formatCurrency = (value: number) => {
@@ -100,8 +115,8 @@ const DetailsAndPricingSummary = ({ isMobile = false }: { isMobile?: boolean }) 
             <div className="grow shrink-0 basis-0 flex items-start gap-2 self-stretch">
               <div className="flex flex-col tablet:flex-row justify-between items-start w-full">
                 <div>
-                  <h6 className="text-strong text-body-sm font-semibold mb-1 ">Nice meeting room</h6>
-                  <div className="text-body-sm font-normal text-default ">Vestebro, Copenhagen</div>
+                  <h6 className="text-strong text-body-sm font-semibold mb-1 ">{meetingRoom?.title}</h6>
+                  <div className="text-body-sm font-normal text-default ">{meetingRoom?.primaryLocation.neighborhood}, {meetingRoom?.primaryLocation.city}</div>
                 </div>
               </div>
             </div>
@@ -110,7 +125,7 @@ const DetailsAndPricingSummary = ({ isMobile = false }: { isMobile?: boolean }) 
                 <Avatar src="/icons/avatar.svg" className={`cursor-pointer shrink-0`} size="sm" />
 
                 <div className="grow w-full text-body-sm text-strong flex-1">
-                  {t('browse:booking.hostedBy')} Jane Austin
+                  {t('browse:booking.hostedBy')} {meetingRoom?.host.name}
                 </div>
               </div>
             </div>
@@ -137,16 +152,31 @@ const DetailsAndPricingSummary = ({ isMobile = false }: { isMobile?: boolean }) 
 
         {dummySummary.length > 0 && (
           <div className={`${dummySummary.length > 1 && 'pt-6'} `}>
-            {dummySummary.length == 1 && <div className={`my-2 h-px bg-nebula-100 `} />}
+            {dummySummary.length === 1 && <div className={`my-3 h-px bg-nebula-100 `} />}
             <div className="flex justify-between text-body-sm mb-2 text-strong">
               <div>{t('browse:booking.bookingSubtotal')}</div>
               <div className="text-right">{formatCurrency(bookingSubtotal)}</div>
             </div>
+
+            {vatAppliesTo === 'required' && vatLiableAmount > 0 && (
+              <>
+                <div className={`mt-1 mb-3 h-px bg-nebula-100 `} />
+                <div className="flex justify-between text-body-sm mb-2 text-strong">
+                  <div>{t('browse:booking.vatExemptAmount')}</div>
+                  <div className="text-right">{formatCurrency(vatExemptAmount)}</div>
+                </div>
+                <div className="flex justify-between text-body-sm mb-2 text-strong">
+                  <div>{t('browse:booking.vatLiableAmount')}</div>
+                  <div className="text-right">{formatCurrency(vatLiableAmount)}</div>
+                </div>
+              </>
+            )}
+
             <div className="flex justify-between text-body-sm mb-2 text-strong">
               <div>VAT ({vatRate * 100}%)</div>
               <div className="text-right">{formatCurrency(calculatedVatAmount)}</div>
             </div>
-            <div className={`my-2 h-px bg-nebula-100 `} />
+            <div className={`my-3 h-px bg-nebula-100 `} />
 
             <div className="flex justify-between text-body-md font-medium text-strong">
               <div>Total</div>
@@ -154,21 +184,6 @@ const DetailsAndPricingSummary = ({ isMobile = false }: { isMobile?: boolean }) 
             </div>
           </div>
         )}
-
-        {/* <div className="mt-2 space-y-2">
-          <div className="flex justify-between text-body-sm mb-2 last:mb-0 text-strong">
-            <div>Subtotal</div>
-            <div className="text-right">81.370 DKK</div>
-          </div>
-          <div className="flex justify-between text-body-sm mb-2 last:mb-0 text-strong">
-            <div>VAT (25%)</div>
-            <div className="text-right">20.370 DKK</div>
-          </div>
-          <div className="flex justify-between text-body-sm font-medium mb-2 last:mb-0 text-strong">
-            <div>Total</div>
-            <div className="text-right">101.370 DKK</div>
-          </div>
-        </div> */}
       </div>
     </>
   );

@@ -7,7 +7,11 @@ const SuccessfulBookingRequest = () => {
 
   return (
     <div>
-      <p className="text-default mb-8 text-body-sm">
+      <h5 className="font-semibold text-[20px] mt-6 mb-2 text-strong leading-[24px] tablet:hidden">
+        {t('browse:booking.requestSent')}
+      </h5>
+
+      <p className="text-default mb-6 tablet:mb-8 text-body-sm">
         We’ve notified the host — they’ll review your request and get back to you shortly. <br /> You’ll receive an
         email as soon as they respond.
       </p>
@@ -41,7 +45,7 @@ const SuccessfulBookingRequest = () => {
         </div>
       </div>
 
-      <div className="my-8 h-px bg-neutral-100" />
+      <div className="my-6 tablet:my-8 h-px bg-neutral-100" />
 
       <div>
         <div className="text-body-md font-semibold mb-2">What happens next?</div>
@@ -57,9 +61,9 @@ const SuccessfulBookingRequest = () => {
         </div>
       </div>
 
-      <div className="my-8 h-px bg-neutral-100" />
+      <div className="my-6 tablet:my-8 h-px bg-neutral-100" />
 
-      <p className="text-default  text-body-sm">
+      <p className="text-default  text-body-sm ">
         We believe the best gatherings start with the right space — we&apos;re glad you&apos;re here with us.
       </p>
     </div>

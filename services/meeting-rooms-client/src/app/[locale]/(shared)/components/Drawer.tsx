@@ -74,7 +74,7 @@ export const Drawer = () => {
                     {isMobile ? (
                       <BookingMobileFooter closeModal={closeModal} submitForm={submitForm} />
                     ) : (
-                      <div className="py-4 pl-6 pr-4 border-t h-[72px] bg-white">
+                      <div className="py-4 pl-6 pr-4 border-t h-[80px] bg-white">
                         <div className="flex justify-between  items-center gap-4">
                           <Button
                             className=" tablet:flex"
@@ -106,14 +106,14 @@ export const Drawer = () => {
                     </div>
                   </div>
 
-                  <div className="px-6 tablet:px-[80px]  pb-24 pt-[70px] tablet:pt-[106px] ">
+                  <div className="px-6 tablet:px-[80px]  pb-24 tablet:pt-[106px] ">
                     <h5 className="font-semibold text-[20px] mb-4 text-strong leading-[24px] hidden tablet:block ">
                       {t('browse:booking.requestSent')}
                     </h5>
 
                     <SuccessfulBookingRequest />
 
-                    <div className="py-4 pl-6 pr-4 border-t h-[72px] fixed bottom-0 z-30 inset-x-0 bg-white">
+                    <div className="py-4 pl-6 pr-4 border-t h-[80px] fixed bottom-0 z-30 inset-x-0 bg-white">
                     <div className="flex justify-between  items-center gap-4">
                       <Button
                         className=" tablet:flex"
@@ -167,12 +167,12 @@ export const Drawer = () => {
                     {bookingFormStep == 1 ? <BookingStepOne /> : bookingFormStep == 2 ? <BookingAddOns /> : null}
                   </div>
 
-                  <div className="py-4 pl-6 pr-4 border-t h-[72px] fixed bottom-0 z-30 inset-x-0 bg-white">
+                  <div className="py-4 pl-6 pr-4 border-t h-[80px] fixed bottom-0 z-30 inset-x-0 bg-white">
                     <div className="flex justify-between  items-center gap-4">
                       <Button
                         className=" tablet:flex"
-                        onClick={closeModal}
-                        label={t('browse:booking.cancelRequest')}
+                        onClick={() => setBookingFormStep(1)}
+                        label={t('browse:booking.goBack')}
                         buttonType="secondary"
                       />
                       <AltButton

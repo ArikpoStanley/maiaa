@@ -38,6 +38,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { HeartIcon } from '@/app/[locale]/(shared)/icons/HeartIcon';
 import { IconButton } from '@/app/[locale]/(shared)/components/IconButton';
 import { Gallery } from './Gallery';
+import { useMeetingRoomStore } from '../../stores/useMeetingRoomStore';
+import Loading from '../../loading';
 
 export const MeetingRoomDetailsDesktop = () => {
   const { t } = useTranslation();
@@ -48,6 +50,8 @@ export const MeetingRoomDetailsDesktop = () => {
   const [activeSection, setActiveSection] = useState<MeetingRoomDetailsSectionEnum>(
     MeetingRoomDetailsSectionEnum.Overview
   );
+
+  const meetingRoom = useMeetingRoomStore(state => state.meetingRoom);
 
   const overviewSectionRef = useRef<HTMLElement | null>(null);
   const detailsSectionRef = useRef<HTMLElement | null>(null);
@@ -143,6 +147,10 @@ export const MeetingRoomDetailsDesktop = () => {
     }
   };
 
+  if (!meetingRoom) {
+    return <Loading />;
+  }
+
   return (
     <div>
       <div className="sticky top-0 z-50">
@@ -168,7 +176,7 @@ export const MeetingRoomDetailsDesktop = () => {
               <MeetingRoomDetailsHeader
                 activeSection={activeSection}
                 onChangeSection={onManuallyChangeActiveSection}
-                title="Nice meeting room in Vesterbro"
+                title={meetingRoom.title}
               />
             </motion.div>
           )}
@@ -181,8 +189,10 @@ export const MeetingRoomDetailsDesktop = () => {
         <div className="absolute bottom-12 left-16">
           <div className="flex justify-between items-center">
             <div>
-              <p className="text-white text-display-sm">Nice meeting room in Vesterbro</p>
-              <p className="text-body-md text-white mt-[2px]">Vesterbro, Copenhagen</p>
+              <p className="text-white text-display-sm">{meetingRoom.title}</p>
+              <p className="text-body-md text-white mt-[2px]">
+                {meetingRoom.primaryLocation.neighborhood}, {meetingRoom.primaryLocation.city}
+              </p>
             </div>
           </div>
           <div className="mt-6">
@@ -213,13 +223,13 @@ export const MeetingRoomDetailsDesktop = () => {
         <div className="mt-16 px-5 grid grid-cols-4 gap-6 max-w-screen-wide mx-auto text-strong">
           <div className="col-span-1">
             <div className="mb-6">
-              <TextWithHeadline text="128 m²" headline={t('browse:details.size')} />
+              <TextWithHeadline text={`${meetingRoom.size} m²`} headline={t('browse:details.size')} />
             </div>
             <div className="mb-6">
-              <TextWithHeadline text="28" headline={t('browse:details.capacity')} />
+              <TextWithHeadline text={`${meetingRoom.capacity}`} headline={t('browse:details.capacity')} />
             </div>
             <div>
-              <TextWithHeadline text="Vibrant and lively, Bohemian, Charming" headline={t('browse:details.style')} />
+              <TextWithHeadline text={`${meetingRoom.styles.map((room) => room).join(', ')}`} headline={t('browse:details.style')} />
             </div>
           </div>
           <div className="pl-6 col-span-1 border-l border-nebula-100">
@@ -333,6 +343,11 @@ export const MeetingRoomDetailsDesktop = () => {
       <section id={MeetingRoomDetailsSectionEnum.AddOns} ref={addOnsSectionRef}>
         <div className="px-5 max-w-screen-wide mx-auto">
           <div className="my-28">
+            <DesktopSection
+              title={t('browse:details.experiences')}
+              content={<Experiences experiences={EXPERIENCES} />}
+            />
+            
             <DesktopSection
               title={t('browse:details.experiences')}
               content={<Experiences experiences={EXPERIENCES} />}

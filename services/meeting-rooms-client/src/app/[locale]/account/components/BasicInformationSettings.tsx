@@ -7,6 +7,7 @@ import { Input } from '../../(shared)/components/Input';
 import { PhoneInput } from '../../(shared)/components/PhoneInput';
 import { Country, DEFAULT_COUNTRY } from '../../(shared)/constants/supported-countries';
 import { LoadingButton } from '../../(shared)/components/LoadingButton';
+import { Button } from '../../(shared)/components/Button';
 
 const BasicInformationSettings = () => {
   const { t } = useTranslation();
@@ -23,7 +24,7 @@ const BasicInformationSettings = () => {
             <div className="w-20 h-20 relative">
               <img src="/icons/avatar.svg" alt="" className="w-full h-full rounded-full" />
 
-              <img src="/icons/photo-icon.svg" className='absolute bottom-0 right-0' alt="" />
+              <img src="/icons/photo-icon.svg" className="absolute bottom-0 right-0" alt="" />
             </div>
             <OutlineButton
               className={` text-body-sm font-medium !py-2.5 !px-4 `}
@@ -93,13 +94,8 @@ const BasicInformationSettings = () => {
       </div>
 
       <div className="pt-8 flex justify-end">
-        <LoadingButton
-          // onClick={submitForm}
-          buttonType="primary"
-          label={t('account:form.basicInformation.saveProfile')}
-          iconSuffix
-          isLoading={false}
-        />
+
+        <Button buttonType="primary" size="xs" label={t('account:form.basicInformation.saveProfile')} iconSuffix />
       </div>
     </div>
   );

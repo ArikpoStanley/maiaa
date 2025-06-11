@@ -1,6 +1,7 @@
 // DayButton.tsx
 import React from 'react';
 import classNames from 'classnames';
+import { useTranslation } from 'react-i18next';
 
 interface DayButtonProps {
   day: number;
@@ -9,6 +10,8 @@ interface DayButtonProps {
 }
 
 const DayButton: React.FC<DayButtonProps> = ({ day, onClick, isSelected }) => {
+  const { t } = useTranslation();
+
   return (
     <button
       type="button"
@@ -22,7 +25,7 @@ const DayButton: React.FC<DayButtonProps> = ({ day, onClick, isSelected }) => {
         }
       )}
     >
-      +{day} {day > 1 ? 'Days' : 'Day'}
+      +{day} {day > 1 ? t('browse:booking.days') : t('browse:booking.day')}
     </button>
   );
 };

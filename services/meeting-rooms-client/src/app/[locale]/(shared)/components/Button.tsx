@@ -5,7 +5,7 @@ import { getIconFill } from '@/app/[locale]/(shared)/utils/get-icon-fill';
 import { IconProps } from '@/app/[locale]/(shared)/interfaces/IconProps';
 
 export interface IButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  size?: 'sm' | 'regular' | 'lg';
+  size?: 'sm' | 'regular' | 'lg' | 'xs';
   buttonType?: 'primary' | 'secondary' | 'tertiary' | 'link' | 'opacity' | 'stroke';
   label?: string;
   icon?: ReactElement;
@@ -34,6 +34,7 @@ export const Button = forwardRef<HTMLButtonElement, IButtonProps>(
     const buttonStyles = cva([`rounded-full flex ${iconSuffix && 'flex-row-reverse'} items-center justify-center font-medium focus:outline-nebula-400`], {
       variants: {
         size: {
+          xs: 'py-2.5 px-4 text-body-sm h-[40px]',
           sm: 'py-2 px-3 text-label-xs h-[34px]',
           regular: 'py-3 tablet:py-2.5 px-5 tablet:px-4 text-label-sm leading-6 tablet:leading-5 h-12 tablet:h-10',
           lg: 'py-3 px-5 text-label-sm leading-6 h-12'

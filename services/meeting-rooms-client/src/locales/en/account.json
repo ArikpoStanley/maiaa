@@ -18,7 +18,7 @@
       "password": "Password",
       "oldPassword": "Old password",
       "newPassword": "New password",
-      "deleteAccountHeader": "Delete acount",
+      "deleteAccountHeader": "Delete account",
       "deleteAccountContent": "If you wish to delete and remove your account from the maiaa platform you can delete it here. By deleting your account you remove your self as well as all profiles and hosted rooms associated with this account.",
       "confirmAccountDeletion": "Yes, delete my account"
     },

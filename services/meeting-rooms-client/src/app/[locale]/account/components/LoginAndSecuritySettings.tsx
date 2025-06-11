@@ -48,6 +48,7 @@ const LoginAndSecuritySettings = () => {
         <AltButton
           // onClick={submitForm}
           buttonType="primary"
+          size='xs'
           label={t('account:form.basicInformation.saveProfile')}
           isLoading={false}
         />
@@ -61,7 +62,7 @@ const LoginAndSecuritySettings = () => {
 
         <div className='mt-8 flex justify-end'>
 
-          <button className='bg-[#EF4444] px-4 py-2.5 rounded-full text-body-sm hover:bg-primary text-white font-medium text-center'>
+          <button className='bg-[#EF4444] px-4 py-2.5 rounded-full h-[40px] text-body-sm hover:bg-primary text-white font-medium text-center'>
           {t('account:form.loginAndSecurity.confirmAccountDeletion')}
 
           </button>

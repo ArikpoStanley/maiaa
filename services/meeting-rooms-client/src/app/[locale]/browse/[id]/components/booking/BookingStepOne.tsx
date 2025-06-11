@@ -1,4 +1,6 @@
-import React, { useMemo, useState } from 'react';
+'use client';
+
+import React, { useContext, useEffect, useMemo, useState } from 'react';
 import { Avatar } from '@/app/[locale]/(shared)/components/Avatar';
 import { BookingEventDateInput } from './BookingEventDateInput';
 import { Input } from '@/app/[locale]/(shared)/components/Input';
@@ -6,64 +8,77 @@ import { Checkbox } from '@/app/[locale]/(shared)/components/Checkbox';
 import { DailyBookingDetails } from './DailyBookingDetails';
 import { UnderlineTabs, Tab as UnderlineTabItem } from '@/app/[locale]/(shared)/components/UnderlineTabs';
 import { useTranslation } from 'react-i18next';
-import { addDays, formatDateToDisplay } from '@/app/[locale]/(shared)/utils/date-utils';
+import { addDays, formatDateToDisplay, formatDateToISO } from '@/app/[locale]/(shared)/utils/date-utils';
+import { SearchContext } from '@/app/[locale]/(shared)/providers/SearchProvider';
+import { useBookingFormStore } from '../../stores/bookingFormStore';
+import { useMeetingRoomStore } from '../../../stores/useMeetingRoomStore';
 
 const BookingStepOne = () => {
-  const [numberOfGuests, setNumberOfGuests] = useState(1);
   const [bookingIsOnBehalfOfAnother, setBookingIsOnBehalfOfAnother] = useState(false);
-  const [currentBaseDate, setCurrentBaseDate] = useState<Date>(new Date());
   const [currentDayOffset, setCurrentDayOffset] = useState<number | null>(null);
-  const [activeDateInTabs, setActiveDateInTabs] = useState<Date>(currentBaseDate);
   const { t } = useTranslation();
 
+  const additionalInfo = useBookingFormStore(state => state.additionalInfo);
+  const updateAdditionalInfo = useBookingFormStore(state => state.updateAdditionalInfo);
+  const initializeDays = useBookingFormStore(state => state.initializeDays);
+  const meetingRoom = useMeetingRoomStore(state => state.meetingRoom);
+
+  const {
+    date: dateFromSearch,
+      numberOfGuests: numberOfGuestsFromSearch
+  } = useContext(SearchContext);
+
+  const [currentBaseDate, setCurrentBaseDate] = useState<Date>(dateFromSearch ?? new Date());
   const [activeDetailedDate, setActiveDetailedDate] = useState<Date>(currentBaseDate);
 
   const handleBookingDateChange = (newDateDetails: { baseDate: Date; offset: number | null }) => {
     setCurrentBaseDate(newDateDetails.baseDate);
     setCurrentDayOffset(newDateDetails.offset);
-
-    setActiveDateInTabs(newDateDetails.baseDate);
     setActiveDetailedDate(newDateDetails.baseDate);
   };
 
   const isMultiDaySelection = currentDayOffset !== null && currentDayOffset > 0;
+
+  const allSelectedDates = useMemo(() => {
+    const dates: Date[] = [];
+    const numberOfDays = (currentDayOffset ?? 0) + 1;
+    for (let i = 0; i < numberOfDays; i++) {
+      dates.push(addDays(currentBaseDate, i));
+    }
+    return dates;
+  }, [currentBaseDate, currentDayOffset]);
+
+  useEffect(() => {
+    const dateStrings = allSelectedDates.map(date => formatDateToISO(date));
+    initializeDays(dateStrings, numberOfGuestsFromSearch);
+  }, [allSelectedDates, initializeDays, numberOfGuestsFromSearch]);
 
   const generatedTabs = useMemo((): UnderlineTabItem[] => {
     if (!isMultiDaySelection) {
       return [];
     }
 
-    const tabs: UnderlineTabItem[] = [];
-    const startDateForTabs = currentBaseDate;
-
-    const numberOfDaysInTabs = currentDayOffset !== null ? currentDayOffset + 1 : 0;
-
-    for (let i = 0; i < numberOfDaysInTabs; i++) {
-      const dateForTab = addDays(startDateForTabs, i);
-      const dateId = dateForTab.toISOString().split('T')[0];
-      tabs.push({
-        id: dateId,
-        label: formatDateToDisplay(dateForTab),
-        content: <></>
-      });
-    }
-    return tabs;
-  }, [currentBaseDate, currentDayOffset, isMultiDaySelection]);
+    return allSelectedDates.map(dateForTab => ({
+      id: formatDateToISO(dateForTab),
+      label: formatDateToDisplay(dateForTab),
+      content: <DailyBookingDetails date={dateForTab} isMultiDaySelection={isMultiDaySelection} />
+    }));
+  }, [allSelectedDates, isMultiDaySelection]);
 
   const handleTabSelectionChange = (index: number, tabId: string) => {
     const newActiveDate = new Date(tabId);
     if (!isNaN(newActiveDate.getTime())) {
-      setActiveDateInTabs(newActiveDate);
       setActiveDetailedDate(newActiveDate);
     }
   };
 
   const activeTabIndexForTabs = useMemo(() => {
-    if (!isMultiDaySelection || !activeDateInTabs || generatedTabs.length === 0) return 0;
-    const activeDateStr = activeDateInTabs.toISOString().split('T')[0];
+    if (!isMultiDaySelection) return 0;
+    const activeDateStr = formatDateToISO(activeDetailedDate);
     const index = generatedTabs.findIndex(tab => tab.id === activeDateStr);
     return index >= 0 ? index : 0;
-  }, [activeDateInTabs, generatedTabs, isMultiDaySelection]);
+  }, [activeDetailedDate, generatedTabs, isMultiDaySelection]);
+
   return (
     <>
       <div className="flex flex-col tablet:flex-row gap-4 items-start self-stretch ">
@@ -76,8 +91,10 @@ const BookingStepOne = () => {
           <div className="grow shrink-0 basis-0 flex items-start gap-2 self-stretch">
             <div className="flex flex-col tablet:flex-row justify-between items-start w-full">
               <div>
-                <h6 className="text-strong text-body-md font-semibold mb-1 ">Nice meeting room</h6>
-                <div className="text-body-sm font-normal text-default ">Vestebro, Copenhagen</div>
+                <h6 className="text-strong text-body-md font-semibold mb-1 ">{meetingRoom?.title}</h6>
+                <div className="text-body-sm font-normal text-default ">
+                  {meetingRoom?.primaryLocation.neighborhood}, {meetingRoom?.primaryLocation.city}
+                </div>
               </div>
 
               <div className="text-strong text-right text-body-md mt-2 tablet:mt-0 font-semibold">2.000,00 DKK</div>
@@ -88,8 +105,7 @@ const BookingStepOne = () => {
               <Avatar src="/icons/avatar.svg" className={`cursor-pointer shrink-0`} size="sm" />
 
               <div className="grow w-full text-body-sm text-strong flex-1">
-                {t('browse:booking.hostedBy')}
-                {' '}Jane Austin
+                {t('browse:booking.hostedBy')} {meetingRoom?.host.name}
               </div>
             </div>
           </div>
@@ -122,23 +138,34 @@ const BookingStepOne = () => {
           </div>
         </div>
 
-        <DailyBookingDetails
-          date={activeDetailedDate}
-          numberOfGuests={numberOfGuests}
-          isMultiDaySelection={isMultiDaySelection}
-          onNumberOfGuestsChange={setNumberOfGuests}
-        />
+        {!isMultiDaySelection && (
+          <DailyBookingDetails date={activeDetailedDate} isMultiDaySelection={isMultiDaySelection} />
+        )}
 
-        <div className='my-8'>
+        <div className="my-8">
           <h6 className="text-body-md font-semibold text-strong mb-6">{t('browse:booking.additionalInfo')}</h6>
 
           <div className="grid grid-cols-2 gap-6">
             <div>
-              <Input label={t('browse:booking.company')} type={'text'} name={'company'} id={'company'} />
+              <Input
+                label={t('browse:booking.company')}
+                type={'text'}
+                name={'company'}
+                id={'company'}
+                value={additionalInfo.company}
+                onChange={e => updateAdditionalInfo('company', e.target.value)}
+              />
             </div>
 
             <div>
-              <Input label={t('browse:booking.contactNo')} type={'text'} name={'contactNumber'} id={'contactNumber'} />
+              <Input
+                label={t('browse:booking.contactNo')}
+                type={'text'}
+                name={'contactNumber'}
+                id={'contactNumber'}
+                value={additionalInfo.contactNumber}
+                onChange={e => updateAdditionalInfo('contactNumber', e.target.value)}
+              />
             </div>
           </div>
 
@@ -146,32 +173,67 @@ const BookingStepOne = () => {
             <div className="mt-8 mb-6">
               <Checkbox
                 id="bookingIsOnBehalfOfAnotherCheckbox"
-                checked={bookingIsOnBehalfOfAnother}
-                onChange={e => setBookingIsOnBehalfOfAnother(e.target.checked)}
+                checked={additionalInfo.bookingOnBehalf}
+                onChange={e => updateAdditionalInfo('bookingOnBehalf', e.target.checked)}
                 label={t('browse:booking.bookingOnBehalf')}
               />
             </div>
 
-            {bookingIsOnBehalfOfAnother && (
+            {additionalInfo.bookingOnBehalf && (
               <div className="grid grid-cols-1 tablet:grid-cols-2 gap-6">
                 <div>
-                  <Input label={t('browse:booking.firstName')} type={'text'} name={'firstName'} id={'firstName'} />
+                  <Input
+                    label={t('browse:booking.firstName')}
+                    type={'text'}
+                    name={'firstName'}
+                    id={'firstName'}
+                    value={additionalInfo.firstName}
+                    onChange={e => updateAdditionalInfo('firstName', e.target.value)}
+                  />
                 </div>
 
                 <div>
-                  <Input label={t('browse:booking.lastName')} type={'text'} name={'lastName'} id={'lastName'} />
+                  <Input
+                    label={t('browse:booking.lastName')}
+                    type={'text'}
+                    name={'lastName'}
+                    id={'lastName'}
+                    value={additionalInfo.lastName}
+                    onChange={e => updateAdditionalInfo('lastName', e.target.value)}
+                  />
                 </div>
 
                 <div>
-                  <Input label={t('browse:booking.contactNo')} type={'text'} name={'company'} id={'company'} />
+                  <Input
+                    label={t('browse:booking.company')}
+                    type={'text'}
+                    name={'company'}
+                    id={'company'}
+                    value={additionalInfo.onBehalfContactNumber}
+                    onChange={e => updateAdditionalInfo('onBehalfContactNumber', e.target.value)}
+                  />
                 </div>
 
                 <div>
-                  <Input label={t('browse:booking.phoneNo')} type={'text'} name={'phoneNumber'} id={'phoneNumber'} />
+                  <Input
+                    label={t('browse:booking.phoneNo')}
+                    type={'text'}
+                    name={'phoneNumber'}
+                    id={'phoneNumber'}
+                    value={additionalInfo.onBehalfPhoneNumber}
+                    onChange={e => updateAdditionalInfo('onBehalfPhoneNumber', e.target.value)}
+                  />
                 </div>
 
                 <div className="tablet:col-span-2">
-                  <Input label={t('browse:booking.email')} type={'text'} name={'email'} id={'email'} />
+                  <Input
+                    label={t('browse:booking.email')}
+                    type={'text'}
+                    name={'email'}
+                    id={'email'}
+                    value={additionalInfo.onBehalfEmail}
+                    onChange={e => updateAdditionalInfo('onBehalfEmail', e.target.value)}
+                  />
                 </div>
               </div>
             )}
