@@ -23,7 +23,7 @@ function BrowsePage(props: IProps) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   useEffect(() => {
-    fetch('http://localhost:3001/meetingRooms')
+    fetch('http://localhost:3020/meetingRooms')
       .then(res => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
