@@ -1,0 +1,50 @@
+name: Deploy Mock API Service
+
+on:
+  push:
+    branches:
+      - staging
+    paths:
+      - "services/mock-api/**"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    name: Deploy Mock API to EC2
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Copy files to EC2
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ec2-user
+          key: ${{ secrets.EC2_SSH_KEY }}
+          source: "services/mock-api/"
+          target: "/home/ec2-user/maiaa-staging/mock-api"
+
+      - name: SSH and Deploy
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ec2-user
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            set -e # Exit on error
+
+            echo "Navigating to mock-api service directory..."
+            cd /home/ec2-user/maiaa-staging/mock-api
+
+            echo "Stopping and removing old container if it exists..."
+            docker stop mock-api-container || true
+            docker rm mock-api-container || true
+
+            echo "Building new Docker image..."
+            docker build -t mock-api-image:latest .
+
+            echo "Running new container..."
+            docker run -d --name mock-api-container -p 3020:3020 --restart always mock-api-image:latest
+
+            echo "Deployment of mock-api service completed successfully!"

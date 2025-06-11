@@ -13,7 +13,7 @@ import Loading from './loading';
 interface IProps {
   searchParams: Promise<SearchParams>;
 }
-
+a
 function BrowsePage(props: IProps) {
   // const searchParams = await props.searchParams;
   // const data = await searchMeetingRooms(searchParams);
