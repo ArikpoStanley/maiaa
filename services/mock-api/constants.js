@@ -1,4 +1,5 @@
 export const possibleVenueOffers = 
+
     [
       { name: 'Barista', category: 'CULINARY_SERVICES' },
       { name: 'Catering', category: 'CULINARY_SERVICES' },
@@ -9,7 +10,6 @@ export const possibleVenueOffers =
       { name: 'GroupActivities', category: 'EXPERIENCES' },
       { name: 'Excursions', category: 'EXPERIENCES' }
     ];
-    
 export const possibleAccessibiltyAndCertification = [
       { name: 'EasyToPark', type: 'ACCESSIBILITY' },
       { name: 'CloseToPublicTransportation', type: 'ACCESSIBILITY' },
@@ -17,6 +17,7 @@ export const possibleAccessibiltyAndCertification = [
       { name: 'GreenKeyCertified', type: 'CERTIFICATION' },
       { name: 'WheelchairAccessible', type: 'ACCESSIBILITY' }
     ];
+    
 export const possibleEventTypes = [
       'Meeting', 'Teamwork', 'Workshop', 'Presentation', 'Kickoff',
       'Brainstorming', 'BoardMeeting', 'PrivateWorkspace', 'Exhibition',
@@ -31,6 +32,7 @@ export const possibleAddOns = [
       { name: 'Big breakfast', descriptions: 'Hearty breakfast', image: 'coffee_icon.png', type: 'other' },
       { name: 'Fruit', descriptions: 'Seasonal fruit platter', image: 'coffee_icon.png', type: 'other' }
     ];
+
 export const possibleNearbyLocations = [
       { name: 'Tivoli Garden', distance: '98m', category: 'places' },
       { name: 'Islands Brygge', distance: '120m', category: 'places' },
