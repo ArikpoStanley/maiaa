@@ -22,7 +22,7 @@ jobs:
           host: ${{ secrets.EC2_HOST }}
           username: ec2-user
           key: ${{ secrets.EC2_SSH_KEY }}
-          source: "services/mock-api/."
+          source: "services/mock-api/*"
           target: "/home/ec2-user/maiaa-staging/mock-api"
 
       - name: SSH and Deploy
