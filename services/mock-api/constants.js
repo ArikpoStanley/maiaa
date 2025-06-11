@@ -17,7 +17,6 @@ export const possibleAccessibiltyAndCertification = [
       { name: 'GreenKeyCertified', type: 'CERTIFICATION' },
       { name: 'WheelchairAccessible', type: 'ACCESSIBILITY' }
     ];
-    
 export const possibleEventTypes = [
       'Meeting', 'Teamwork', 'Workshop', 'Presentation', 'Kickoff',
       'Brainstorming', 'BoardMeeting', 'PrivateWorkspace', 'Exhibition',
