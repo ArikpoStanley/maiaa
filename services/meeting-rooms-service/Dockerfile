@@ -1,29 +1,52 @@
-# Use an official Node.js runtime as a parent image
-FROM node:20.15
+# Use a full Node.js image for better memory handling in staging
+FROM node:18
 
-# Set the working directory in the container
-WORKDIR /usr/src/app
+# Set the working directory
+WORKDIR /app
 
-# Copy package.json and package-lock.json to the working directory
+# Copy dependency files first (to leverage Docker cache)
 COPY package*.json ./
 
-# Install all dependencies, including cross-env
-RUN npm install --omit=optional
+# Install dependencies
+RUN npm install
 
-# Copy the TypeScript configuration files
-COPY tsconfig*.json ./
+# Copy the rest of the application
+COPY . .
 
-# Copy NestJS CLI configuration
-COPY nest-cli.json ./
+# Set environment variables for staging
+ENV NODE_ENV=staging
+ENV NEXT_PRIVATE_USE_TURBOPACK=0
 
-# Copy the rest of the application code to the working directory
-COPY ./src ./src
+# Expose ports:
+# - 3000 for Next.js frontend
+# - 3020 for the mock server
+EXPOSE 3000 3020
 
-# Expose the port on which the app runs
-EXPOSE 3001
+# Run both the Next.js app and mock server
+CMD ["npm", "run", "staging:with-mock"]
 
-# Build the app using the production TypeScript configuration
-RUN npm run build
 
-# Command to run your application
-CMD [ "npm", "run", "start:staging" ]
+
+# # Use an official Node.js runtime as a parent image
+# FROM node:18-alpine
+
+# # Set the working directory in the container
+# WORKDIR /app
+
+# # Copy the package.json and package-lock.json files
+# COPY package*.json ./
+
+# # Install dependencies
+# RUN npm install
+
+# # Copy the rest of the application code
+# COPY . .
+
+# # Build the Next.js application
+# RUN npm run build
+
+# # Expose the port the app runs on
+# EXPOSE 3000
+
+# # Start the application
+# CMD ["npm", "run", "start"]
