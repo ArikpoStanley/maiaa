@@ -38,7 +38,7 @@ const EventDetailsForDay = ({
   return (
     <div>
       <h6 className="mb-4 text-strong font-semibold text-body-sm">
-        {t('browse:booking.day')} {day}
+        {t('browse:booking.Day')} {day}
       </h6>
 
       <div className="space-y-4">

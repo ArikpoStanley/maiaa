@@ -105,7 +105,6 @@ const AccountSettings = () => {
 
   return (
     <div className="flex gap-6 flex-col tablet:flex-row justify-between items-start">
-      {/* --- MENU SECTION --- */}
       <div className="relative tablet:w-[272px] shrink-0 w-full group">
         
         {showScrollButtons && (

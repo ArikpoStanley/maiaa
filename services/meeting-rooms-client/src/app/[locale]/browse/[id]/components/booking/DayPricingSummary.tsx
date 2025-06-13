@@ -48,7 +48,7 @@ const DayPricingSummary = ({
     <div className="pt-6">
       {totalDays > 1 && (
         <h6 className="text-body-md font-semibold text-strong mb-2 ">
-          {t('browse:booking.day')} {day}
+          {t('browse:booking.Day')} {day}
         </h6>
       )}
 
@@ -111,7 +111,7 @@ const DayPricingSummary = ({
 
           <div className="flex justify-between text-body-sm font-medium text-strong">
             <div>
-              {t('browse:booking.day')} {day} {t('browse:booking.subtotal')}
+              {t('browse:booking.Day')} {day} {t('browse:booking.subtotal')}
             </div>
 
             <div>{formatCurrency(daySubtotal)}</div>

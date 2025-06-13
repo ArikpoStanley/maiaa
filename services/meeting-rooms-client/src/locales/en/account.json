@@ -3,23 +3,28 @@
     "yourAccount": "Your account",
     "basicInformation": {
       "title": "Basic Information",
-      "nameAndNumber": "Name and number",
+      "nameAndNumber": "Name and contact",
       "uploadNewPicture": "Upload new picture",
       "firstName": "First Name",
       "lastName": "Last Name",
       "company": "Company",
-      "position": "Position",
-      "about": "About",
-      "saveProfile": "Save Profile"
+      "organization": "Organization",
+      "position": "Job title",
+      "about": "About you",
+      "saveProfile": "Update info"
     },
     "loginAndSecurity": {
       "title": "Login & Security",
       "email": "Email",
+      "emailAddress": "Email address",
       "password": "Password",
-      "oldPassword": "Old password",
+      "currentPassword": "Current password",
       "newPassword": "New password",
-      "deleteAccountHeader": "Delete account",
-      "deleteAccountContent": "If you wish to delete and remove your account from the maiaa platform you can delete it here. By deleting your account you remove your self as well as all profiles and hosted rooms associated with this account.",
+      "confirmPassword": "Confirm password",
+      "changePassword": "Change password",
+      "deleteAccountHeader": "Delete your account",
+      "finalWarning": "This action cannot be undone.",
+      "deleteAccountContent": "If you wish to delete your account from the maiaa platform, you can do so here. This will permanently remove your profile, any history, and all your account data.",
       "confirmAccountDeletion": "Yes, delete my account"
     },
     "billingAndPayments": {

@@ -19,9 +19,14 @@ export const formatDateToDisplay = (date: Date, showYear?: boolean): string => {
   });
 };
 
+export const showCurrentYear = (): string => {
+  return new Date().toLocaleDateString('en-US', {
+    year: 'numeric'
+  });
+};
+
 export const formatDateToISO = (date: Date): string => {
   if (!date || isNaN(date.getTime())) {
-    // console.error("formatDateToISO received an invalid date.");
     return 'invalid-date';
   }
   return date.toISOString().split('T')[0];

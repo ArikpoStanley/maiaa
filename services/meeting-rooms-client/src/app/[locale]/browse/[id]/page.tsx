@@ -46,13 +46,6 @@ function DetailsPage() {
 
   return (
     <>
-      {/* {meetingRoom && (
-        <div className="mb-6 pb-4 border-b">
-          <h2 className="text-lg font-semibold text-gray-500">(Checking store on DetailsPage.tsx)</h2>
-          <h1 className="text-3xl font-bold">{meetingRoom.title}</h1>
-        </div>
-      )} */}
-
       <MeetingRoomDetails />
     </>
   );

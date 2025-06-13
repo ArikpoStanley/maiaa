@@ -5,8 +5,8 @@ import { IconProps } from '@/app/[locale]/(shared)/interfaces/IconProps';
 import { getIconFill } from '@/app/[locale]/(shared)/utils/get-icon-fill';
 
 interface IIconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  size?: 'xxs' | 'xs' | 'tiny' | 'sm' | 'regular' | 'lg';
-  buttonType?: 'primary' | 'secondary' | 'tertiary' | 'link' | 'homepage' | 'opacity' | 'stroke';
+  size?: 'xxs' | 'xs' | 'tiny' | 'sm' | 'regular' | 'lg' | 'allTen';
+  buttonType?: 'primary' | 'secondary' | 'tertiary' | 'link' | 'homepage' | 'opacity' | 'stroke' | 'saved';
   icon?: ReactElement;
   fill?: 'strong' | 'default' | 'red' | 'green' | 'white';
 }
@@ -30,12 +30,15 @@ export const IconButton = ({
         tiny: 'p-2 w-8 h-8',
         sm: 'p-2.5 w-10 h-10',
         regular: 'p-2 w-10 h-10',
+        allTen: 'p-2.5 w-10 h-10',
         lg: 'p-3 w-12 h-12'
       },
       buttonType: {
         primary: 'bg-nebula-950 text-white hover:bg-nebula active:bg-nebula-950 disabled:bg-nebula-200',
         secondary:
           'bg-white border border-nebula-100 text-default hover:bg-zinc-50 active:bg-zinc-100 disabled:bg-white disabled:text-nebula-200',
+        saved:
+          'bg-gray-100 border-nebula-100 shadow-[0px_1px_2px_0px_rgba(16,24,40,0.05)] border text-default hover:bg-zinc-50 active:bg-zinc-100 disabled:bg-white disabled:text-nebula-200',
         tertiary:
           'bg-slate-100 border-none text-default hover:bg-slate-200 active:bg-zinc-100 disabled:bg-white disabled:text-nebula-200',
         link: 'bg-transparent text-default hover:bg-zinc-50 active:bg-zinc-100 disabled:bg-white disabled:text-nebula-200',

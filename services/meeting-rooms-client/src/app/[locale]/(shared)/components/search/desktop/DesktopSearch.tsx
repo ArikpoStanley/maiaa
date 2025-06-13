@@ -61,7 +61,11 @@ export const DesktopSearch = () => {
   const hideSearchColumns =
     activeColumn === SearchColumnsEnum.None && !isSearchbarActive && noLocation && noWhen && noHowMany;
 
-  const isBrowsePage = usePathname().includes('browse');
+  const pathname = usePathname();
+  const targetSegments = ['browse', 'saved-spaces'];
+
+  const isBrowsePage = targetSegments.some(segment => pathname.includes(segment)); //TODO: FIND BETTER NAME FOR ALL PAGES THAT FIT THIS CRITERIA
+
   const isTablet = useIsTablet();
 
   const styles = classNames(['p-2 pl-6 flex rounded-full items-center justify-between bg-white'], {

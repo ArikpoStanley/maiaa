@@ -46,7 +46,7 @@ const BillingAndPaymentSettings = () => {
         </div>
 
         <div>
-          <BookingStartTime defaultText={'Denmark'} label={t('account:form.billingAndPayments.city')} />
+          <BookingStartTime defaultText={'Denmark'} label={t('account:form.billingAndPayments.country')} />
         </div>
 
         <div>
