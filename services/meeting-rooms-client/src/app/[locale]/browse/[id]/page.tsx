@@ -18,7 +18,7 @@ function DetailsPage() {
   useEffect(() => {
     if (!id) return;
 
-    fetch(`https://mock-api.maiaa.app/meetingRooms/${id}`)
+    fetch(`http://localhost:3001/meetingRooms/${id}`)
       .then(res => {
         if (!res.ok) {
           throw new Error(`Failed to fetch: ${res.status} ${res.statusText}`);
@@ -46,13 +46,6 @@ function DetailsPage() {
 
   return (
     <>
-      {/* {meetingRoom && (
-        <div className="mb-6 pb-4 border-b">
-          <h2 className="text-lg font-semibold text-gray-500">(Checking store on DetailsPage.tsx)</h2>
-          <h1 className="text-3xl font-bold">{meetingRoom.title}</h1>
-        </div>
-      )} */}
-
       <MeetingRoomDetails />
     </>
   );

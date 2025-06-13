@@ -1,22 +1,16 @@
-
-
 import React, { InputHTMLAttributes, useRef, useState, useEffect } from 'react';
 import classNames from 'classnames';
 import { ErrorMessage } from '@/app/[locale]/(shared)/components/ErrorMessage';
-import { Calendar } from '@/app/[locale]/(shared)/components/Calendar';       
-import DayButton from './DayButton';                                          
+import { Calendar } from '@/app/[locale]/(shared)/components/Calendar';
+import DayButton from './DayButton';
 import { formatDateToDisplay, addDays } from '@/app/[locale]/(shared)/utils/date-utils';
 
 interface IProps extends InputHTMLAttributes<HTMLInputElement> {
   errorMessage?: string;
   label?: string;
-  onDateChange: (newDateDetails: {
-    baseDate: Date;
-    offset: number | null;
-    displayValue: string;
-  }) => void;
-  baseDate: Date; 
-  currentOffset: number | null; 
+  onDateChange: (newDateDetails: { baseDate: Date; offset: number | null; displayValue: string }) => void;
+  baseDate: Date;
+  currentOffset: number | null;
 }
 
 const DAY_OFFSETS_AVAILABLE = [1, 2, 3];
@@ -40,9 +34,9 @@ export const BookingEventDateInput = ({
   useEffect(() => {
     let newDisplayValue = '';
     if (!baseDate || isNaN(baseDate.getTime())) {
-        console.error("BookingEventDateInput received an invalid baseDate:", baseDate);
-        setInputDisplayValue("Select a date");
-        return;
+      console.error('BookingEventDateInput received an invalid baseDate:', baseDate);
+      setInputDisplayValue('Select a date');
+      return;
     }
 
     if (currentOffset !== null && currentOffset > 0) {
@@ -53,7 +47,6 @@ export const BookingEventDateInput = ({
     }
     setInputDisplayValue(newDisplayValue);
   }, [baseDate, currentOffset]);
-
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -75,7 +68,7 @@ export const BookingEventDateInput = ({
     };
   }, [showCalendar]);
 
-   const handleDateSelectFromCalendar = (date: Date | undefined) => {
+  const handleDateSelectFromCalendar = (date: Date | undefined) => {
     if (date) {
       const preservedOffset = currentOffset;
       let displayValue = '';
@@ -90,7 +83,7 @@ export const BookingEventDateInput = ({
       onDateChange({
         baseDate: date,
         offset: preservedOffset,
-        displayValue: displayValue,
+        displayValue: displayValue
       });
       setShowCalendar(false);
     }
@@ -110,9 +103,9 @@ export const BookingEventDateInput = ({
     onDateChange({
       baseDate: baseDate,
       offset: newOffset,
-      displayValue: displayValue,
+      displayValue: displayValue
     });
-    setShowCalendar(false); 
+    setShowCalendar(false);
   };
 
   const toggleCalendar = () => {
@@ -124,12 +117,12 @@ export const BookingEventDateInput = ({
       <div className="relative mb-4">
         <div className="relative z-0">
           <input
-            {...rest} 
+            {...rest}
             id={id}
-            value={inputDisplayValue} 
+            value={inputDisplayValue}
             ref={inputRef}
-            readOnly 
-            onFocus={(e) => { 
+            readOnly
+            onFocus={e => {
               setShowCalendar(true);
               if (rest.onFocus) {
                 rest.onFocus(e);
@@ -147,13 +140,15 @@ export const BookingEventDateInput = ({
           <div
             ref={toggleButtonRef}
             className={classNames(
-              'absolute inset-y-0 right-0 flex items-center cursor-pointer p-2', // Added padding for the focus ring to have space
-              'focus:outline-none focus-visible:ring-2 focus-visible:ring-nebula-400 focus-visible:ring-offset-2 rounded-md'
-            )} 
+              'absolute top-1/2 -translate-y-1/2 right-0 flex items-center cursor-pointer py-3 tablet:py-2.5 px-5 tablet:px-4',
+              ' focus:outline-none focus-visible:ring-[1px] focus-visible:ring-nebula-400 rounded-full  '
+            )}
             onClick={toggleCalendar}
             role="button"
             tabIndex={0}
-            onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') toggleCalendar(); }}
+            onKeyDown={e => {
+              if (e.key === 'Enter' || e.key === ' ') toggleCalendar();
+            }}
             aria-haspopup="true"
             aria-expanded={showCalendar}
             aria-label="Toggle calendar"

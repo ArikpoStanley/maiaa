@@ -74,10 +74,10 @@ export const Drawer = () => {
                     {isMobile ? (
                       <BookingMobileFooter closeModal={closeModal} submitForm={submitForm} />
                     ) : (
-                      <div className="py-4 pl-6 pr-4 border-t h-[80px] bg-white">
+                      <div className="py-4 pl-6 pr-4 border-t h-[72px] tablet:h-[80px] bg-white">
                         <div className="flex justify-between  items-center gap-4">
                           <Button
-                            className=" tablet:flex"
+                            className=" tablet:flex !h-[40px] tablet:!h-[48px]"
                             onClick={() => setBookingFormStep(2)}
                             label={t('browse:booking.goBack')}
                             buttonType="secondary"
@@ -85,6 +85,7 @@ export const Drawer = () => {
                           <AltButton
                             onClick={submitForm}
                             buttonType="primary"
+                            className='!h-[40px] tablet:!h-[48px]'
                             label={t('browse:details.sendRequest')}
                             iconSuffix
                             isLoading={false}
@@ -113,17 +114,17 @@ export const Drawer = () => {
 
                     <SuccessfulBookingRequest />
 
-                    <div className="py-4 pl-6 pr-4 border-t h-[80px] fixed bottom-0 z-30 inset-x-0 bg-white">
+                    <div className="py-4 pl-6 pr-4 border-t h-[72px] tablet:h-[80px] fixed bottom-0 z-30 inset-x-0 bg-white">
                     <div className="flex justify-between  items-center gap-4">
                       <Button
-                        className=" tablet:flex"
+                        className=" tablet:flex !h-[40px] tablet:!h-[48px]"
                         onClick={closeModal}
                         label={t('browse:booking.backToSpace')}
                         buttonType="secondary"
                       />
                       <AltButton
                         buttonType="primary"
-                        className="!w-[103px]"
+                        className=" !h-[40px] tablet:!h-[48px]"
                         label={t('browse:booking.viewMyBookings')}
                         iconSuffix
                         isLoading={false}
@@ -167,18 +168,18 @@ export const Drawer = () => {
                     {bookingFormStep == 1 ? <BookingStepOne /> : bookingFormStep == 2 ? <BookingAddOns /> : null}
                   </div>
 
-                  <div className="py-4 pl-6 pr-4 border-t h-[80px] fixed bottom-0 z-30 inset-x-0 bg-white">
+                  <div className="py-4 pl-6 pr-4 border-t h-[72px] tablet:h-[80px] fixed bottom-0 z-30 inset-x-0 bg-white">
                     <div className="flex justify-between  items-center gap-4">
                       <Button
-                        className=" tablet:flex"
-                        onClick={() => setBookingFormStep(1)}
-                        label={t('browse:booking.goBack')}
+                        className=" tablet:flex !h-[40px] tablet:!h-[48px] "
+                        onClick={closeModal}
+                        label={t('browse:booking.cancelRequest')}
                         buttonType="secondary"
                       />
                       <AltButton
                         onClick={submitForm}
                         buttonType="primary"
-                        className="!w-[103px]"
+                        className="!w-[103px] !h-[40px] tablet:!h-[48px]"
                         label={t('browse:booking.next')}
                         icon={<ArrowRightIcon className=" ml-2 size-4" strokeWidth={2} />}
                         iconSuffix

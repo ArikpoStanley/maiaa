@@ -8,7 +8,7 @@ export interface IButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   size?: 'sm' | 'regular' | 'lg' | 'xs';
   buttonType?: 'primary' | 'secondary' | 'tertiary' | 'link' | 'opacity' | 'stroke';
   label?: string;
-  icon?: ReactElement;
+  icon?: ReactElement | React.ReactNode;
   iconFill?: 'strong' | 'default' | 'red' | 'green' | 'white';
   fluid?: boolean;
   iconSuffix?: boolean

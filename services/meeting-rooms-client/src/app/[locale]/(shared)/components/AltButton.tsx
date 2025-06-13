@@ -12,7 +12,6 @@ export const AltButton = ({ isLoading = false, label, icon, children, ...props }
       {...props}
       icon={icon}
       label={isLoading ? t('browse:loading') : label}
-      className=''
     >
       {children}
     </Button>

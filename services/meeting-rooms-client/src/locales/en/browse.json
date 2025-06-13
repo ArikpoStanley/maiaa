@@ -195,7 +195,9 @@
     "eventDetails": "Event details",
     "change": "Change",
     "day": "day",
+    "Day": "Day",
     "days": "days",
+    "Days": "Days",
     "guests": "Guests",
     "startTime": {
       "label": "Start time",

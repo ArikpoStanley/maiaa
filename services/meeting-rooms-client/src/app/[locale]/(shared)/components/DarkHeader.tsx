@@ -32,7 +32,7 @@ export const HeaderDark = ({ hideSearch = false }: HeaderDarkProps) => {
 
   return (
     <>
-      <header className="px-5 py-4 bg-white tablet:pxl-8 desktop:pl-10 desktop:pr-6">
+      <header className="px-5 py-4 bg-white tablet:px-8 desktop:px-10">
         <div className="flex justify-between items-center h-6 tablet:h-fit">
           <div className="flex items-center">
             <Link href="/" className="mr-10 mb-1.5 focus-visible:outline-nebula-400">

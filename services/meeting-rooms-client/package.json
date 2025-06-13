@@ -2,30 +2,20 @@
   "name": "meeting-rooms-client",
   "version": "0.1.0",
   "private": true,
-"scripts": {
-
-  "dev": "cross-env NODE_ENV=development next dev --turbopack",
-  "mock-server:dev": "concurrently \"npm run mock-server:generate\" \"nodemon mock-server/server.js\"",
-  "dev:with-mock": "concurrently \"npm run mock-server:dev\" \"npm run dev\",",
-
- 
-  "lint": "next lint",
-  "format": "prettier --write \"**/*.{js,jsx,ts,tsx,css,scss,md,json}\"",
-  "format-check": "prettier --check \"**/*.{js,jsx,ts,tsx,css,scss,md,json}\"",
-
-
-  "mock-server": "node mock-server/server.js",
-  "mock-server:generate": "node mock-server/generate-data.js",
-
-
-  "build": "cross-env NODE_ENV=production next build",
-  "start": "cross-env NODE_ENV=production next start",
-
-  "staging:start": "concurrently \"npm run mock-server\" \"npm run start\"",
-  "staging": "npm run build && npm run mock-server:generate && npm run staging:start"
-}
-
-,
+  "scripts": {
+    "dev": "cross-env NODE_ENV=development next dev --turbopack",
+    "mock-server:dev": "concurrently \"npm run mock-server:generate\" \"nodemon mock-server/server.js\"",
+    "dev:with-mock": "concurrently \"npm run mock-server:dev\" \"npm run dev\",",
+    "lint": "next lint",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,css,scss,md,json}\"",
+    "format-check": "prettier --check \"**/*.{js,jsx,ts,tsx,css,scss,md,json}\"",
+    "mock-server": "node mock-server/server.js",
+    "mock-server:generate": "node mock-server/generate-data.js",
+    "build": "cross-env NODE_ENV=production next build",
+    "start": "cross-env NODE_ENV=production next start",
+    "staging:start": "concurrently \"npm run mock-server\" \"npm run start\"",
+    "staging": "npm run build && npm run mock-server:generate && npm run staging:start"
+  },
   "dependencies": {
     "@headlessui/react": "^2.1.1",
     "class-variance-authority": "^0.7.0",

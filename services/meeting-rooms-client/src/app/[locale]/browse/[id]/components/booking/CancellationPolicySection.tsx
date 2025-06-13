@@ -10,12 +10,10 @@ const CancellationPolicySection = ({ policyType }: { policyType: CancellationPol
 
   const closePolicyModal = () => {
     setIsCancellationPolicyModalOpen(false);
-    // console.log('Modal state', isCancellationPolicyModalOpen);
   };
 
   const openPolicyModal = () => {
     setIsCancellationPolicyModalOpen(true);
-    // console.log('Modal state', isCancellationPolicyModalOpen);
   };
 
   return (
