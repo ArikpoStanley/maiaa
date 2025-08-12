@@ -8,11 +8,11 @@ export const EmptyStateBookedSpaces = () => {
       {/* Left Side */}
       <div className="flex flex-col justify-center flex-1 p-8 min-w-[320px]">
         <h2 className="text-display-sm font-medium text-strong text-[28px] mb-2">No spaces booked yet</h2>
-        <p className="font-poppins text-default leading mb-6">Start exploring and find the perfect venue for your next event.</p>
+        <p className="font-poppins text-default leading font-normal mb-6">Start exploring and find the perfect venue for your next event.</p>
         <Button className="w-fit" buttonType="primary" label="Browse our spaces" />
       </div>
       {/* Right Side */}
-      <div className="relative flex-1 min-w-[320px] h-[320px]">
+      <div className="relative flex-1 min-w-[320px] w-[655.px] h-[320px]">
         <Image
           src="/images/my-bookings/hero.jpg"
           alt="Beautiful meeting room at Kongens Nytorv"
